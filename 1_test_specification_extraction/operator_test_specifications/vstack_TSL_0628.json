@@ -1,0 +1,47 @@
+### Operator name: vstack
+### Description: Stacks a sequence of tensors vertically (row-wise) by concatenating along the first axis after reshaping 1-D tensors to 2-D. Equivalent to NumPy vstack; PyTorch supports an optional out parameter (excluded here), MindSpore restricts inputs to 1-D or 2-D, Paddle supports 0- to 2-D, and TensorFlow follows NumPy semantics.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    Sequence type:
+        list of Tensor.
+        tuple of Tensor.
+    Sequence length:
+        ≥1.
+        =0.            [error]
+    Tensor dtype:
+        uint8.          [if Torch || Paddle]
+        int8.           [if Torch || Paddle]
+        int16.          [if Torch]
+        int32.          [if Torch || Paddle]
+        int64.          [if Torch || Paddle]
+        float16.        [if Torch || TF || MS || Paddle]
+        float32.        [if Torch || TF || MS || Paddle]
+        float64.        [if Torch || TF || MS || Paddle]
+        bfloat16.       [if Torch || TF || Paddle]
+        complex64.      [if Torch || TF || MS] [property Complex]
+        complex128.     [if Torch || TF || MS] [property Complex]
+        mixed dtypes.   [error]
+    Tensor shape:
+        0-D tensor.     [if Torch || Paddle]
+        1-D tensor.     [property Vector]
+        2-D tensor.     [property Matrix]
+        n-D tensor (n>2). [if TF] [property HighDim]
+        n-D tensor (n>2). [if !TF] [error]
+        shapes[1:] mismatch. [error]
+    Tensor value:
+        finite numbers.
+        Inf.
+        NaN.
+        complex numbers.               [if Complex]
+        complex numbers with Inf.      [if Complex]
+        complex numbers with NaN.      [if Complex]

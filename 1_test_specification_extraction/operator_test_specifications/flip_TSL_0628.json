@@ -1,0 +1,58 @@
+### Operator name: flip
+### Description: Reverses the order of elements in a tensor along the specified axes; torch.flip makes a copy of the input data (unlike NumPy’s view), TensorFlow’s reverse supports up to 8-D tensors.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    input shape:
+            scalar.           [property Scalar]
+            1-D tensor.       [property Rank1]
+            n-D tensor.       [property ND]
+            tensor rank >8.   [if TF] [error]
+    input dtype:
+            uint8.            [property Torch, TF, MS]
+            int8.             [property Torch, TF, MS]
+            int16.            [property Torch, TF, MS]
+            int32.            [property Torch, TF, MS, Paddle]
+            int64.            [property Torch, TF, MS, Paddle]
+            uint16.           [property TF]
+            uint32.           [property TF]
+            uint64.           [property TF]
+            float16.          [property Torch, TF, MS]
+            float32.          [property Torch, TF, MS, Paddle]
+            float64.          [property Torch, TF, MS, Paddle]
+            bfloat16.         [property Torch, TF, MS]
+            complex32.        [property Torch, MS, Complex]
+            complex64.        [property Torch, TF, MS, Complex]
+            complex128.       [property Torch, TF, MS, Complex]
+            bool.             [property TF, Paddle]
+            string.           [property TF]
+    input value:
+            any finite values.
+            NaN.
+            Inf.
+            finite complex numbers.                    [if Complex]
+            complex numbers containing Inf only.       [if Complex]
+            complex numbers containing NaN only.       [if Complex]
+            complex numbers containing both Inf and NaN. [if Complex]
+    dims type:
+            list of ints.            [property Torch, Paddle, MS]
+            tuple of ints.           [property Torch, MS]
+            Tensor of dtype int32 or int64. [property TF]
+    dims shape:
+            empty.                   [property Empty]
+            1-D sequence.            [property Vector]
+            rank >1 sequence.        [error]
+    dims value:
+            integer in [−rank(tensor), rank(tensor)).      [property InRange]
+            integers outside [−rank(tensor), rank(tensor)). [error]
+            duplicate indices.                             [if TF] [error]
+            non-integer values.                            [error]

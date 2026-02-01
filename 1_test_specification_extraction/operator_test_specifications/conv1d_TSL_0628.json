@@ -1,0 +1,91 @@
+### Operator name: conv1d
+### Description: Applies a 1D convolution on a 3-D input tensor with given kernel weight and optional bias, using configurable stride, padding, and dilation. PyTorch uses NCL format and supports TensorFloat32 and complex types; TensorFlow accepts NWC/NCW formats with float16/32/64; MindSpore provides pad_mode (‘same’, ‘valid’, ‘pad’) plus explicit padding; Paddle supports NCL/NLC and multiple padding specifications.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    input shape:
+        3-D tensor.                            [property Tensor3D]
+    input dtype:
+        uint8.                                 [if Torch || MS]
+        int8.                                  [if Torch || MS]
+        int16.                                 [if Torch || MS]
+        int32.                                 [if Torch || MS]
+        int64.                                 [if Torch || MS]
+        bfloat16.                              [if Torch || MS]
+        float16.                               [if Torch || TF || MS || Paddle]
+        float32.                               [if Torch || TF || MS || Paddle]
+        float64.                               [if Torch || TF || MS || Paddle]
+        complex32.                             [if Torch || MS]                [property Complex]
+        complex64.                             [if Torch || TF || MS]          [property Complex]
+        complex128.                            [if Torch || TF || MS]          [property Complex]
+    input value:
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.                [property Complex]
+        complex numbers containing Inf.        [property Complex]
+        complex numbers containing NaN.        [property Complex]
+
+    weight shape:
+        3-D tensor.                            [property Tensor3D]
+    weight dtype:
+        uint8.                                 [if Torch || MS]
+        int8.                                  [if Torch || MS]
+        int16.                                 [if Torch || MS]
+        int32.                                 [if Torch || MS]
+        int64.                                 [if Torch || MS]
+        bfloat16.                              [if Torch || MS]
+        float16.                               [if Torch || TF || MS || Paddle]
+        float32.                               [if Torch || TF || MS || Paddle]
+        float64.                               [if Torch || TF || MS || Paddle]
+        complex32.                             [if Torch || MS]                [property Complex]
+        complex64.                             [if Torch || TF || MS]          [property Complex]
+        complex128.                            [if Torch || TF || MS]          [property Complex]
+    weight value:
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.                [property Complex]
+        complex numbers containing Inf.        [property Complex]
+        complex numbers containing NaN.        [property Complex]
+
+    stride type:
+        int.
+        tuple of one int.
+    stride shape:
+        scalar.
+        tuple of length 1.
+    stride value:
+        >= 1.
+
+    padding type:
+        int.
+        tuple of one int.
+        str.
+    padding shape:
+        scalar.
+        tuple of length 1.
+    padding value:
+        >= 0.
+        'valid'.                               [if Torch || Paddle || MS]
+        'same'.                                [if Torch || Paddle || MS]
+        'pad'.                                 [if MS]
+        'VALID'.                               [if TF]
+        'SAME'.                                [if TF]
+
+    dilation type:
+        int.
+        tuple of one int.
+    dilation shape:
+        scalar.
+        tuple of length 1.
+    dilation value:
+        >= 1.

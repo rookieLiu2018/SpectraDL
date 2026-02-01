@@ -1,0 +1,33 @@
+### Operator name: ones
+### Description: Creates a tensor filled with ones, where `shape`/`size` defines its dimensions and `dtype` specifies its data type. The `shape` argument accepts individual integers (PyTorch, MindSpore), sequences of integers (all frameworks), or a 1-D Tensor (TensorFlow, MindSpore, Paddle). Dtype defaults to the framework global default if not provided.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    shape:
+        int scalar.           [if Torch || MS]
+        list of ints.         [if Torch || TF || MS || Paddle]
+        tuple of ints.        [if Torch || TF || MS || Paddle]
+        1-D Tensor.           [if TF || MS || Paddle]
+        non-positive values.  [error]
+    dtype:
+        uint8.                [if Torch]
+        int8.                 [if Torch]
+        int16.                [if Torch]
+        int32.                [if Torch || TF || MS || Paddle]
+        int64.                [if Torch || TF || MS || Paddle]
+        float16.              [if Torch || TF || MS || Paddle]
+        float32.              [if Torch || TF || MS || Paddle]
+        float64.              [if Torch || TF || MS || Paddle]
+        bfloat16.             [if Torch || TF || MS]
+        complex64.            [if Torch || TF || MS]
+        complex128.           [if Torch || TF || MS]
+        bool.                 [if Paddle]

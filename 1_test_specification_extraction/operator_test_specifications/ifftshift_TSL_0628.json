@@ -1,0 +1,49 @@
+### Operator name: ifftshift
+### Description: Inverse of fftshift for multidimensional tensors. Equivalent to numpy.fft.ifftshift: rearranges tensor back to original order; identical for even-length inputs but differs by one sample for odd-length inputs.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    Input shape:
+        empty.             [property Empty]
+        1-D tensor.        [property Vector]
+        tensor rank ≥ 2.   [property HighDim]
+    Input dtype:
+        uint8.
+        int8.
+        int16.
+        int32.
+        int64.
+        float16.
+        float32.
+        float64.
+        bfloat16.
+        complex32.         [property Complex]
+        complex64.         [property Complex]
+        complex128.        [property Complex]
+    Input value:
+        finite real numbers.                             [if !Complex]
+        Inf.                                             [if !Complex]
+        NaN.                                             [if !Complex]
+        finite complex numbers.                          [if Complex]
+        complex numbers containing Inf only.             [if Complex]
+        complex numbers containing NaN only.             [if Complex]
+        complex numbers containing both Inf and NaN.     [if Complex]
+    Axes type:
+        int.
+        tuple of ints.
+        None.
+    Axes shape:
+        scalar.
+        1-D sequence of ints.
+    Axes value:
+        integer axis index in range [−rank(input), rank(input) − 1].
+        sequence of integer axis indices in range [−rank(input), rank(input) − 1].
+        None. (Shifts all axes).

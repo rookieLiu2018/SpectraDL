@@ -1,0 +1,53 @@
+### Operator name: broadcast_to
+### Description: Broadcasts input tensor to a specified shape following standard broadcasting rules. PyTorch’s version calls `Tensor.expand` (no extra memory), TensorFlow and Paddle accept the target shape as a Tensor (`int32`/`int64` for TF, `int32` for Paddle) or Python list/tuple, while MindSpore and Paddle allow `-1` in the target shape to infer dimensions. Returns a tensor of the same dtype as input.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    Input dtype:
+        bool.            [if Paddle]
+        uint8.           [if Torch || TF || MS || Paddle]
+        uint16.          [if Paddle]
+        int8.            [if Torch || TF || MS]
+        int16.           [if Torch || TF || MS]
+        int32.           [if Torch || TF || MS || Paddle]
+        int64.           [if Torch || TF || MS || Paddle]
+        float16.         [if Torch || TF || MS || Paddle]
+        float32.         [if Torch || TF || MS || Paddle]
+        float64.         [if Torch || TF || MS || Paddle]
+        bfloat16.        [if Torch || TF || MS]
+        complex32.       [if Torch || TF || MS]  [property Complex]
+        complex64.       [if Torch || TF || MS]  [property Complex]
+        complex128.      [if Torch || TF || MS]  [property Complex]
+    Input shape:
+        empty.           [property Empty]
+        1-D tensor.      [property Vector]
+        tensor rank ≥ 2. [property HighDim]
+    Input value:
+        any finite values.                [property Finite]
+        Inf.
+        NaN.
+        any finite complex values.        [if Complex] [property Complex]
+        complex values containing Inf.    [if Complex] [property Complex]
+        complex values containing NaN.    [if Complex] [property Complex]
+        complex values containing both Inf and NaN. [if Complex] [property Complex]
+    Shape type:
+        list.            [if Torch || MS || Paddle]
+        tuple.           [if Torch || MS || Paddle]
+        torch.Size.      [if Torch]
+        Tensor[int32].   [if TF || Paddle]
+        Tensor[int64].   [if TF]
+    Shape shape:
+        1-D sequence.    [property Vector]
+    Shape value:
+        positive integer > 0.   [property Positive]
+        -1.                     [if MS || Paddle]
+        incompatible shape.     [error]

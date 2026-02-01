@@ -1,0 +1,40 @@
+### Operator name: eigh
+### Description: Computes the eigenvalue decomposition of a complex Hermitian or real symmetric matrix (including batched matrices), returning eigenvalues in ascending order and corresponding eigenvectors.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    A shape:
+        2-D matrix.                [property Matrix]
+        batch of 2-D matrices.     [property BatchMatrix]
+        incompatible shape.        [error]
+    A dtype:
+        uint8.                     [if TF]
+        int8.                      [if TF]
+        int16.                     [if TF]
+        int32.                     [if TF]
+        int64.                     [if TF]
+        float16.                   [if TF]
+        float32.                   [if Torch || TF || Paddle]
+        float64.                   [if Torch || TF || Paddle]
+        bfloat16.                  [if TF]
+        complex32.                 [if TF]                           [property Complex]
+        complex64.                 [if Torch || TF || Paddle]       [property Complex]
+        complex128.                [if Torch || TF || Paddle]       [property Complex]
+    A value:
+        any finite numbers.                                    
+        matrices containing NaN.              [property NaN]
+        matrices containing Inf.              [property Inf]
+        matrices containing both NaN and Inf. [property NaN, Inf]
+    UPLO type:
+        str.
+    UPLO value:
+        'L'.            [property Lower]
+        'U'.            [property Upper]
+        other strings.  [error]

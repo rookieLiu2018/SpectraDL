@@ -1,0 +1,39 @@
+### Operator name: ceil
+### Description: Returns a tensor with each element rounded up to the nearest integer element-wise. PyTorch returns a copy for integer inputs; TensorFlow retains input dtype; Paddle autocasts integer inputs to float32.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    Input dtype:
+        uint8.           [if Torch || MS || Paddle]
+        int8.            [if Torch || MS || Paddle]
+        int16.           [if Torch || MS || Paddle]
+        int32.           [if Torch || MS || Paddle || TF]
+        int64.           [if Torch || MS || Paddle]
+        bfloat16.        [if Torch || MS || Paddle || TF]
+        float16.         [if Torch || MS || Paddle || TF]
+        float32.         [if Torch || MS || Paddle || TF]
+        float64.         [if Torch || MS || Paddle || TF]
+        complex32.       [if Torch || MS] [property Complex]
+        complex64.       [if Torch || MS] [property Complex]
+        complex128.      [if Torch || MS] [property Complex]
+    Input shape:
+        empty.                   [property Empty]
+        1-D tensor.              [property Vector]
+        tensor rank ≥ 2.         [property HighDim]
+        incompatible shape.      [error]
+    Input value:
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.                      [if Complex]
+        complex numbers containing Inf only.         [if Complex]
+        complex numbers containing NaN only.         [if Complex]
+        complex numbers containing both Inf and NaN. [if Complex]

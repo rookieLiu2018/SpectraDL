@@ -1,0 +1,75 @@
+### Operator name: max_pool2d
+### Description: Applies a 2D max pooling over an input signal composed of several input planes.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+Input shape:
+    4-D tensor.           [property Torch || TF || MS || Paddle]
+    incompatible shape.   [error]
+Input dtype:
+    uint8.                [if TF || MS]
+    int8.                 [if TF || MS]
+    int16.                [if TF || MS]
+    int32.                [if TF || MS]
+    int64.                [if TF || MS]
+    uint16.               [if MS]
+    uint32.               [if MS]
+    uint64.               [if MS]
+    float16.              [if Torch || TF || MS || Paddle]
+    float32.              [if Torch || TF || MS || Paddle]
+    float64.              [if Torch || TF || MS || Paddle]
+    bfloat16.             [if TF]
+    complex64.            [if TF || MS]
+    complex128.           [if TF || MS]
+Input value:
+    finite real values.
+    Inf.
+    NaN.
+
+kernel_size type:
+    int.
+    tuple.
+    list.
+kernel_size shape:
+    scalar.
+    sequence of two ints.   [property Torch || MS || Paddle]
+    sequence of four ints.  [if TF]
+kernel_size value:
+    > 0.
+
+stride type:
+    int.
+    tuple.
+    list.
+stride shape:
+    scalar.
+    sequence of two ints.   [property Torch || MS || Paddle]
+    sequence of four ints.  [if TF]
+stride value:
+    > 0.
+
+padding type:
+    int.
+    tuple.
+    list.
+    string.
+padding shape:
+    scalar.                   [property Torch || MS || Paddle]
+    sequence of two ints.     [property Paddle]
+    sequence of four ints.    [property Paddle]
+    sequence of pairs of ints.[if TF]
+    enum string.             [if TF]
+padding value:
+    >= 0.                     [if int || tuple || list]
+    <= kernel_size / 2.      [if Torch || MS]
+    'VALID'.                 [if TF]
+    'SAME'.                  [if TF]

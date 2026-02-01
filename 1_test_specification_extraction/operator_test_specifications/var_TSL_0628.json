@@ -1,0 +1,57 @@
+### Operator name: var
+### Description: Computes the variance of elements across specified dimensions of a tensor. PyTorch and MindSpore support a correction (ddof) parameter for unbiased estimation; TensorFlow and Paddle use default unbiased reduction. TensorFlow returns real dtypes for complex inputs; Paddle restricts inputs to floating types.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+        Ascend.          [property Ascend]
+
+Parameters:
+    input shape:
+        scalar.                  [property Scalar]
+        1-D tensor.              [property Vector]
+        tensor rank ≥ 2.         [property ND]
+    input dtype:
+        uint8.                   [if Torch || MS]
+        int8.                    [if Torch || MS]
+        int16.                   [if Torch || MS]
+        int32.                   [if Torch || MS]
+        int64.                   [if Torch || MS]
+        bfloat16.                [if Torch || TF || MS]
+        float16.                 [if Torch || TF || MS || Paddle]
+        float32.                 [if Torch || TF || MS || Paddle]
+        float64.                 [if Torch || TF || MS || Paddle]
+        complex32.               [if Torch || TF || MS]  [property Complex]
+        complex64.               [if Torch || TF || MS]  [property Complex]
+        complex128.              [if Torch || TF || MS]  [property Complex]
+    input value:
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.                                  [if Complex]
+        complex numbers containing Inf only.                     [if Complex]
+        complex numbers containing NaN only.                     [if Complex]
+        complex numbers containing both Inf and NaN.             [if Complex]
+    dim type:
+        int.                     [if Torch || TF || MS || Paddle]
+        tuple of ints.           [if Torch || TF || MS]
+        list of ints.            [if Torch || TF || MS || Paddle]
+        NoneType.                [if Torch || TF || MS || Paddle]
+    dim shape:
+        scalar.                  [property Scalar]
+        1-D tensor.              [property Vector]
+    dim value:
+        None → reduce all dimensions.
+        integer within [−rank(input), rank(input)).
+        sequence elements within [−rank(input), rank(input)).
+    keepdim type:
+        bool.
+    keepdim value:
+        True.
+        False.

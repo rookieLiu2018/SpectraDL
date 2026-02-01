@@ -1,0 +1,44 @@
+### Operator name: transpose
+### Description: Swaps or permutes dimensions of the input tensor. In PyTorch and MindSpore two specified axes are interchanged; in TensorFlow and Paddle dimensions are reordered by a full permutation list. TensorFlow supports optional conjugation of complex inputs. PyTorch returns a view for strided tensors but materializes new storage for sparse CSR/BSR/CSC/BSC layouts, possibly changing sparse layout.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+Input dtype:
+    bool.            [if Paddle]
+    uint8.           [if Torch || MS || Paddle]
+    uint16.          [if Paddle]
+    int8.            [if Torch || MS || Paddle]
+    int16.           [if Torch || MS || Paddle]
+    int32.           [if Torch || MS || Paddle]
+    int64.           [if Torch || MS || Paddle]
+    bfloat16.        [if Torch || TF || MS || Paddle]
+    float16.         [if Torch || TF || MS || Paddle]
+    float32.         [if Torch || TF || MS || Paddle]
+    float64.         [if Torch || TF || MS || Paddle]
+    complex32.       [if Torch || MS]                      [property Complex]
+    complex64.       [if Torch || TF || MS || Paddle]      [property Complex]
+    complex128.      [if Torch || TF || MS || Paddle]      [property Complex]
+
+Input shape:
+    scalar.          [property Empty]
+    1-D tensor.      [property Vector]
+    tensor rank ≥ 2. [property HighDim]
+    incompatible shape. [error]
+
+Input value:
+    any.            
+    Inf.
+    NaN.
+    any complex.                   [if Complex]
+    complex containing Inf.        [if Complex]
+    complex containing NaN.        [if Complex]
+    complex containing Inf and NaN.[if Complex]

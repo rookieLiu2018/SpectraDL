@@ -1,0 +1,62 @@
+### Operator name: affine_grid
+### Description: Generates a 2D or 3D sampling grid from a batch of affine matrices for spatial transformer networks. Note: align_corners defaults to False in PyTorch and MindSpore, but True in Paddle.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    theta shape:
+        (N, 2, 3).        [property TwoD]
+        (N, 3, 4).        [property ThreeD]
+        other.            [error]
+
+    theta dtype:
+        uint8.            [if Torch]
+        int8.             [if Torch]
+        int16.            [if Torch]
+        int32.            [if Torch]
+        int64.            [if Torch]
+        bfloat16.         [if Torch]
+        float16.          [if Torch || MS]
+        float32.          [if Torch || MS || Paddle]
+        float64.          [if Torch || Paddle]
+        complex32.        [if Torch]  [property Complex]
+        complex64.        [if Torch]  [property Complex]
+        complex128.       [if Torch]  [property Complex]
+
+    theta value:
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.                      [if Complex]
+        complex numbers containing Inf only.         [if Complex]
+        complex numbers containing NaN only.         [if Complex]
+        complex numbers containing both Inf and NaN. [if Complex]
+
+    size type:
+        torch.Size.       [if Torch]
+        tuple of ints.    [if MS || Paddle]
+        list of ints.     [if Paddle]
+        Tensor.           [if Paddle]
+
+    size shape:
+        [N, C, H, W].     [property FourD]
+        [N, C, D, H, W].  [property FiveD]
+        other.            [error]
+
+    size value:
+        positive integers.  [property Positive]
+        size[0] != N.       [error]
+
+    align_corners type:
+        bool.
+
+    align_corners value:
+        True.
+        False.

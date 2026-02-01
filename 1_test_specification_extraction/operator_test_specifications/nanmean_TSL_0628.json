@@ -1,0 +1,89 @@
+### Operator name: nanmean
+### Description: Computes the mean of all non-NaN elements along specified dimensions, ignoring NaNs. If all values in the reduced dimensions are NaN, returns NaN. Supports floating point and complex inputs. PyTorch supports `out` and uses `dim`; TensorFlow variant lacks `out`; MindSpore uses `axis`/`keepdims`; Paddle supports `uint16`.
+
+Environments:
+    Framework:
+        torch.         [property Torch]
+        tensorflow.    [property TF]
+        mindspore.     [property MS]
+        paddle.        [property Paddle]
+    Device:
+        CPU.           [property CPU]
+        GPU.           [property GPU]
+
+Parameters:
+Input shape:
+    scalar.               [property Scalar]
+    1-D tensor.           [property Vector]
+    tensor rank ≥ 2.      [property HighDim]
+
+Input dtype:
+    uint8.                [if Torch || TF || MS]
+    uint16.               [if Paddle || Torch || TF || MS]
+    int8.                 [if Torch || TF || MS]
+    int16.                [if Torch || TF || MS]
+    int32.                [if Torch || TF || MS]
+    int64.                [if Torch || TF || MS]
+    float16.              [if Torch || TF || MS || Paddle]
+    float32.              [if Torch || TF || MS || Paddle]
+    float64.              [if Torch || TF || MS || Paddle]
+    bfloat16.             [if Torch || TF || MS]
+    complex32.            [if Torch || TF || MS]
+    complex64.            [if Torch || TF || MS]
+    complex128.           [if Torch || TF || MS]
+
+Input value:
+    finite real numbers.                  [property Real]
+    Inf.                                  [property Inf]
+    NaN.                                  [property NaN]
+    finite complex numbers.               [if Complex]
+    complex numbers containing Inf.       [if Complex]
+    complex numbers containing NaN.       [if Complex]
+
+dim type:
+    None.                 [property NoneVal]
+    int.                  [property Scalar]
+    tuple of ints.        [property Seq]
+
+dim shape:
+    scalar.               [property Scalar]
+    tuple of scalars.     [property Seq]
+
+dim value:
+    in [-r, r) when int.                      [property InRange]
+    in [-r, r) for all elements when tuple.   [property InRange]
+    out-of-range int.                         [error]
+    out-of-range tuple element.               [error]
+
+keepdim type:
+    bool.                 [property Bool]
+
+keepdim shape:
+    scalar.               [property Scalar]
+
+keepdim value:
+    True.
+    False.
+
+dtype type:
+    None.                 [property NoneVal]
+    dtype.                [property ParamType]
+
+dtype shape:
+    scalar.               [property Scalar]
+
+dtype value:
+    uint8.                [if Torch || TF || MS]
+    uint16.               [if Paddle || Torch || TF || MS]
+    int8.                 [if Torch || TF || MS]
+    int16.                [if Torch || TF || MS]
+    int32.                [if Torch || TF || MS]
+    int64.                [if Torch || TF || MS]
+    float16.              [if Torch || TF || MS || Paddle]
+    float32.              [if Torch || TF || MS || Paddle]
+    float64.              [if Torch || TF || MS || Paddle]
+    bfloat16.             [if Torch || TF || MS]
+    complex32.            [if Torch || TF || MS]
+    complex64.            [if Torch || TF || MS]
+    complex128.           [if Torch || TF || MS]
+    None.                 [property NoneVal]

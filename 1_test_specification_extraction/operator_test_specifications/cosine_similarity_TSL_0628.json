@@ -1,0 +1,65 @@
+### Operator name: cosine_similarity
+### Description: Computes the cosine similarity between two input tensors along a specified dimension, returning a Tensor of similarity scores in [−1, 1] (TensorFlow returns the negative similarity for use as a loss).
+
+Environments:
+    Framework:
+        torch.       [property Torch]
+        tensorflow.  [property TF]
+        mindspore.   [property MS]
+        paddle.      [property Paddle]
+    Device:
+        CPU.         [property CPU]
+        GPU.         [property GPU]
+Parameters:
+    x1 shape:
+        scalar.
+        1-D tensor.
+        n-D tensor.
+    x1 dtype:
+        uint8.      [if Torch]
+        int8.       [if Torch]
+        int16.      [if Torch]
+        int32.      [if Torch]
+        int64.      [if Torch]
+        float16.    [if Torch || TF || MS]
+        float32.    [if Torch || TF || MS || Paddle]
+        float64.    [if Torch || TF || MS || Paddle]
+        bfloat16.   [if Torch || TF || MS]
+        complex32.  [if Torch || TF || MS]  [property Complex]
+        complex64.  [if Torch || TF || MS]  [property Complex]
+        complex128. [if Torch || TF || MS]  [property Complex]
+    x1 value:
+        any.
+    x2 shape:
+        scalar.
+        1-D tensor.
+        n-D tensor.
+    x2 dtype:
+        uint8.      [if Torch]
+        int8.       [if Torch]
+        int16.      [if Torch]
+        int32.      [if Torch]
+        int64.      [if Torch]
+        float16.    [if Torch || TF || MS]
+        float32.    [if Torch || TF || MS || Paddle]
+        float64.    [if Torch || TF || MS || Paddle]
+        bfloat16.   [if Torch || TF || MS]
+        complex32.  [if Torch || TF || MS]  [property Complex]
+        complex64.  [if Torch || TF || MS]  [property Complex]
+        complex128. [if Torch || TF || MS]  [property Complex]
+    x2 value:
+        any.
+    dim type:
+        int.
+    dim shape:
+        scalar.
+    dim value:
+        any integer.
+    eps type:
+        float.
+    eps shape:
+        scalar.
+    eps value:
+        positive real.
+        zero.           [error]
+        negative real.  [error]

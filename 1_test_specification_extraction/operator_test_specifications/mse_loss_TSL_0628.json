@@ -1,0 +1,68 @@
+### Operator name: mse_loss
+### Description: Measures the element-wise mean squared error between input and target tensors, with optional weighting in PyTorch and configurable reduction methods (TensorFlow supports extra modes) across all frameworks.
+
+Environments:
+    Framework:
+        torch.       [property Torch]
+        tensorflow.  [property TF]
+        mindspore.   [property MS]
+        paddle.      [property Paddle]
+    Device:
+        CPU.         [property CPU]
+        GPU.         [property GPU]
+
+Parameters:
+    input shape:
+        scalar.
+        1-D tensor.
+        tensor rank ≥ 2.
+    input dtype:
+        uint8.            [if Torch || MS]
+        int8.             [if Torch || MS]
+        int16.            [if Torch || MS]
+        int32.            [if Torch || MS]
+        int64.            [if Torch || MS]
+        float16.          [if Torch || TF || MS]
+        float32.          [if Torch || TF || MS || Paddle]
+        float64.          [if Torch || TF || MS || Paddle]
+        bfloat16.         [if Torch || TF || MS]
+        complex32.        [if Torch || MS]  [property Complex]
+        complex64.        [if Torch || TF || MS]  [property Complex]
+        complex128.       [if Torch || TF || MS]  [property Complex]
+    input value:
+        finite real numbers.
+        finite complex numbers.             [if Complex]
+        Inf.
+        NaN.
+    target shape:
+        scalar.
+        1-D tensor.
+        tensor rank ≥ 2.
+    target dtype:
+        uint8.            [if Torch || MS]
+        int8.             [if Torch || MS]
+        int16.            [if Torch || MS]
+        int32.            [if Torch || MS]
+        int64.            [if Torch || MS]
+        float16.          [if Torch || TF || MS]
+        float32.          [if Torch || TF || MS || Paddle]
+        float64.          [if Torch || TF || MS || Paddle]
+        bfloat16.         [if Torch || TF || MS]
+        complex32.        [if Torch || MS]  [property Complex]
+        complex64.        [if Torch || TF || MS]  [property Complex]
+        complex128.       [if Torch || TF || MS]  [property Complex]
+    target value:
+        finite real numbers.
+        finite complex numbers.             [if Complex]
+        Inf.
+        NaN.
+    reduction type:
+        string.
+    reduction shape:
+        scalar.
+    reduction value:
+        'none'.                         [if Torch || MS || Paddle || TF]
+        'mean'.                         [if Torch || MS || Paddle || TF]
+        'sum'.                          [if Torch || MS || Paddle || TF]
+        'sum_over_batch_size'.          [if TF]
+        'mean_with_sample_weight'.      [if TF]

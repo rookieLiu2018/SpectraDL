@@ -1,0 +1,42 @@
+### Operator name: atleast_2d
+### Description: Converts inputs to at least 2-D tensors by adding dimensions to 0-D or 1-D inputs, while leaving 2-D and higher inputs unchanged. Accepts one or multiple input tensors; returns a single tensor for one input and a tuple (torch) or list (TensorFlow, MindSpore, Paddle) of tensors for multiple inputs.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    Input dtype:
+        uint8.           [if Torch || TF || MS || Paddle]
+        int8.            [if Torch || TF || MS || Paddle]
+        int16.           [if Torch || TF || MS || Paddle]
+        int32.           [if Torch || TF || MS || Paddle]
+        int64.           [if Torch || TF || MS || Paddle]
+        float16.         [if Torch || TF || MS || Paddle]
+        float32.         [if Torch || TF || MS || Paddle]
+        float64.         [if Torch || TF || MS || Paddle]
+        bfloat16.        [if Torch || TF || MS || Paddle]
+        complex32.       [if Torch || TF || MS]           [property Complex]
+        complex64.       [if Torch || TF || MS || Paddle] [property Complex]
+        complex128.      [if Torch || TF || MS || Paddle] [property Complex]
+        bool.            [if Paddle]
+
+    Input shape:
+        empty.           [property Empty]
+        1-D tensor.      [property Vector]
+        tensor rank ≥ 2. [property HighDim]
+
+    Input value:
+        finite real numbers.
+        infinite real numbers.
+        NaN.
+        finite complex numbers.                         [if Complex]
+        complex numbers containing Inf.                 [if Complex]
+        complex numbers containing NaN.                 [if Complex]
+        complex numbers containing both Inf and NaN.    [if Complex]

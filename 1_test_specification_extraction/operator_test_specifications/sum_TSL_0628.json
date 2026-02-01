@@ -1,0 +1,77 @@
+### Operator name: sum
+### Description: Computes the sum of tensor elements over specified dimensions, optionally retaining reduced dimensions and supporting an explicit dtype cast to prevent overflow; framework behavior differs in default dtype promotion and boolean/integer handling.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    Input shape:
+        empty.            [property Empty]
+        1-D tensor.       [property Vector]
+        tensor rank ≥ 2.  [property HighDim]
+    Input dtype:
+        bool.             [if Paddle]
+        uint8.            [if Torch || Paddle]
+        int8.             [if Torch || Paddle]
+        int16.            [if Torch || Paddle]
+        int32.            [if Torch || Paddle]
+        int64.            [if Torch || Paddle]
+        bfloat16.         [if Torch || TF || MS || Paddle]
+        float16.          [if Torch || TF || MS || Paddle]
+        float32.          [if Torch || TF || MS || Paddle]
+        float64.          [if Torch || TF || MS || Paddle]
+        complex64.        [if Torch || TF || MS || Paddle]  [property Complex]
+        complex128.       [if Torch || TF || MS || Paddle]  [property Complex]
+    Input value:
+        finite real numbers.                        [property Real]
+        finite complex numbers.                     [if Complex]
+        Inf.                                        
+        NaN.                                        
+        complex numbers with Inf only.              [if Complex]
+        complex numbers with NaN only.              [if Complex]
+        complex numbers with both Inf and NaN.      [if Complex]
+    Dim type:
+        int.                                       
+        tuple of ints.                             
+        list of ints.                              
+        None.               [property None]
+    Dim shape:
+        scalar.                                    
+    Dim value:
+        in range [-rank(input), rank(input)).      
+    Keepdim type:
+        bool.                                      
+    Keepdim shape:
+        scalar.                                    
+    Keepdim value:
+        True.                                      
+        False.                                     
+    Dtype type:
+        torch.dtype.       [if Torch]
+        DType.             [if TF]
+        mindspore.dtype.   [if MS]
+        str.               [if Paddle]
+        paddle.dtype.      [if Paddle]
+        np.dtype.          [if Paddle]
+        None.              [property None]
+    Dtype shape:
+        scalar.                                    
+    Dtype value:
+        bool.             [if Paddle]
+        uint8.            [if Torch || Paddle]
+        int8.             [if Torch || Paddle]
+        int16.            [if Torch || Paddle]
+        int32.            [if Torch || Paddle]
+        int64.            [if Torch || Paddle]
+        bfloat16.         [if Torch || TF || MS || Paddle]
+        float16.          [if Torch || TF || MS || Paddle]
+        float32.          [if Torch || TF || MS || Paddle]
+        float64.          [if Torch || TF || MS || Paddle]
+        complex64.        [if Torch || TF || MS || Paddle]  [property Complex]
+        complex128.       [if Torch || TF || MS || Paddle]  [property Complex]

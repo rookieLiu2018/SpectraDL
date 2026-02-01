@@ -1,0 +1,75 @@
+### Operator name: where
+### Description: Returns a tensor of elements selected from `x` or `y` based on a boolean `condition`. In multiplex mode, broadcasts `condition`, `x`, and `y`, selecting elements from `x` where `condition` is true and from `y` where `condition` is false. When only `condition` is provided (torch, tensorflow, paddle), returns the indices of true (non-zero) elements.
+
+Environments:
+    Framework:
+        torch.          [property Torch]
+        tensorflow.     [property TF]
+        mindspore.      [property MS]
+        paddle.         [property Paddle]
+    Device:
+        CPU.            [property CPU]
+        GPU.            [property GPU]
+
+Parameters:
+    condition dtype:
+        bool.           [property Bool]
+    condition shape:
+        scalar.         [property Scalar]
+        1-D tensor.     [property Vector]
+        tensor rank ≥ 2. [property HighDim]
+    condition value:
+        True.
+        False.
+    x dtype:
+        uint8.          [property Int]
+        int8.           [property Int]
+        int16.          [property Int]
+        int32.          [property Int]
+        int64.          [property Int]
+        float16.        [property Real]
+        float32.        [property Real]
+        float64.        [property Real]
+        bfloat16.       [property Real]
+        complex32.      [property Complex]
+        complex64.      [property Complex]
+        complex128.     [property Complex]
+    x shape:
+        scalar.         [property Scalar]
+        1-D tensor.     [property Vector]
+        tensor rank ≥ 2. [property HighDim]
+        incompatible shapes. [error]
+    x value:
+        finite real numbers.                           [property Real]
+        Inf.                                          [property Inf]
+        NaN.                                          [property NaN]
+        finite complex numbers.                       [property Complex]
+        complex numbers containing Inf.               [property Complex, Inf]
+        complex numbers containing NaN.               [property Complex, NaN]
+        complex numbers containing both Inf and NaN.  [property Complex, Inf, NaN]
+    y dtype:
+        uint8.          [property Int]
+        int8.           [property Int]
+        int16.          [property Int]
+        int32.          [property Int]
+        int64.          [property Int]
+        float16.        [property Real]
+        float32.        [property Real]
+        float64.        [property Real]
+        bfloat16.       [property Real]
+        complex32.      [property Complex]
+        complex64.      [property Complex]
+        complex128.     [property Complex]
+    y shape:
+        scalar.         [property Scalar]
+        1-D tensor.     [property Vector]
+        tensor rank ≥ 2. [property HighDim]
+        incompatible shapes. [error]
+    y value:
+        finite real numbers.                           [property Real]
+        Inf.                                          [property Inf]
+        NaN.                                          [property NaN]
+        finite complex numbers.                       [property Complex]
+        complex numbers containing Inf.               [property Complex, Inf]
+        complex numbers containing NaN.               [property Complex, NaN]
+        complex numbers containing both Inf and NaN.  [property Complex, Inf, NaN]

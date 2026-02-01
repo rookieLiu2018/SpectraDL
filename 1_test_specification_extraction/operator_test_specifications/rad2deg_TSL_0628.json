@@ -1,0 +1,39 @@
+### Operator name: rad2deg
+### Description: Converts each element of the input tensor from radians to degrees element-wise. PyTorch supports an optional out parameter and a wide range of dtypes; TensorFlow provides a NumPy-compatible variant without out support; MindSpore restricts to float16/32/64; Paddle supports float32/64 and autocasts integer inputs to float32.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    Input dtype:
+        uint8.           [if Torch]
+        int8.            [if Torch]
+        int16.           [if Torch]
+        int32.           [if Torch || Paddle]
+        int64.           [if Torch || Paddle]
+        float16.         [if Torch || TF || MS]
+        float32.         [if Torch || TF || MS || Paddle]
+        float64.         [if Torch || TF || MS || Paddle]
+        bfloat16.        [if Torch || TF]
+        complex32.       [if Torch]                          [property Complex]
+        complex64.       [if Torch || TF]                     [property Complex]
+        complex128.      [if Torch || TF]                     [property Complex]
+    Input shape:
+        empty.                [property Empty]
+        1-D tensor.           [property Vector]
+        tensor rank ≥ 2.      [property HighDim]
+        incompatible shape.   [error]
+    Input value:
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.                         [if Complex]
+        complex numbers containing Inf only.            [if Complex]
+        complex numbers containing NaN only.            [if Complex]
+        complex numbers containing both Inf and NaN.    [if Complex]

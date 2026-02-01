@@ -1,0 +1,40 @@
+### Operator name: softplus
+### Description: Applies element-wise Softplus activation, computing 1/β * log(1 + exp(β * x)). PyTorch and Paddle expose optional β and threshold parameters for numerical stability; TensorFlow uses β=1 and does not expose a threshold.
+
+Environments:
+    Framework:
+        torch.         [property Torch]
+        tensorflow.    [property TF]
+        paddle.        [property Paddle]
+    Device:
+        CPU.           [property CPU]
+        GPU.           [property GPU]
+Parameters:
+Input dtype:
+    uint8.           [if Torch || TF]
+    int8.            [if Torch || TF]
+    int16.           [if Torch || TF]
+    int32.           [if Torch || TF]
+    int64.           [if Torch || TF]
+    float16.         [if Torch || TF]
+    float32.         [if Torch || TF || Paddle]
+    float64.         [if Torch || TF || Paddle]
+    bfloat16.        [if Torch || TF]
+    complex32.       [if Torch || TF]                      [property Complex]
+    complex64.       [if Torch || TF || Paddle]            [property Complex]
+    complex128.      [if Torch || TF || Paddle]            [property Complex]
+
+Input shape:
+    empty.             [property Empty]
+    1-D tensor.        [property Vector]
+    n-D tensor.        [property HighDim]
+    incompatible shape.  [error]
+
+Input value:
+    finite real numbers.
+    Inf.
+    NaN.
+    finite complex numbers.                        [if Complex]
+    complex numbers containing Inf only.           [if Complex]
+    complex numbers containing NaN only.           [if Complex]
+    complex numbers containing both Inf and NaN.   [if Complex]

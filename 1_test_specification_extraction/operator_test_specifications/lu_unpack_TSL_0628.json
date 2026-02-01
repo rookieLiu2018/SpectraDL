@@ -1,0 +1,71 @@
+### Operator name: lu_unpack
+### Description: Unpacks the LU decomposition data returned by lu_factor into a permutation matrix P, a lower-triangular matrix L, and an upper-triangular matrix U.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    LU_data shape:
+        2-D tensor (matrix).           [property Matrix]
+        n-D tensor with rank > 2.      [property Batch]
+        tensor with rank < 2.          [error]
+    LU_data dtype:
+        uint8.           [if Torch || MS || Paddle]
+        int8.            [if Torch || MS || Paddle]
+        int16.           [if Torch || MS || Paddle]
+        int32.           [if Torch || MS || Paddle]
+        int64.           [if Torch || MS || Paddle]
+        float16.         [if Torch || MS || Paddle]
+        float32.         [if Torch || MS || Paddle]
+        float64.         [if Torch || MS || Paddle]
+        bfloat16.        [if Torch || MS || Paddle]
+        complex64.       [if Torch || MS || Paddle]  [property Complex]
+        complex128.      [if Torch || MS || Paddle]  [property Complex]
+    LU_data value:
+        finite real numbers.
+        ±Inf.
+        NaN.
+        finite complex numbers.                        [if Complex]
+        complex numbers containing Inf only.           [if Complex]
+        complex numbers containing NaN only.           [if Complex]
+        complex numbers containing both Inf and NaN.   [if Complex]
+    LU_pivots shape:
+        n-D tensor with rank ≥ 1.       [property Vector]
+        tensor with rank < 1.           [error]
+    LU_pivots dtype:
+        uint8.           [if Torch || MS || Paddle]
+        int8.            [if Torch || MS || Paddle]
+        int16.           [if Torch || MS || Paddle]
+        int32.           [if Torch || MS || Paddle]
+        int64.           [if Torch || MS || Paddle]
+        float16.         [if Torch || MS || Paddle]
+        float32.         [if Torch || MS || Paddle]
+        float64.         [if Torch || MS || Paddle]
+        bfloat16.        [if Torch || MS || Paddle]
+        complex64.       [if Torch || MS || Paddle]  [property Complex]
+        complex128.      [if Torch || MS || Paddle]  [property Complex]
+    LU_pivots value:
+        integer within valid pivot index range.
+        non-integer values.             [error]
+        ±Inf.                            [error]
+        NaN.                             [error]
+        complex numbers.                 [error]
+    unpack_data type:
+        bool.
+    unpack_data shape:
+        scalar.
+    unpack_data value:
+        True.
+        False.
+    unpack_pivots type:
+        bool.
+    unpack_pivots shape:
+        scalar.
+    unpack_pivots value:
+        True.
+        False.

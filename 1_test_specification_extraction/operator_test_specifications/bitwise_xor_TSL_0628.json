@@ -1,0 +1,50 @@
+### Operator name: bitwise_xor
+### Description: Computes the element-wise bitwise exclusive OR (XOR) of two input tensors. Supports integral types across all frameworks, Boolean types in PyTorch, MindSpore, and Paddle, and additional unsigned integer types (uint16, uint32, uint64) in TensorFlow. Follows standard broadcasting rules.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    Input dtype:
+        bool.             [if Torch || MS || Paddle] [property Bool]
+        uint8.            [if Torch || TF || MS || Paddle]
+        uint16.           [if TF]
+        uint32.           [if TF]
+        uint64.           [if TF]
+        int8.             [if Torch || TF || MS || Paddle]
+        int16.            [if Torch || TF || MS || Paddle]
+        int32.            [if Torch || TF || MS || Paddle]
+        int64.            [if Torch || TF || MS || Paddle]
+    Input shape:
+        equal shapes.          [property EqualShape]
+        broadcastable shapes.  [property Broadcastable]
+        incompatible shapes.   [error]
+    Input value:
+        integer within type range.
+        True.                   [if Bool]
+        False.                  [if Bool]
+    other shape:
+        broadcastable with input.    [property BroadCast]
+        incompatible with input.     [error]
+    other dtype:
+        bool.      [if Torch || TF || MS || Paddle] [property Bool]
+        uint8.     [if Torch || TF || MS || Paddle] [property Unsigned]
+        uint16.    [if TF]                            [property Unsigned]
+        uint32.    [if TF]                            [property Unsigned]
+        uint64.    [if TF]                            [property Unsigned]
+        int8.      [if Torch || TF || MS || Paddle] [property Signed]
+        int16.     [if Torch || TF || MS || Paddle] [property Signed]
+        int32.     [if Torch || TF || MS || Paddle] [property Signed]
+        int64.     [if Torch || TF || MS || Paddle] [property Signed]
+    other value:
+        integer values.   [if Signed || Unsigned]
+        boolean values.   [if Bool]
+        NaN.              [error]
+        Inf.              [error]
+        complex numbers.  [error]

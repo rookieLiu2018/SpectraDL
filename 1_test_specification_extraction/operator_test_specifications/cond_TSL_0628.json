@@ -1,0 +1,45 @@
+### Operator name: cond
+### Description: Computes the condition number of a matrix or batches of matrices with respect to a matrix norm.
+
+Environments:
+    Framework:
+        torch.       [property Torch]
+        paddle.      [property Paddle]
+        mindspore.   [property MS]
+    Device:
+        CPU.         [property CPU]
+        GPU.         [property GPU]
+Parameters:
+    A shape:
+            (*, m, n).                  [property RectBatch]
+            (*, n, n).                  [property SquareBatch]
+            non-matrix shape.           [error]
+    A dtype:
+            float32.                    [if Torch || Paddle || MS]
+            float64.                    [if Torch || Paddle || MS]
+            complex64.                  [if Torch]
+            complex128.                 [if Torch]
+    A value:
+            finite real numbers.
+            real numbers containing Inf.
+            real numbers containing NaN.
+            finite complex numbers.                               [if Torch]
+            complex numbers containing Inf.                        [if Torch]
+            complex numbers containing NaN.                        [if Torch]
+    p type:
+            NoneType.                   [property NoneType]
+            int.                        [property IntNorm]
+            float.                      [property FloatNorm]
+            string.                     [property StringNorm]
+    p shape:
+            scalar.                     [property Scalar]
+    p value:
+            None.
+            'fro'.
+            'nuc'.
+            inf.
+            -inf.
+            1.
+            -1.
+            2.
+            -2.

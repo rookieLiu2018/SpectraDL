@@ -1,0 +1,54 @@
+### Operator name: celu  
+### Description: Applies element-wise Continuously Differentiable Exponential Linear Units (CELU): CELU(x) = max(0, x) + min(0, α * (exp(x/α) - 1)).
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+Input dtype:
+    uint8.            [if Torch || TF]
+    int8.             [if Torch || TF]
+    int16.            [if Torch || TF]
+    int32.            [if Torch || TF]
+    int64.            [if Torch || TF]
+    bfloat16.         [if Torch || TF]
+    float16.          [if Torch || TF || MS || Paddle]
+    float32.          [if Torch || TF || MS || Paddle]
+    float64.          [if Torch || TF || Paddle]
+    complex32.        [if Torch || TF]  [property Complex]
+    complex64.        [if Torch || TF]  [property Complex]
+    complex128.       [if Torch || TF]  [property Complex]
+
+Input shape:
+    scalar.            [property Scalar]
+    1-D tensor.        [property Vector]
+    tensor rank ≥ 2.   [property HighDim]
+    incompatible shape.[error]
+
+Input value:
+    finite real numbers.
+    Inf.
+    NaN.
+    finite complex numbers.                     [if Torch || TF]
+    complex numbers containing Inf only.        [if Torch || TF]
+    complex numbers containing NaN only.        [if Torch || TF]
+    complex numbers containing both Inf and NaN.[if Torch || TF]
+
+alpha type:
+    float.
+
+alpha shape:
+    scalar.
+
+alpha value:
+    0.                                         [error] [if MS]
+    non-zero finite real.
+    Inf.
+    NaN.

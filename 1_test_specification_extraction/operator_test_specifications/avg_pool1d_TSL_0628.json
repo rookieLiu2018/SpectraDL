@@ -1,0 +1,78 @@
+### Operator name: avg_pool1d
+### Description: Applies 1D average pooling on 3-D input tensors (N, C, L) with specified window size, stride, and padding; TensorFlow supports 'VALID'/'SAME' padding and length-3 ksize/strides, while other frameworks use numeric padding and length-1 sequences.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+input shape:
+    3-D tensor.           [property Rank3]
+    other shapes.         [error]
+input dtype:
+    uint8.                [if Torch || MS || TF]
+    int8.                 [if Torch || MS || TF]
+    int16.                [if Torch || MS || TF]
+    int32.                [if Torch || MS || TF]
+    int64.                [if Torch || MS || TF]
+    float16.              [if Torch || MS || TF || Paddle]
+    float32.              [if Torch || MS || TF || Paddle]
+    float64.              [if Torch || MS || TF || Paddle]
+    bfloat16.             [if Torch || MS || TF]
+    complex32.            [if Torch || MS || TF]  [property Complex]
+    complex64.            [if Torch || MS || TF]  [property Complex]
+    complex128.           [if Torch || MS || TF]  [property Complex]
+input value:
+    finite real number.
+    +Inf.
+    -Inf.
+    NaN.
+    finite complex number.               [if Complex]
+    complex number containing Inf.       [if Complex]
+    complex number containing NaN.       [if Complex]
+kernel_size type:
+    int.
+    list[int].
+    tuple[int].
+kernel_size shape:
+    scalar.             [property Scalar]
+    1-D of length 1.    [property List1]
+    1-D of length 3.    [property List3] [if TF]
+kernel_size value:
+    integer ≥ 1.        [property Positive]
+    integer ≤ 0.        [error]
+    integer > 255.      [error] [if MS]
+stride type:
+    int.
+    list[int].
+    tuple[int].
+stride shape:
+    scalar.             [property Scalar]
+    1-D of length 1.    [property List1]
+    1-D of length 3.    [property List3] [if TF]
+stride value:
+    integer ≥ 1.        [property Positive]
+    integer ≤ 0.        [error]
+    integer > 63.       [error] [if MS]
+padding type:
+    int.
+    list[int].
+    tuple[int].
+    string.             [if TF]
+padding shape:
+    scalar.             [property Scalar]
+    1-D of length 1.    [property List1] [if Torch || MS || Paddle]
+    1-D of length 2.    [property List2] [if Paddle]
+    list of pairs.      [property Pairs] [if Paddle]
+    string scalar.      [property Str] [if TF]
+padding value:
+    integer ≥ 0.        [property NonNeg]
+    integer < 0.        [error]
+    'VALID'.            [if TF]
+    'SAME'.             [if TF]
+    other strings.      [error]

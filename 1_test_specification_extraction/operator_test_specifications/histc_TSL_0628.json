@@ -1,0 +1,59 @@
+### Operator name: histc
+### Description: Computes the histogram of input tensor elements by sorting them into equal-width bins between min and max; if min and max are both zero, the data’s minimum and maximum values are used. Elements outside the range and NaN values are ignored in most frameworks, while TensorFlow maps out-of-range values to the first or last bin.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    input shape:
+        scalar.
+        1-D tensor.
+        tensor rank ≥ 2.
+    input dtype:
+        uint8.           [if Torch || TF || MS]
+        int8.            [if Torch || TF || MS]
+        int16.           [if Torch || TF || MS]
+        int32.           [if Torch || TF || MS || Paddle]
+        int64.           [if Torch || TF || MS || Paddle]
+        float16.         [if Torch || TF || MS]
+        float32.         [if Torch || TF || MS || Paddle]
+        float64.         [if Torch || TF || MS || Paddle]
+        bfloat16.        [if Torch || TF || MS]
+        complex32.       [if Torch || TF || MS]  [property Complex]
+        complex64.       [if Torch || TF || MS]  [property Complex]
+        complex128.      [if Torch || TF || MS]  [property Complex]
+    input value:
+        finite real numbers.
+        Inf.
+        -Inf.
+        NaN.
+        complex numbers.  [error]
+    bins type:
+        int.
+    bins shape:
+        scalar.
+    bins value:
+        integer ≥ 1.
+        integer ≤ 0.       [error]
+    min type:
+        int.
+        float.
+    min shape:
+        scalar.
+    min value:
+        real < max.
+        real ≥ max.        [error]
+    max type:
+        int.
+        float.
+    max shape:
+        scalar.
+    max value:
+        real > min.
+        real ≤ min.        [error]

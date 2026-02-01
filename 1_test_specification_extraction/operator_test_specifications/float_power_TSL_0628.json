@@ -1,0 +1,65 @@
+### Operator name: float_power
+### Description: Raises each element of input to the power of exponent element-wise in double precision. Unlike torch.pow, this always computes in float64 for real inputs and complex128 for complex inputs. MindSpore casts real inputs and exponents to float64 (complex types unsupported). TensorFlow variant follows NumPy’s float_power semantics and does not support the `out` argument.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    input shape:
+        scalar.             [property Scalar]
+        1-D tensor.         [property Vector]
+        tensor rank ≥ 2.    [property HighDim]
+        incompatible shape. [error]
+    input dtype:
+        uint8.              [if Torch || TF || MS]
+        int8.               [if Torch || TF || MS]
+        int16.              [if Torch || TF || MS]
+        int32.              [if Torch || TF || MS]
+        int64.              [if Torch || TF || MS]
+        float16.            [if Torch || TF || MS]
+        float32.            [if Torch || TF || MS]
+        float64.            [if Torch || TF || MS]
+        bfloat16.           [if Torch || TF]
+        complex32.          [if Torch]             [property Complex]
+        complex64.          [if Torch || TF]        [property Complex]
+        complex128.         [if Torch || TF]        [property Complex]
+    input value:
+        finite real numbers.                              [property Real]
+        Inf.
+        NaN.
+        finite complex numbers.                           [if Complex]
+        complex numbers containing Inf only.              [if Complex]
+        complex numbers containing NaN only.              [if Complex]
+        complex numbers containing both Inf and NaN.      [if Complex]
+    exponent shape:
+        scalar.             [property Scalar]
+        1-D tensor.         [property Vector]
+        tensor rank ≥ 2.    [property HighDim]
+        incompatible shape. [error]
+    exponent dtype:
+        uint8.              [if Torch || TF || MS]
+        int8.               [if Torch || TF || MS]
+        int16.              [if Torch || TF || MS]
+        int32.              [if Torch || TF || MS]
+        int64.              [if Torch || TF || MS]
+        float16.            [if Torch || TF || MS]
+        float32.            [if Torch || TF || MS]
+        float64.            [if Torch || TF || MS]
+        bfloat16.           [if Torch || TF]
+        complex32.          [if Torch]             [property Complex]
+        complex64.          [if Torch || TF]        [property Complex]
+        complex128.         [if Torch || TF]        [property Complex]
+    exponent value:
+        finite real numbers.                              [property Real]
+        Inf.
+        NaN.
+        finite complex numbers.                           [if Complex]
+        complex numbers containing Inf only.              [if Complex]
+        complex numbers containing NaN only.              [if Complex]
+        complex numbers containing both Inf and NaN.      [if Complex]

@@ -1,0 +1,45 @@
+### Operator name: triu
+### Description: Returns the upper triangular part of matrices (2-D tensor) or batches of matrices, setting elements below the specified diagonal to zero. For tensors with ndim > 2, the operation applies to the final two dimensions.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        paddle.          [property Paddle]
+        mindspore.       [property MS]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    input shape:
+            2-D tensor.               [property Matrix]
+            n-D tensor, n > 2.         [property HighDim]
+            tensor rank < 2.           [error]
+    input dtype:
+            uint8.                     [if Torch]
+            int8.                      [if Torch]
+            int16.                     [if Torch]
+            int32.                     [if Torch || Paddle]
+            int64.                     [if Torch || Paddle]
+            float16.                   [if Torch || TF]
+            float32.                   [if Torch || TF || Paddle]
+            float64.                   [if Torch || TF || Paddle]
+            bfloat16.                  [if Torch || TF]
+            complex32.                 [if Torch]           [property Complex]
+            complex64.                 [if Torch || TF || Paddle]  [property Complex]
+            complex128.                [if Torch || TF || Paddle]  [property Complex]
+    input value:
+            any finite real number.
+            Inf.
+            NaN.
+            any finite complex number.                   [if Complex]
+            complex number containing Inf.               [if Complex]
+            complex number containing NaN.               [if Complex]
+            complex number containing both Inf and NaN.  [if Complex]
+    diagonal type:
+            int.
+    diagonal shape:
+            scalar.
+    diagonal value:
+            any integer.

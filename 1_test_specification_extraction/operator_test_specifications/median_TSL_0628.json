@@ -1,0 +1,52 @@
+### Operator name: median
+### Description: Computes the median of input tensor elements. When no axis is specified, returns the lower median of all elements; with a specified axis, returns median values and their indices where supported. Paddle offers ‘avg’ (mean of two medians) or ‘min’ (lower median) modes, PyTorch and MindSpore return both values and indices for axis reduction, while TensorFlow returns only median values.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+Input shape:
+    scalar.
+    n-D tensor.
+Input dtype:
+    uint8.           [if Torch || Paddle]
+    int8.            [if Torch || Paddle]
+    int16.           [if Torch || Paddle]
+    int32.           [if Torch || Paddle || MS]
+    int64.           [if Torch || Paddle || MS]
+    bfloat16.        [if Torch || TF || Paddle]
+    float16.         [if Torch || TF || MS || Paddle]
+    float32.         [if Torch || TF || MS || Paddle]
+    float64.         [if Torch || TF || MS || Paddle]
+    complex32.       [if Torch]               [property Complex]
+    complex64.       [if Torch || TF]         [property Complex]
+    complex128.      [if Torch || TF]         [property Complex]
+Input value:
+    any finite real number.
+    Inf.
+    -Inf.
+    NaN.
+    finite complex numbers.                 [if Complex]
+    complex numbers containing Inf.         [if Complex]
+    complex numbers containing NaN.         [if Complex]
+Axis type:
+    int.
+    None.
+Axis shape:
+    scalar.
+Axis value:
+    any integer within [−rank(input), rank(input)).
+    None.
+Keepdim type:
+    bool.
+Keepdim shape:
+    scalar.
+Keepdim value:
+    True.
+    False.

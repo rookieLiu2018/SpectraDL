@@ -1,0 +1,55 @@
+### Operator name: to
+### Description: Converts a tensor to a specified data type; also changes device when supported by the framework.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    Input dtype:
+            uint8.        [if Torch || TF || MS || Paddle]
+            uint16.       [if TF]
+            uint32.       [if TF]
+            uint64.       [if TF]
+            int8.         [if Torch || TF || MS || Paddle]
+            int16.        [if Torch || TF || MS || Paddle]
+            int32.        [if Torch || TF || MS || Paddle]
+            int64.        [if Torch || TF || MS || Paddle]
+            float16.      [if Torch || TF || MS || Paddle]
+            float32.      [if Torch || TF || MS || Paddle]
+            float64.      [if Torch || TF || MS || Paddle]
+            bfloat16.     [if TF || MS || Paddle]
+            complex64.    [if Torch || TF || MS || Paddle]  [property Complex]
+            complex128.   [if Torch || TF || MS || Paddle]  [property Complex]
+    Input shape:
+            scalar.       [property Scalar]
+            1-D tensor.   [property Vector]
+            n-D tensor.   [property HighDim]
+    Input value:
+            finite real numbers.
+            finite complex numbers.         [if Complex]
+            NaN.
+            complex numbers containing NaN. [if Complex]
+            Inf.
+            complex numbers containing Inf. [if Complex]
+    dtype value:
+            uint8.
+            uint16.
+            uint32.
+            uint64.
+            int8.
+            int16.
+            int32.
+            int64.
+            float16.
+            float32.
+            float64.
+            bfloat16.
+            complex64.   [property Complex]
+            complex128.  [property Complex]

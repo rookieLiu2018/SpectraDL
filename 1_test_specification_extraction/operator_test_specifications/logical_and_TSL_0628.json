@@ -1,0 +1,65 @@
+### Operator name: logical_and
+### Description: Computes the element-wise logical AND of two tensors (or a tensor and a scalar bool), treating zeros as False and nonzeros as True, with broadcasting support. Input tensors of various numeric types are implicitly converted to boolean where supported, and the output is a boolean tensor.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    input shape:
+        scalar.                 [property Scalar]
+        1-D tensor.             [property Vector]
+        n-D tensor.             [property HighDim]
+        incompatible shape.     [error]
+    input dtype:
+        bool.                   [if Torch || TF || MS || Paddle]
+        uint8.                  [if Torch || Paddle || MS]
+        int8.                   [if Torch || Paddle || MS]
+        int16.                  [if Torch || Paddle || MS]
+        int32.                  [if Torch || Paddle || MS]
+        int64.                  [if Torch || Paddle || MS]
+        bfloat16.               [if Torch || Paddle]
+        float16.                [if Torch || Paddle || MS]
+        float32.                [if Torch || Paddle || MS]
+        float64.                [if Torch || Paddle || MS]
+        complex32.              [if Torch]
+        complex64.              [if Torch || Paddle]
+        complex128.             [if Torch || Paddle]
+    input value:
+        False.
+        True.
+        zero (numeric).
+        non-zero finite numeric.
+        NaN.
+        Inf.
+    other shape:
+        scalar.                 [property Scalar]
+        1-D tensor.             [property Vector]
+        n-D tensor.             [property HighDim]
+        incompatible shape.     [error]
+    other dtype:
+        bool.                   [if Torch || TF || MS || Paddle]
+        uint8.                  [if Torch || Paddle || MS]
+        int8.                   [if Torch || Paddle || MS]
+        int16.                  [if Torch || Paddle || MS]
+        int32.                  [if Torch || Paddle || MS]
+        int64.                  [if Torch || Paddle || MS]
+        bfloat16.               [if Torch || Paddle]
+        float16.                [if Torch || Paddle || MS]
+        float32.                [if Torch || Paddle || MS]
+        float64.                [if Torch || Paddle || MS]
+        complex32.              [if Torch]
+        complex64.              [if Torch || Paddle]
+        complex128.             [if Torch || Paddle]
+    other value:
+        False.
+        True.
+        zero (numeric).
+        non-zero finite numeric.
+        NaN.
+        Inf.

@@ -1,0 +1,56 @@
+### Operator name: lt
+### Description: Computes the element-wise less-than comparison (input < other), returning a boolean tensor. Supports broadcasting in PyTorch and TensorFlow; Paddle requires identical shapes; MindSpore is an alias for less.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    input shape:
+        any shape.
+        incompatible shapes.    [error]
+    input dtype:
+        bool.                                             [if Paddle]
+        uint8.                                            [if Torch || TF || MS || Paddle]
+        int8.                                             [if Torch || TF || MS || Paddle]
+        int16.                                            [if Torch || TF || MS || Paddle]
+        uint16.                                           [if TF]
+        int32.                                            [if Torch || TF || MS || Paddle]
+        uint32.                                           [if TF]
+        int64.                                            [if Torch || TF || MS || Paddle]
+        uint64.                                           [if TF]
+        float16.                                          [if Torch || TF || MS || Paddle]
+        bfloat16.                                         [if Torch || TF || MS || Paddle]
+        float32.                                          [if Torch || TF || MS || Paddle]
+        float64.                                          [if Torch || TF || MS || Paddle]
+        complex32.                                        [if Torch || MS]  [property Complex]
+        complex64.                                        [if Torch || MS]  [property Complex]
+        complex128.                                       [if Torch || MS]  [property Complex]
+    input value:
+        any real number.                                  [property Real]
+        +Inf.                                             [property Inf]
+        -Inf.                                             [property Inf]
+        NaN.                                              [property Nan]
+        any complex number.                               [if Complex]
+        complex numbers containing Inf.                   [if Complex]
+        complex numbers containing NaN.                   [if Complex]
+    other type:
+        Tensor.                                           [if Torch || TF || MS || Paddle]
+        float.                                            [if Torch]
+    other shape:
+        scalar.                                           [if Torch]
+        broadcastable to input.                           [property Broadcast]
+        incompatible shapes.    [error]
+    other value:
+        any real number.                                  [property Real]
+        +Inf.                                             [property Inf]
+        -Inf.                                             [property Inf]
+        NaN.                                              [property Nan]
+        any complex number.                               [if Complex]
+        complex numbers containing Inf.                   [if Complex]
+        complex numbers containing NaN.                   [if Complex]

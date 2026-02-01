@@ -1,0 +1,49 @@
+### Operator name: reshape
+### Description: Returns a tensor with the same data and number of elements as input, but with a specified shape. Supports one inferred dimension (-1) across frameworks; Paddle additionally supports copying dimensions with 0.
+
+Environments:
+    Framework:
+        torch.         [property Torch]
+        tensorflow.    [property TF]
+        mindspore.     [property MS]
+        paddle.        [property Paddle]
+    Device:
+        CPU.           [property CPU]
+        GPU.           [property GPU]
+
+Parameters:
+    Input shape:
+        scalar.                         [property Scalar]
+        1-D tensor.                     [property Vector]
+        tensor rank ≥ 2.                [property HighDim]
+    Input dtype:
+        uint8.                          [if Torch || TF || MS || Paddle]
+        int8.                           [if Torch || TF || MS || Paddle]
+        int16.                          [if Torch || TF || MS || Paddle]
+        int32.                          [if Torch || TF || MS || Paddle]
+        int64.                          [if Torch || TF || MS || Paddle]
+        float16.                        [if Torch || TF || MS || Paddle]
+        float32.                        [if Torch || TF || MS || Paddle]
+        float64.                        [if Torch || TF || MS || Paddle]
+        bfloat16.                       [if Torch || TF || Paddle]
+        bool.                           [if Torch || MS || Paddle]
+        complex32.                      [if Torch || TF || MS || Paddle]  [property Complex]
+        complex64.                      [if Torch || TF || MS || Paddle]  [property Complex]
+        complex128.                     [if Torch || TF || MS || Paddle]  [property Complex]
+    Input value:
+        finite real and complex values.                      [property Finite]
+        Inf values.                                          [property Inf]
+        NaN values.                                          [property NaN]
+    Shape type:
+        tuple of ints.                 [if Torch || MS || Paddle]
+        list of ints.                  [if MS || Paddle]
+        Tensor[int32|int64].           [if TF || MS || Paddle]
+    Shape structure:
+        scalar (0-D).                  [property ScalarShape]
+        1-D sequence.                  [property VectorShape]
+    Shape value:
+        positive integer > 0.          [property PosDim]
+        zero.                          [if Paddle]  [property CopyDim]
+        -1.                            [property InferDim]
+        integer < -1.                  [error]
+        more than one -1 in shape.     [error]

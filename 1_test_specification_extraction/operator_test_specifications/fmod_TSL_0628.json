@@ -1,0 +1,57 @@
+### Operator name: fmod
+### Description: Computes the element-wise remainder of division, using truncation (toward zero) for Torch and MindSpore, and floor modulus for TensorFlow and Paddle; supports broadcasting and type promotion.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    input shape:
+        scalar.
+        1-D tensor.
+        n-D tensor.
+    input dtype:
+        uint8.      [if Torch || TF || MS]
+        uint16.     [if TF || MS]
+        uint32.     [if TF || MS]
+        uint64.     [if TF || MS]
+        int8.       [if Torch || TF || MS]
+        int16.      [if Torch || TF || MS]
+        int32.      [if Torch || TF || MS || Paddle]
+        int64.      [if Torch || TF || MS || Paddle]
+        bfloat16.   [if TF || MS || Paddle]
+        float16.    [if Torch || TF || MS || Paddle]
+        float32.    [if Torch || TF || MS || Paddle]
+        float64.    [if Torch || TF || MS || Paddle]
+    input value:
+        any finite real.
+        Inf.
+        NaN.
+    other shape:
+        scalar.
+        1-D tensor.
+        n-D tensor.
+    other dtype:
+        uint8.      [if Torch || TF || MS]
+        uint16.     [if TF || MS]
+        uint32.     [if TF || MS]
+        uint64.     [if TF || MS]
+        int8.       [if Torch || TF || MS]
+        int16.      [if Torch || TF || MS]
+        int32.      [if Torch || TF || MS || Paddle]
+        int64.      [if Torch || TF || MS || Paddle]
+        bfloat16.   [if TF || MS || Paddle]
+        float16.    [if Torch || TF || MS || Paddle]
+        float32.    [if Torch || TF || MS || Paddle]
+        float64.    [if Torch || TF || MS || Paddle]
+    other value:
+        any finite real.
+        zero.
+        Inf.
+        NaN.

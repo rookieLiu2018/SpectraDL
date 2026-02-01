@@ -1,0 +1,44 @@
+### Operator name: rsqrt
+### Description: Computes the reciprocal of the square root of each element in input tensors element-wise. Negative inputs yield NaN; integer inputs in Paddle are cast to float32.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+Input dtype:
+    uint8.           [if Torch || MS || Paddle]
+    int8.            [if Torch || MS || Paddle]
+    int16.           [if Torch || MS || Paddle]
+    int32.           [if Torch || MS || Paddle]
+    int64.           [if Torch || MS || Paddle]
+    bfloat16.        [if Torch || TF || MS || Paddle]
+    float16.         [if Torch || TF || MS || Paddle]
+    float32.         [if Torch || TF || MS || Paddle]
+    float64.         [if Torch || TF || MS || Paddle]
+    complex32.       [if Torch || MS]  [property Complex]
+    complex64.       [if Torch || MS]  [property Complex]
+    complex128.      [if Torch || MS]  [property Complex]
+
+Input shape:
+    empty.                [property Empty]
+    1-D tensor.           [property Vector]
+    tensor rank ≥ 2.      [property HighDim]
+    incompatible shape.   [error]
+
+Input value:
+    finite real > 0.                     [property Positive]
+    zero.                                [property Zero]
+    finite real < 0.
+    Inf.
+    NaN.
+    finite complex numbers.              [if Complex]
+    complex numbers containing Inf only. [if Complex]
+    complex numbers containing NaN only. [if Complex]
+    complex numbers containing both Inf and NaN. [if Complex]

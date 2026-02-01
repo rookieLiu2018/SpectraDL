@@ -1,0 +1,42 @@
+### Operator name: hstack
+### Description: Stacks tensors in sequence horizontally (column wise). This is equivalent to concatenation along the first axis for 1-D tensors, and along the second axis for all other tensors.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    Input dtype:
+        uint8.           [if Torch || TF || MS]
+        int8.            [if Torch || TF || MS || Paddle]
+        int16.           [if Torch || TF || MS]
+        int32.           [if Torch || TF || MS || Paddle]
+        int64.           [if Torch || TF || MS || Paddle]
+        float16.         [if Torch || TF || MS || Paddle]
+        float32.         [if Torch || TF || MS || Paddle]
+        float64.         [if Torch || TF || MS || Paddle]
+        bfloat16.        [if Torch || TF || MS || Paddle]
+        complex64.       [if Torch || TF || MS]  [property Complex]
+        complex128.      [if Torch || TF || MS]  [property Complex]
+
+    Input shape:
+        scalar tensors.                               [property Scalar]
+        1-D tensors.                                  [property Vector]
+        tensors of rank ≥ 2.                          [property HighDim]
+        non-matching shapes across non-concatenation axes.  [error]
+
+    Input value:
+        empty sequence of tensors.                    [error]
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.                       [if Complex]
+        complex numbers containing Inf only.          [if Complex]
+        complex numbers containing NaN only.          [if Complex]
+        complex numbers containing both Inf and NaN.  [if Complex]

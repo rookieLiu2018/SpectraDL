@@ -1,0 +1,78 @@
+### Operator name: cross_entropy
+### Description: Computes the cross entropy loss between input logits and target class indices or probabilities, with optional weighting, ignored index, label smoothing, and configurable reduction.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    Input shape:
+        (C).                     [property Cdim]
+        (N, C).                  [property BatchClasses]
+        (N, C, d1,...,dK).       [property ND]
+        incompatible.            [error]
+    Input dtype:
+        float16.                 [if Torch || TF || MS]
+        float32.                 [if Torch || TF || MS || Paddle]
+        float64.                 [if Torch || TF || MS || Paddle]
+        bfloat16.                [if TF]
+    Input value:
+        finite real numbers.
+        Inf.
+        NaN.
+    Target shape:
+        scalar (class index).               [property IndexShape]
+        1-D tensor (class indices).         [property IndexBatch]
+        N-D tensor (class indices).         [property IndexND]
+        (C).                                [property ProbClasses]
+        (N, C).                             [property ProbBatchClasses]
+        (N, C, d1,...,dK).                 [property ProbND]
+        incompatible.                       [error]
+    Target dtype:
+        int64.                  [if Torch || Paddle]
+        int32.                  [if Torch || MS]
+        float16.                [if Torch || TF || MS]
+        float32.                [if Torch || TF || MS || Paddle]
+        float64.                [if Torch || TF || MS || Paddle]
+        bfloat16.               [if TF]
+    Target value:
+        integer in [0, C-1].    [property Index]
+        finite real in [0, 1].  [property ProbDist]
+        incompatible.           [error]
+    Weight shape:
+        (C).            [property WeightShape]
+        None.           [property NoWeight]
+        incompatible.   [error]
+    Weight dtype:
+        float16.        [if Torch || MS]
+        float32.        [if Torch || MS || Paddle]
+        float64.        [if Torch || MS || Paddle]
+    Weight value:
+        finite real numbers.
+        Inf.
+        NaN.
+    ignore_index type:
+        int32.          [if MS]
+        int64.          [if Torch || Paddle]
+    ignore_index shape:
+        scalar.
+    ignore_index value:
+        integer.
+    reduction type:
+        str.
+    reduction value:
+        'none'.
+        'mean'.
+        'sum'.
+    label_smoothing type:
+        float.
+    label_smoothing shape:
+        scalar.
+    label_smoothing value:
+        in [0.0, 1.0].

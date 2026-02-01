@@ -1,0 +1,45 @@
+### Operator name: relu
+### Description: Applies the Rectified Linear Unit function element-wise, computing max(input, 0) for each element.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+Input dtype:
+    uint8.           [if Torch || TF || MS]
+    int8.            [if Torch || TF || MS]
+    int16.           [if Torch || TF || MS]
+    int32.           [if Torch || TF || MS]
+    int64.           [if Torch || TF || MS]
+    float16.         [if Torch || TF || MS]
+    float32.         [if Torch || TF || MS || Paddle]
+    float64.         [if Torch || TF || MS || Paddle]
+    bfloat16.        [if Torch || TF || MS]
+    uint16.          [if TF || MS]
+    uint32.          [if TF || MS]
+    uint64.          [if TF || MS]
+    qint8.           [if TF]
+    complex32.       [if Torch]
+    complex64.       [if Torch]
+    complex128.      [if Torch]
+Input shape:
+    empty.           [property Empty]
+    1-D tensor.      [property Vector]
+    n-D tensor.      [property HighDim]
+Input value:
+    finite real less than 0.
+    zero.
+    finite real greater than 0.
+    Inf.
+    -Inf.
+    NaN.
+    finite complex numbers.                       [if Torch]
+    complex numbers containing Inf only.          [if Torch]
+    complex numbers containing NaN only.          [if Torch]
+    complex numbers containing both Inf and NaN.  [if Torch]

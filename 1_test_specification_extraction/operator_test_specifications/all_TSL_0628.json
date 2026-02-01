@@ -1,0 +1,58 @@
+### Operator name: all
+### Description: Computes the logical AND reduction over all or specified dimensions of the input tensor, returning a Boolean tensor for all frameworks (PyTorch retains uint8 output for uint8 input).
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    Input dtype:
+        bool.             [if Torch || TF || MS || Paddle] [property Bool]
+        uint8.            [if Torch]
+        int8.             [if Torch]
+        int16.            [if Torch]
+        int32.            [if Torch || Paddle]
+        int64.            [if Torch || Paddle]
+        float16.          [if Torch]
+        float32.          [if Torch || Paddle]
+        float64.          [if Torch || Paddle]
+        bfloat16.         [if Torch]
+        complex32.        [if Torch] [property Complex]
+        complex64.        [if Torch || Paddle] [property Complex]
+        complex128.       [if Torch || Paddle] [property Complex]
+    Input shape:
+        scalar.           [property Scalar]
+        1-D tensor.       [property Vector]
+        tensor rank ≥ 2.  [property HighDim]
+    Input value:
+        False.                            [if Bool]
+        True.                             [if Bool]
+        zero.                             [if !Bool && !Complex]
+        finite non-zero real.            [if !Bool && !Complex]
+        Inf.                              [if !Bool && !Complex]
+        -Inf.                             [if !Bool && !Complex]
+        NaN.                              [if !Bool && !Complex]
+        complex zero.                     [if Complex]
+        finite non-zero complex.          [if Complex]
+        complex containing Inf only.      [if Complex]
+        complex containing NaN only.      [if Complex]
+        complex containing both Inf and NaN. [if Complex]
+    Dim type:
+        None.             [if TF || MS || Paddle]
+        int.              [if Torch || TF || MS || Paddle]
+        tuple of ints.    [if Torch || MS || Paddle]
+        list of ints.     [if TF || MS || Paddle]
+        Tensor.           [if MS]
+    Dim value:
+        each integer in [-rank(input), rank(input)). 
+    Keepdim type:
+        bool.             [if Torch || TF || MS || Paddle]
+    Keepdim value:
+        True.
+        False.

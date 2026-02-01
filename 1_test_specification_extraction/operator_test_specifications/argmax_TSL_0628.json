@@ -1,0 +1,57 @@
+### Operator name: argmax
+### Description: Returns the indices of the maximum values of input tensors. Supports an optional axis (named dim in PyTorch/MindSpore) and keepdim to retain reduced dimensions. Tie-breaking returns the first maximal index (TensorFlow returns the smallest index in case of ties).
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+Input dtype:
+        uint8.             [if Torch || TF || MS || Paddle]
+        int8.              [if Torch || TF || MS]
+        int16.             [if Torch || TF || MS || Paddle]
+        int32.             [if Torch || TF || MS || Paddle]
+        int64.             [if Torch || TF || MS || Paddle]
+        float16.           [if Torch || TF || MS || Paddle]
+        float32.           [if Torch || TF || MS || Paddle]
+        float64.           [if Torch || TF || MS || Paddle]
+        bfloat16.          [if Torch || TF || MS]
+        complex32.         [if Torch || TF || MS]        [property Complex]
+        complex64.         [if Torch || TF || MS]        [property Complex]
+        complex128.        [if Torch || TF || MS]        [property Complex]
+
+Input shape:
+        empty.             [property Empty]
+        1-D tensor.        [property Vector]
+        tensor rank ≥ 2.   [property HighDim]
+
+Input value:
+        finite real values.
+        Inf.
+        NaN.
+        finite complex numbers.                      [if Complex]
+        complex numbers containing Inf only.          [if Complex]
+        complex numbers containing NaN only.          [if Complex]
+        complex numbers containing both Inf and NaN.  [if Complex]
+
+axis type:
+        int.               [property Integral]
+        None.              [property NoneType]
+axis shape:
+        scalar.
+axis value:
+        within [-rank, rank).       [property ValidAxis]
+        outside [-rank, rank).      [error]
+
+keepdim type:
+        bool.
+keepdim shape:
+        scalar.
+keepdim value:
+        True.
+        False.

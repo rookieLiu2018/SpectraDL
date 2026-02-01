@@ -1,0 +1,24 @@
+### Operator name: rfft2
+### Description: Computes the 2-dimensional discrete Fourier transform of real-input tensors over the inner-most two dimensions, returning only the non-redundant Hermitian-symmetric frequency components. Supports specifying signal size (s/fft_length) with zero-padding or trimming (Torch and Paddle), accepts float32 and float64 inputs for TensorFlow, and on Torch supports float16 on CUDA (SM53+) for power-of-two sizes.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    Input dtype:
+        float16.        [if Torch || Paddle]
+        float32.        [if Torch || TF || Paddle]
+        float64.        [if Torch || TF || Paddle]
+    Input shape:
+        tensor rank <2.      [error]
+        n-D tensor, rank ≥2.  .
+    Input value:
+        finite real numbers.  .
+        Inf.                  .
+        NaN.                  .

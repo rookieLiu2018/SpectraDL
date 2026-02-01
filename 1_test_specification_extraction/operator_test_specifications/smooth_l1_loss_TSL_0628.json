@@ -1,0 +1,49 @@
+### Operator name: smooth_l1_loss
+### Description: Compute the Smooth L1 loss. Function uses a squared term if the absolute element-wise error falls below beta and an L1 term otherwise.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    input shape:
+        1-D tensor.           [property Vector]
+        tensor rank ≥2.       [property HighDim]
+        scalar.               [error]
+    input dtype:
+        float16.              [if Torch || MS || Paddle]
+        float32.              [if Torch || MS || Paddle]
+        float64.              [if Torch || MS || Paddle]
+    input value:
+        finite real numbers.
+        Inf.
+        NaN.
+    target shape:
+        same as input shape.  [property SameShape]
+        different shape.      [error]
+    target dtype:
+        float16.              [if Torch || MS || Paddle]
+        float32.              [if Torch || MS || Paddle]
+        float64.              [if Torch || MS || Paddle]
+    target value:
+        finite real numbers.
+        Inf.
+        NaN.
+    beta type:
+        float.                [if Torch || MS || Paddle]
+        int.                  [if MS]
+        bool.                 [if MS]
+    beta shape:
+        scalar.
+    beta value:
+        greater than 0.
+    reduction type:
+        str.
+    reduction value:
+        'none'.
+        'mean'.
+        'sum'.

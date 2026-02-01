@@ -1,0 +1,83 @@
+### Operator name: unfold
+### Description: Extracts sliding local blocks (patches) from a batched 4-D input tensor (im2col), implemented as unfold in PyTorch, MindSpore, and Paddle, and as extract_patches in TensorFlow.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    input shape:
+        4-D tensor.                [property FourD]
+        incompatible shape.        [error]
+    input dtype:
+        uint8.                      [if Torch || TF]
+        int8.                       [if Torch || TF]
+        int16.                      [if Torch || TF]
+        int32.                      [if Torch || TF]
+        int64.                      [if Torch || TF]
+        bfloat16.                   [if Torch || TF]
+        float16.                    [if Torch || TF || MS]
+        float32.                    [if Torch || TF || MS || Paddle]
+        float64.                    [if Torch || TF || MS || Paddle]
+        complex32.                  [if Torch || TF]  [property Complex]
+        complex64.                  [if Torch || TF || MS]  [property Complex]
+        complex128.                 [if Torch || TF || MS]  [property Complex]
+    input value:
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.                        [if Complex]
+        complex numbers containing Inf only.           [if Complex]
+        complex numbers containing NaN only.           [if Complex]
+        complex numbers containing both Inf and NaN.    [if Complex]
+    kernel_size type:
+        int.                        [if Torch || MS || Paddle]
+        tuple[int].                 [if Torch || MS || Paddle]
+        list[int].                  [if Torch || MS || Paddle]
+        list[int].                  [if TF]
+    kernel_size shape:
+        scalar.                     [if Torch || MS || Paddle]
+        length 2.                   [if Torch || MS || Paddle]
+        length 4.                   [if TF]
+    kernel_size value:
+        > 0.                        [error]
+    dilation type:
+        int.                        [if Torch || MS || Paddle]
+        tuple[int].                 [if Torch || MS || Paddle]
+        list[int].                  [if Torch || MS || Paddle]
+        list[int].                  [if TF]
+    dilation shape:
+        scalar.                     [if Torch || MS || Paddle]
+        length 2.                   [if Torch || MS || Paddle]
+        length 4.                   [if TF]
+    dilation value:
+        ≥ 1.                        [error]
+    padding type:
+        int.                        [if Torch || MS || Paddle]
+        tuple[int].                 [if Torch || MS || Paddle]
+        list[int].                  [if Torch || MS || Paddle]
+        string.                     [if TF]
+    padding shape:
+        scalar.                     [if Torch || MS || Paddle]
+        length 2.                   [if Torch || MS || Paddle]
+        'VALID' or 'SAME'.         [if TF]
+    padding value:
+        ≥ 0.                        [error]
+        'VALID'.                    [if TF]
+        'SAME'.                     [if TF]
+    stride type:
+        int.                        [if Torch || MS || Paddle]
+        tuple[int].                 [if Torch || MS || Paddle]
+        list[int].                  [if Torch || MS || Paddle]
+        list[int].                  [if TF]
+    stride shape:
+        scalar.                     [if Torch || MS || Paddle]
+        length 2.                   [if Torch || MS || Paddle]
+        length 4.                   [if TF]
+    stride value:
+        > 0.                        [error]

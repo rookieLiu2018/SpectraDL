@@ -1,0 +1,79 @@
+### Operator name: ge
+### Description: Computes element-wise greater-than-or-equal comparison between input and other, supporting broadcasting and returning a boolean tensor.
+
+Environments:
+    Framework:
+        torch.        [property Torch]
+        tensorflow.   [property TF]
+        mindspore.    [property MS]
+        paddle.       [property Paddle]
+    Device:
+        CPU.          [property CPU]
+        GPU.          [property GPU]
+
+Parameters:
+    input shape:
+        scalar.
+        1-D tensor.
+        tensor rank ≥ 2.
+        incompatible shape. [error]
+
+    input dtype:
+        bool.             [if MS || Paddle]
+        uint8.            [if Torch || TF || Paddle]
+        uint16.           [if TF]
+        uint32.           [if TF]
+        uint64.           [if TF]
+        int8.             [if Torch || TF || Paddle]
+        int16.            [if Torch || TF || Paddle]
+        int32.            [if Torch || TF || MS || Paddle]
+        int64.            [if Torch || TF || MS || Paddle]
+        bfloat16.         [if Torch || TF || Paddle]
+        float16.          [if Torch || TF || MS || Paddle]
+        float32.          [if Torch || TF || MS || Paddle]
+        float64.          [if Torch || TF || MS || Paddle]
+        complex64.        [if Torch || TF || MS] [property Complex]
+        complex128.       [if Torch || TF || MS] [property Complex]
+
+    input value:
+        True.
+        False.
+        any finite real. [property Real]
+        Inf.
+        NaN.
+        any finite complex.       [if Complex]
+        complex with Inf.         [if Complex]
+        complex with NaN.         [if Complex]
+
+    other shape:
+        scalar.
+        1-D tensor.
+        tensor rank ≥ 2.
+        incompatible shape. [error]
+
+    other dtype:
+        bool.             [if MS || Paddle]
+        uint8.            [if Torch || TF || Paddle]
+        uint16.           [if TF]
+        uint32.           [if TF]
+        uint64.           [if TF]
+        int8.             [if Torch || TF || Paddle]
+        int16.            [if Torch || TF || Paddle]
+        int32.            [if Torch || TF || MS || Paddle]
+        int64.            [if Torch || TF || MS || Paddle]
+        bfloat16.         [if Torch || TF || Paddle]
+        float16.          [if Torch || TF || MS || Paddle]
+        float32.          [if Torch || TF || MS || Paddle]
+        float64.          [if Torch || TF || MS || Paddle]
+        complex64.        [if Torch || TF || MS] [property Complex]
+        complex128.       [if Torch || TF || MS] [property Complex]
+
+    other value:
+        True.
+        False.
+        any finite real. [property Real]
+        Inf.
+        NaN.
+        any finite complex.       [if Complex]
+        complex with Inf.         [if Complex]
+        complex with NaN.         [if Complex]

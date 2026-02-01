@@ -1,0 +1,39 @@
+### Operator name: selu
+### Description: Applies the Scaled Exponential Linear Unit activation function element-wise: SELU(x) = scale * (max(0, x) + min(0, alpha * (exp(x) – 1))). TensorFlow and MindSpore use fixed constants ⍺=1.67326324 and scale=1.05070098; PyTorch supports an optional in-place mode; Paddle also exposes optional scale and alpha parameters.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    Input dtype:
+        uint8.           [if Torch]
+        int8.            [if Torch || MS]
+        int16.           [if Torch]
+        int32.           [if Torch || MS]
+        int64.           [if Torch]
+        float16.         [if Torch || TF || MS]
+        float32.         [if Torch || TF || MS || Paddle]
+        float64.         [if Torch || TF || MS || Paddle]
+        bfloat16.        [if Torch || TF]
+        complex32.       [if Torch]                             [property Complex]
+        complex64.       [if Torch || TF]                        [property Complex]
+        complex128.      [if Torch || TF]                        [property Complex]
+    Input shape:
+        empty.            [property Empty]
+        1-D tensor.       [property Vector]
+        tensor rank ≥ 2.  [property HighDim]
+        incompatible shape. [error]
+    Input value:
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.                       [if Complex]
+        complex numbers containing Inf only.          [if Complex]
+        complex numbers containing NaN only.          [if Complex]
+        complex numbers containing both Inf and NaN.  [if Complex]

@@ -1,0 +1,90 @@
+### Operator name: logspace
+### Description: Creates a 1-D tensor of length `steps` (called `num` in Paddle) with values logarithmically spaced from `base^start` to `base^end` (or `base^stop`), inclusive. PyTorch supports `out`, `dtype`, `layout`, `device`, and `requires_grad`; Paddle does not compute gradients.
+
+Environments:
+    Framework:
+        torch.        [property Torch]
+        mindspore.    [property MS]
+        paddle.       [property Paddle]
+    Device:
+        CPU.          [property CPU]
+        GPU.          [property GPU]
+Parameters:
+    start shape:
+        scalar.
+    start dtype:
+        uint8.           [if Torch]
+        int8.            [if Torch]
+        int16.           [if Torch]
+        int32.           [if Torch]
+        int64.           [if Torch]
+        bfloat16.        [if Torch]
+        float16.         [if Torch || MS]
+        float32.         [if Torch || MS || Paddle]
+        float64.         [if Torch || MS || Paddle]
+        complex32.       [if Torch]
+        complex64.       [if Torch]
+        complex128.      [if Torch]
+    start value:
+        any finite real.
+        Inf.
+        NaN.
+        finite complex.            [if Torch]
+        complex containing Inf.     [if Torch]
+        complex containing NaN.     [if Torch]
+    end shape:
+        scalar.
+    end dtype:
+        uint8.           [if Torch]
+        int8.            [if Torch]
+        int16.           [if Torch]
+        int32.           [if Torch]
+        int64.           [if Torch]
+        bfloat16.        [if Torch]
+        float16.         [if Torch || MS]
+        float32.         [if Torch || MS || Paddle]
+        float64.         [if Torch || MS || Paddle]
+        complex32.       [if Torch]
+        complex64.       [if Torch]
+        complex128.      [if Torch]
+    end value:
+        any finite real.
+        Inf.
+        NaN.
+        finite complex.            [if Torch]
+        complex containing Inf.     [if Torch]
+        complex containing NaN.     [if Torch]
+    steps type:
+        int.
+    steps shape:
+        scalar.
+    steps value:
+        positive integer.
+        zero or negative.          [error]
+    base type:
+        float.           [if Torch || Paddle]
+        int.             [if MS || Paddle]
+    base shape:
+        scalar.
+    base value:
+        any finite real.
+        zero or negative.          [error] [if MS]
+    dtype type:
+        None.
+        uint8.
+        int8.
+        int16.
+        int32.
+        int64.
+        bfloat16.
+        float16.
+        float32.
+        float64.
+        complex32.
+        complex64.
+        complex128.
+    dtype shape:
+        scalar.
+    dtype value:
+        None (default behavior).
+        specified dtype.

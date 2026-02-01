@@ -1,0 +1,47 @@
+### Operator name: arange
+### Description: Generates a 1-D tensor of values from start to end (exclusive) with a common difference of step. Dtype inference varies: Torch uses default dtype for floats and int64 for integers; MindSpore uses float32 for floats and int64 for integers; Paddle defaults to float32 if not specified.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    start type:
+        Number.
+        Tensor.          [if MS || Paddle]
+    start value:
+        finite real number.
+        NaN.             [error]
+        Inf.             [error]
+    end type:
+        Number.
+        Tensor.          [if MS || Paddle]
+    end value:
+        finite real number.
+        NaN.             [error]
+        Inf.             [error]
+    step type:
+        Number.
+        Tensor.          [if MS || Paddle]
+    step value:
+        non-zero finite real number.
+        zero.            [error]
+        NaN.             [error]
+        Inf.             [error]
+        dtype:
+        uint8.           [if Torch || MS]
+        int8.            [if Torch || MS]
+        int16.           [if Torch || MS]
+        int32.           [if Torch || MS || Paddle]
+        int64.           [if Torch || MS || Paddle]
+        float16.         [if Torch || MS]
+        bfloat16.        [if Torch || MS]
+        float32.         [if Torch || MS || Paddle]
+        float64.         [if Torch || MS || Paddle]
+        complex64.       [if Torch]
+        complex128.      [if Torch]

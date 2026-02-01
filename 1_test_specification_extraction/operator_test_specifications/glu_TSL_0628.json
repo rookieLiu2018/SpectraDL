@@ -1,0 +1,44 @@
+### Operator name: glu
+### Description: The gated linear unit activation function that splits the input tensor in half along a specified dimension, applies sigmoid to the second half, and multiplies element-wise with the first half, returning a tensor of the same dtype with the size of that dimension halved.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        paddle.          [property Paddle]
+        mindspore.       [property MS]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    Input dtype:
+        uint8.            [if Torch || MS]
+        int8.             [if Torch || MS]
+        int16.            [if Torch || MS]
+        int32.            [if Torch || MS]
+        int64.            [if Torch || MS]
+        bfloat16.         [if Torch || MS]
+        float16.          [if Torch || MS]
+        float32.          [if Torch || MS || Paddle]
+        float64.          [if Torch || MS || Paddle]
+        complex32.        [if Torch || MS]  [property Complex]
+        complex64.        [if Torch || MS]  [property Complex]
+        complex128.       [if Torch || MS]  [property Complex]
+    Input shape:
+        1-D tensor with even length along dim.       [property Vector]
+        n-D tensor with even size along dim.         [property HighDim]
+        scalar or tensor with odd size along dim.    [error]
+    Input value:
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.                      [if Complex]
+        complex numbers containing Inf only.         [if Complex]
+        complex numbers containing NaN only.         [if Complex]
+        complex numbers containing both Inf and NaN. [if Complex]
+    dim type:
+        int.
+    dim shape:
+        scalar.
+    dim value:
+        integer within [-rank(input), rank(input)).  [property ValidAxis]
+        other integer.                                [error]

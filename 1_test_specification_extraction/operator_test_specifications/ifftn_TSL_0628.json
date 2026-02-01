@@ -1,0 +1,24 @@
+### Operator name: ifftn  
+### Description: Computes the N-dimensional inverse discrete Fourier transform of input tensors, applying zero-padding or trimming to match requested transform lengths and supporting optional normalization across frameworks.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    Input dtype:
+        complex64.       [if Torch || TF || Paddle] [property Complex]
+        complex128.      [if Torch || TF || Paddle] [property Complex]
+    Input shape:
+        n-D tensor.             [property ND]
+        incompatible shape.     [error]
+    Input value:
+        finite complex numbers.
+        complex numbers containing Inf only.
+        complex numbers containing NaN only.
+        complex numbers containing both Inf and NaN.

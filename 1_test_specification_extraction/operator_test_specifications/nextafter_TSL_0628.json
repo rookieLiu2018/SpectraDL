@@ -1,0 +1,58 @@
+### Operator name: nextafter
+### Description: Returns the next representable floating-point value after each element in input towards the corresponding element in other, element-wise, supporting broadcasting and producing an output tensor of the same shape and dtype.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    Input dtype:
+        uint8.           [if Torch] [error]
+        int8.            [if Torch] [error]
+        int16.           [if Torch] [error]
+        int32.           [if Torch] [error]
+        int64.           [if Torch] [error]
+        float16.         [if Torch]
+        float32.         [if Torch || TF || MS || Paddle]
+        float64.         [if Torch || TF || MS || Paddle]
+        bfloat16.        [if Torch]
+        complex32.       [if Torch] [error]
+        complex64.       [if Torch] [error]
+        complex128.      [if Torch] [error]
+    Other dtype:
+        uint8.           [if Torch] [error]
+        int8.            [if Torch] [error]
+        int16.           [if Torch] [error]
+        int32.           [if Torch] [error]
+        int64.           [if Torch] [error]
+        float16.         [if Torch]
+        float32.         [if Torch || TF || MS || Paddle]
+        float64.         [if Torch || TF || MS || Paddle]
+        bfloat16.        [if Torch]
+        complex32.       [if Torch] [error]
+        complex64.       [if Torch] [error]
+        complex128.      [if Torch] [error]
+    Input shape:
+        scalar.          [property Scalar]
+        1-D tensor.      [property Vector]
+        tensor rank ≥ 2. [property HighDim]
+    Other shape:
+        scalar.                  [property Scalar]
+        1-D tensor.              [property Vector]
+        tensor rank ≥ 2.         [property HighDim]
+        non-broadcastable with input.  [error]
+    Input value:
+        any finite real number.
+        +Inf.
+        -Inf.
+        NaN.
+    Other value:
+        any finite real number.
+        +Inf.
+        -Inf.
+        NaN.

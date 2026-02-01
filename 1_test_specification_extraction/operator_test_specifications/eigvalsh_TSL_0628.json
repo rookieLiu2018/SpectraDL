@@ -1,0 +1,43 @@
+### Operator name: eigvalsh
+### Description: Computes the real eigenvalues of a complex Hermitian or real symmetric matrix or batch of such matrices in ascending order, using only the specified triangular part via UPLO.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        paddle.          [property Paddle]
+        mindspore.       [property MS]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    A shape:
+        2-D square matrix.                       [property Matrix]
+        N-D batch of square matrices (rank ≥ 3). [property Batch]
+        incompatible shape.                      [error]
+    A dtype:
+        float32.    [if Torch || TF || Paddle || MS]
+        float64.    [if Torch || TF || Paddle || MS]
+        float16.    [if TF || MS]
+        bfloat16.   [if TF || MS]
+        uint8.      [if TF || MS]
+        int8.       [if TF || MS]
+        int16.      [if TF || MS]
+        int32.      [if TF || MS]
+        int64.      [if TF || MS]
+        complex32.  [if TF || MS] [property Complex]
+        complex64.  [if Torch || TF || Paddle || MS] [property Complex]
+        complex128. [if Torch || TF || Paddle || MS] [property Complex]
+    A value:
+        finite real numbers.
+        finite complex numbers.  [if Complex]
+        Inf.
+        NaN.
+    UPLO type:
+        string.
+    UPLO shape:
+        scalar.
+    UPLO value:
+        'L'.
+        'U'.
+        other.  [error]

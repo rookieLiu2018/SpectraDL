@@ -1,0 +1,42 @@
+### Operator name: acos
+### Description: Computes the inverse cosine of each element in input tensors element-wise. Supports optional out tensor in PyTorch; TensorFlow yields NaN for inputs outside [-1,1]; Paddle auto-casts integer inputs to float32; MindSpore restricts input dtypes to floats and complexes.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+Input dtype:
+    uint8.           [if Torch || Paddle]
+    int8.            [if Torch || Paddle]
+    int16.           [if Torch || Paddle]
+    int32.           [if Torch || Paddle]
+    int64.           [if Torch || Paddle]
+    bfloat16.        [if Torch || TF || Paddle]
+    float16.         [if Torch || TF || MS || Paddle]
+    float32.         [if Torch || TF || MS || Paddle]
+    float64.         [if Torch || TF || MS || Paddle]
+    complex32.       [if Torch]                                   [property Complex]
+    complex64.       [if Torch || TF || MS || Paddle]            [property Complex]
+    complex128.      [if Torch || TF || MS || Paddle]            [property Complex]
+
+Input shape:
+    empty.           [property Empty]
+    1-D tensor.      [property Vector]
+    tensor rank ≥ 2. [property HighDim]
+    incompatible shape. [error]
+
+Input value:
+    null.                                  [if Empty]
+    finite real within [-1, 1].           [property InDomain]
+    finite real less than -1.              [error]
+    finite real greater than 1.            [error]
+    Inf.
+    NaN.
+    finite complex numbers.                [if Complex]
+    complex numbers containing Inf or NaN. [if Complex]

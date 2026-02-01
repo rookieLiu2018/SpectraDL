@@ -1,0 +1,49 @@
+### Operator name: cumsum
+### Description: Computes the cumulative sum of elements of input tensors along a specified axis.
+
+Environments:
+    Framework:
+        torch.          [property Torch]
+        tensorflow.     [property TF]
+        mindspore.      [property MS]
+        paddle.         [property Paddle]
+    Device:
+        CPU.            [property CPU]
+        GPU.            [property GPU]
+
+Parameters:
+    Input shape:
+        empty.                          [property Empty]
+        1-D tensor.                     [property Vector]
+        tensor rank ≥ 2.                [property HighDim]
+    Input dtype:
+        uint8.                          [if Torch || TF || MS || Paddle]
+        uint16.                         [if TF]
+        int8.                           [if Torch || TF || MS || Paddle]
+        int16.                          [if Torch || TF || MS || Paddle]
+        int32.                          [if Torch || TF || MS || Paddle]
+        int64.                          [if Torch || TF || MS || Paddle]
+        float16.                        [if Torch || TF || MS || Paddle]
+        float32.                        [if Torch || TF || MS || Paddle]
+        float64.                        [if Torch || TF || MS || Paddle]
+        bfloat16.                       [if Torch || TF || Paddle]
+        complex32.                      [if Torch]                         [property Complex]
+        complex64.                      [if Torch || TF]                   [property Complex]
+        complex128.                     [if Torch || TF]                   [property Complex]
+        qint8.                          [if TF]
+        quint8.                         [if TF]
+        qint32.                         [if TF]
+    Input value:
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.         [if Complex]
+        complex numbers containing Inf only.   [if Complex]
+        complex numbers containing NaN only.   [if Complex]
+        complex numbers containing both Inf and NaN.  [if Complex]
+    axis type:
+        int.
+    axis value:
+        integer in [−rank(input), rank(input)).  
+        integer < −rank(input).          [error]
+        integer ≥ rank(input).           [error]

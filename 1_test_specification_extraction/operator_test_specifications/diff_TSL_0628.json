@@ -1,0 +1,49 @@
+### Operator name: diff
+### Description: Computes the n-th forward difference of a tensor along a specified dimension, i.e. out[i] = input[i+1]–input[i] recursively; supports arbitrary n in PyTorch, Paddle, and TensorFlow (experimental numpy), but MindSpore currently only supports n=1. TensorFlow’s variant does not support prepend/append.
+
+Environments:
+    Framework:
+        torch.         [property Torch]
+        tensorflow.    [property TF]
+        mindspore.     [property MS]
+        paddle.        [property Paddle]
+    Device:
+        CPU.           [property CPU]
+        GPU.           [property GPU]
+Parameters:
+    Input shape:
+        n-D tensor.
+    Input dtype:
+        uint8.          [if Torch || Paddle]
+        int8.           [if Torch]
+        int16.          [if Torch]
+        int32.          [if Torch || Paddle]
+        int64.          [if Torch || Paddle]
+        float16.        [if Torch || TF || MS || Paddle]
+        float32.        [if Torch || TF || MS || Paddle]
+        float64.        [if Torch || TF || MS || Paddle]
+        bfloat16.       [if Torch || TF || MS]
+        bool.           [if Paddle]
+        complex32.      [if Torch || MS]  [property Complex]
+        complex64.      [if Torch || TF || MS]  [property Complex]
+        complex128.     [if Torch || TF || MS]  [property Complex]
+    Input value:
+        any finite real number.
+        Inf.
+        NaN.
+        finite complex numbers.               [if Complex]
+        complex numbers containing Inf.      [if Complex]
+        complex numbers containing NaN.      [if Complex]
+    dim type:
+        int.
+    dim shape:
+        scalar.
+    dim value:
+        valid dimension index of input.
+    n type:
+        int.
+    n shape:
+        scalar.
+    n value:
+        integer ≥1.
+        integer ≥2.      [if MS] [error]

@@ -1,0 +1,64 @@
+### Operator name: pow
+### Description: Computes element-wise exponentiation of an input tensor raised to the exponent tensor, supporting broadcasting. Exponent may be a tensor broadcastable to input (TensorFlow requires tensor exponent; PyTorch, MindSpore, and Paddle also allow scalar exponent).
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+input dtype:
+    uint8.           [if Torch || Paddle || MS]
+    int8.            [if Torch || MS]
+    int16.           [if Torch || MS]
+    int32.           [if Torch || TF || MS || Paddle]
+    int64.           [if Torch || TF || MS || Paddle]
+    bfloat16.        [if Torch || TF || Paddle || MS]
+    float16.         [if Torch || TF || Paddle || MS]
+    float32.         [if Torch || TF || Paddle || MS]
+    float64.         [if Torch || TF || Paddle || MS]
+    complex64.       [if Torch || TF || MS]  [property Complex]
+    complex128.      [if Torch || TF || MS]  [property Complex]
+    bool.            [if MS]
+input shape:
+    scalar.                             [property Scalar]
+    1-D tensor.                         [property Vector]
+    tensor rank ≥ 2.                    [property ND]
+    incompatible shape.                 [error]
+input value:
+    finite real numbers.
+    Inf.
+    NaN.
+    finite complex numbers.             [if Complex]
+    complex numbers containing Inf.     [if Complex]
+    complex numbers containing NaN.     [if Complex]
+    complex numbers containing both Inf and NaN.  [if Complex]
+exponent dtype:
+    uint8.           [if Torch || Paddle || MS]
+    int8.            [if Torch || MS]
+    int16.           [if Torch || MS]
+    int32.           [if Torch || TF || MS || Paddle]
+    int64.           [if Torch || TF || MS || Paddle]
+    bfloat16.        [if Torch || TF || Paddle || MS]
+    float16.         [if Torch || TF || Paddle || MS]
+    float32.         [if Torch || TF || Paddle || MS]
+    float64.         [if Torch || TF || Paddle || MS]
+    complex64.       [if Torch || TF || MS]  [property Complex]
+    complex128.      [if Torch || TF || MS]  [property Complex]
+    bool.            [if MS]
+exponent shape:
+    scalar.                             [property Scalar]
+    tensor broadcastable to input shape. [property Broadcastable]
+    incompatible shape.                 [error]
+exponent value:
+    finite real numbers.
+    Inf.
+    NaN.
+    finite complex numbers.             [if Complex]
+    complex numbers containing Inf.     [if Complex]
+    complex numbers containing NaN.     [if Complex]
+    complex numbers containing both Inf and NaN.  [if Complex]

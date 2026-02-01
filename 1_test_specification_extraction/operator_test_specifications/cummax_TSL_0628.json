@@ -1,0 +1,46 @@
+### Operator name: cummax
+### Description: Computes the cumulative maximum of elements in the input tensor along a specified dimension, returning a tuple (values, indices) of tensors. Torch uses `dim`, MindSpore uses `axis`, and Paddle’s optional `axis` defaults to flattening the input.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    Input shape:
+        scalar.               [property Scalar]
+        1-D tensor.           [property Vector]
+        tensor rank ≥ 2.      [property HighDim]
+    Input dtype:
+        uint8.                [if Torch || MS || Paddle]
+        int8.                 [if Torch || MS || Paddle]
+        int16.                [if Torch || MS || Paddle]
+        int32.                [if Torch || MS || Paddle]
+        int64.                [if Torch || MS || Paddle]
+        float16.              [if Torch || MS || Paddle]
+        float32.              [if Torch || MS || Paddle]
+        float64.              [if Torch || MS || Paddle]
+        bfloat16.             [if Torch || MS || Paddle]
+        complex32.            [if Torch || MS || Paddle]  [property Complex]
+        complex64.            [if Torch || MS || Paddle]  [property Complex]
+        complex128.           [if Torch || MS || Paddle]  [property Complex]
+    Input value:
+        finite real numbers.
+        -Inf.
+        Inf.
+        NaN.
+        finite complex numbers.                         [if Complex]
+        complex numbers containing only Inf.            [if Complex]
+        complex numbers containing only NaN.            [if Complex]
+        complex numbers containing both Inf and NaN.    [if Complex]
+    dim type:
+        int.
+    dim shape:
+        scalar.
+    dim value:
+        integer in [-(rank(input)), rank(input)-1].    [property InDomain]
+        integer < -(rank(input)).                      [error]
+        integer ≥ rank(input).                         [error]

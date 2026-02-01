@@ -1,0 +1,40 @@
+### Operator name: cholesky_solve
+### Description: Computes the solution X of a linear system A X = B given the Cholesky decomposition of A (symmetric/Hermitian positive-definite matrix).
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    B shape:
+        n-D tensor with shape.
+        incompatible shape. [error]
+    B dtype:
+        float32.          [property Float]
+        float64.          [property Double]
+    B value:
+        finite real numbers.
+        NaN.              [error]
+        Inf.              [error]
+    L shape:
+        n-D tensor with shape.
+        incompatible shape. [error]
+    L dtype:
+        float32.          [property Float]
+        float64.          [property Double]
+    L value:
+        finite real numbers.
+        NaN.              [error]
+        Inf.              [error]
+    upper type:
+        bool.
+    upper shape:
+        scalar.
+    upper value:
+        True.
+        False.

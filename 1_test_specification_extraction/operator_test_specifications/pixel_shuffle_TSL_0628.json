@@ -1,0 +1,51 @@
+### Operator name: pixel_shuffle
+### Description: Rearranges elements in a tensor of shape (*, C×r², H, W) to a tensor of shape (*, C, H×r, W×r), where r is the upscale factor (called block_size in TensorFlow). TensorFlow’s op is tf.nn.depth_to_space with a block_size and configurable data_format; MindSpore, PyTorch, and Paddle name it pixel_shuffle operating on 4-D tensors.
+
+Environments:
+    Framework:
+        torch.         [property Torch]
+        tensorflow.    [property TF]
+        mindspore.     [property MS]
+        paddle.        [property Paddle]
+    Device:
+        CPU.           [property CPU]
+        GPU.           [property GPU]
+
+Parameters:
+Input dtype:
+    uint8.          [if Torch || TF || MS]
+    int8.           [if Torch || TF || MS]
+    int16.          [if Torch || TF || MS]
+    int32.          [if Torch || TF || MS]
+    int64.          [if Torch || TF || MS]
+    bfloat16.       [if Torch || TF || MS]
+    float16.        [if Torch || TF || MS]
+    float32.        [if Torch || TF || MS || Paddle]
+    float64.        [if Torch || TF || MS || Paddle]
+    complex32.      [if Torch || TF || MS]  [property Complex]
+    complex64.      [if Torch || TF || MS]  [property Complex]
+    complex128.     [if Torch || TF || MS]  [property Complex]
+
+Input shape:
+    4-D tensor.     [property FourD]
+    rank <4.        [error]
+    rank >4.        [error]
+
+Input value:
+    any finite real.
+    Inf.
+    NaN.
+    any finite complex.               [if Complex]
+    complex containing Inf only.      [if Complex]
+    complex containing NaN only.      [if Complex]
+    complex containing both Inf and NaN. [if Complex]
+
+upscale_factor type:
+    int.
+
+upscale_factor shape:
+    scalar.
+
+upscale_factor value:
+    ≥2.             [if TF]
+    ≥1.             [else]

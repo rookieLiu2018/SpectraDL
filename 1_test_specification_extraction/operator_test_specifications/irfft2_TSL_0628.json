@@ -1,0 +1,25 @@
+### Operator name: irfft2
+### Description: Computes the inverse 2-dimensional real-valued fast Fourier transform (inverse of rfft2) over the last two dimensions of a one-sided Hermitian input tensor, returning a real-valued output. An optional signal shape parameter can be provided to determine output dimensions.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    input shape:
+        scalar.                          [error]
+        1-D tensor.                      [error]
+        tensor rank ≥ 2.
+    input dtype:
+        complex64.                       [property Complex]
+        complex128.                      [property Complex]
+    input value:
+        finite complex numbers.
+        complex numbers containing Inf only.
+        complex numbers containing NaN only.
+        complex numbers containing both Inf and NaN.

@@ -1,0 +1,68 @@
+### Operator name: margin_ranking_loss
+### Description: Computes margin ranking loss: loss = max(0, -target * (input1 - input2) + margin), with optional reductions 'none', 'mean', or 'sum'.
+
+Environments:
+    Framework:
+        torch.      [property Torch]
+        mindspore.  [property MS]
+        paddle.     [property Paddle]
+    Device:
+        CPU.        [property CPU]
+        GPU.        [property GPU]
+
+Parameters:
+    input1 shape:
+        n-D tensor.            [property ND]
+        incompatible shape.    [error]
+    input1 dtype:
+        uint8.       [if Torch || MS]
+        int8.        [if Torch || MS]
+        int16.       [if Torch || MS]
+        int32.       [if Torch || MS]
+        int64.       [if Torch || MS]
+        float16.     [if Torch || MS]
+        float32.     [if Torch || MS || Paddle]
+        float64.     [if Torch || MS || Paddle]
+        bfloat16.    [if Torch || MS]
+        complex32.   [if Torch || MS] [property Complex]
+        complex64.   [if Torch || MS] [property Complex]
+        complex128.  [if Torch || MS] [property Complex]
+    input1 value:
+        any real number.
+        NaN.
+        +Inf.
+        -Inf.
+    input2 shape:
+        same as input1.       [property SameShape]
+        incompatible shape.    [error]
+    input2 dtype:
+        same as input1.       [property SameDtype]
+    input2 value:
+        any real number.
+        NaN.
+        +Inf.
+        -Inf.
+    target shape:
+        same as input1.       [property SameShape]
+        incompatible shape.    [error]
+    target dtype:
+        same as input1.       [property SameDtype]
+    target value:
+        1.
+        -1.
+        other.                [error]
+    margin type:
+        float.
+    margin shape:
+        scalar.
+    margin value:
+        any real number.
+    reduction type:
+        str.
+    reduction shape:
+        scalar.
+    reduction value:
+        'none'.
+        'mean'.
+        'sum'.
+        other.                [error]

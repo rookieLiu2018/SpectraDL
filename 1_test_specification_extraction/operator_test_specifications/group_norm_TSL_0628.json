@@ -1,0 +1,83 @@
+### Operator name: group_norm
+### Description: Applies Group Normalization over input tensors by dividing channels into specified groups and normalizing each group with configurable epsilon and optional affine parameters; frameworks differ in default eps (PyTorch/MindSpore/Paddle 1e-5, TensorFlow 1e-3) and TensorFlow adds axis and center/scale flags.
+
+Environments:
+    Framework:
+        torch.         [property Torch]
+        tensorflow.    [property TF]
+        mindspore.     [property MS]
+        paddle.        [property Paddle]
+    Device:
+        CPU.           [property CPU]
+        GPU.           [property GPU]
+Parameters:
+    input shape:
+            n-D tensor (rank ≥ 2).                  [property HighDim]
+            tensor rank < 2.                        [error]
+    input dtype:
+            uint8.           [property Tensor]
+            int8.            [property Tensor]
+            int16.           [property Tensor]
+            int32.           [property Tensor]
+            int64.           [property Tensor]
+            float16.         [property Tensor]
+            float32.         [property Tensor]
+            float64.         [property Tensor]
+            bfloat16.        [property Tensor]
+            complex32.       [property Tensor]       [property Complex]
+            complex64.       [property Tensor]       [property Complex]
+            complex128.      [property Tensor]       [property Complex]
+    input value:
+            any finite real values.
+            Inf.
+            NaN.
+            any finite complex values.             [property Complex]
+            complex values containing Inf only.    [property Complex]
+            complex values containing NaN only.    [property Complex]
+
+    num_groups type:
+            int.
+    num_groups shape:
+            scalar.
+    num_groups value:
+            integer ≥ 1 that divides channel dimension of input tensor. [property Divisible]
+            integer < 1.                                [error]
+            integer not dividing channel dimension.     [error]
+
+    eps type:
+            float.
+    eps shape:
+            scalar.
+    eps value:
+            positive float (> 0).                     [property SmallPos]
+            float ≤ 0.                                [error]
+
+    weight shape:
+            1-D tensor with length equal to channel dimension of input. [property Param]
+            None.                                    [property Optional]
+    weight dtype:
+            same dtype as input tensor.             [property SameType]
+            None.                                    [property Optional]
+    weight value:
+            any finite real values.                  [property Param]
+            Inf.                                     
+            NaN.                                     
+            any finite complex values.               [property Complex]
+            complex values containing Inf only.      [property Complex]
+            complex values containing NaN only.      [property Complex]
+            None.                                    [property Optional]
+
+    bias shape:
+            1-D tensor with length equal to channel dimension of input. [property Param]
+            None.                                    [property Optional]
+    bias dtype:
+            same dtype as input tensor.             [property SameType]
+            None.                                    [property Optional]
+    bias value:
+            any finite real values.                  [property Param]
+            Inf.                                     
+            NaN.                                     
+            any finite complex values.               [property Complex]
+            complex values containing Inf only.      [property Complex]
+            complex values containing NaN only.      [property Complex]
+            None.                                    [property Optional]

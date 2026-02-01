@@ -1,0 +1,61 @@
+### Operator name: minimum
+### Description: Computes element-wise minimum of two input tensors with broadcasting support; if one element is NaN, that NaN is returned; complex dtypes are not supported.
+
+Environments:
+    Framework:
+        torch.         [property Torch]
+        tensorflow.    [property TF]
+        mindspore.     [property MS]
+        paddle.        [property Paddle]
+    Device:
+        CPU.           [property CPU]
+        GPU.           [property GPU]
+Parameters:
+    Input dtype:
+        bfloat16.      [if Torch || TF || MS || Paddle]
+        bool.          [if MS]
+        float16.       [if Torch || TF || MS || Paddle]
+        float32.       [if Torch || TF || MS || Paddle]
+        float64.       [if Torch || TF || MS || Paddle]
+        int8.          [if Torch || TF]
+        int16.         [if Torch || TF]
+        int32.         [if Torch || TF || MS || Paddle]
+        int64.         [if Torch || TF || MS || Paddle]
+        uint8.         [if Torch || TF]
+        uint16.        [if TF]
+        uint32.        [if TF]
+        uint64.        [if TF]
+    Other dtype:
+        bfloat16.      [if Torch || TF || MS || Paddle]
+        bool.          [if MS]
+        float16.       [if Torch || TF || MS || Paddle]
+        float32.       [if Torch || TF || MS || Paddle]
+        float64.       [if Torch || TF || MS || Paddle]
+        int8.          [if Torch || TF]
+        int16.         [if Torch || TF]
+        int32.         [if Torch || TF || MS || Paddle]
+        int64.         [if Torch || TF || MS || Paddle]
+        uint8.         [if Torch || TF]
+        uint16.        [if TF]
+        uint32.        [if TF]
+        uint64.        [if TF]
+    Input shape:
+        empty.         [property Empty]
+        1-D tensor.    [property Vector]
+        tensor rank ≥2. [property HighDim]
+        incompatible shape. [error]
+    Other shape:
+        empty.         [property Empty]
+        1-D tensor.    [property Vector]
+        tensor rank ≥2. [property HighDim]
+        incompatible shape. [error]
+    Input value:
+        finite real numbers.
+        +Inf.
+        -Inf.
+        NaN.
+    Other value:
+        finite real numbers.
+        +Inf.
+        -Inf.
+        NaN.

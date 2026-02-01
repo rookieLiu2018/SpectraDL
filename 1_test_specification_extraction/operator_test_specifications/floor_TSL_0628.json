@@ -1,0 +1,40 @@
+### Operator name: floor
+### Description: Rounds each element of an input tensor down to the largest integer less than or equal to that element. For integer inputs, PyTorch returns a copy of the input; Paddle autocasts integer inputs to float32. TensorFlow supports only floating-point types; MindSpore follows PyTorch’s dtype conventions.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    Input dtype:
+        uint8.           [if Torch || Paddle || MS]
+        int8.            [if Torch || Paddle || MS]
+        int16.           [if Torch || Paddle || MS]
+        int32.           [if Torch || Paddle || MS]
+        int64.           [if Torch || Paddle || MS]
+        float16.         [if Torch || TF || MS || Paddle]
+        float32.         [if Torch || TF || MS || Paddle]
+        float64.         [if Torch || TF || MS || Paddle]
+        bfloat16.        [if Torch || TF || MS || Paddle]
+        complex32.       [if Torch || MS]  [property Complex]
+        complex64.       [if Torch || MS]  [property Complex]
+        complex128.      [if Torch || MS]  [property Complex]
+    Input shape:
+        empty.            [property Empty]
+        1-D tensor.       [property Vector]
+        tensor rank ≥ 2.  [property HighDim]
+        incompatible shape.  [error]
+    Input value:
+        null.                                 [if Empty]
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.               [if Complex]
+        complex numbers containing Inf only.  [if Complex]
+        complex numbers containing NaN only.  [if Complex]
+        complex numbers containing both Inf and NaN.  [if Complex]

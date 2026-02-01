@@ -1,0 +1,39 @@
+### Operator name: unique
+### Description: Returns the unique elements of the input tensor, optionally also returning indices, inverse indices, and counts. Supports arbitrary dimensions and optional sorting in PyTorch and Paddle; TensorFlow only supports 1-D inputs with configurable output index dtype; MindSpore (experimental) returns unique values and indices for N-D tensors.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+Input dtype:
+    uint8.           [if Torch || MS]
+    int8.            [if Torch || MS]
+    int16.           [if Torch || MS]
+    int32.           [if Torch || MS || Paddle]
+    int64.           [if Torch || MS || Paddle]
+    float16.         [if Torch || TF || MS]
+    float32.         [if Torch || TF || MS || Paddle]
+    float64.         [if Torch || TF || MS || Paddle]
+    bfloat16.        [if Torch || TF || MS]
+    complex32.       [if Torch || MS]                                  [property Complex]
+    complex64.       [if Torch || TF || MS]                            [property Complex]
+    complex128.      [if Torch || TF || MS]                            [property Complex]
+
+Input shape:
+    empty tensor.         [property Empty]
+    1-D tensor.           [property Vector]
+    n-D tensor.           [if Torch || MS || Paddle]                  [property HighDim]
+    incompatible shape.   [error]
+
+Input value:
+    null.                 [if Empty]
+    any finite real.      
+    Inf.                  
+    NaN.                  
+    any complex number.   [if Complex]

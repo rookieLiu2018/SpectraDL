@@ -1,0 +1,55 @@
+### Operator name: sort
+### Description: Sorts the elements of the input tensor along a specified axis in ascending or descending order, with optional stability where supported. Returns sorted values and, where supported, original indices: PyTorch returns (values, indices); TensorFlow and Paddle return only values; MindSpore returns two tensors (values and indices) and restricts sorting to the last dimension on Ascend.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    Input dtype:
+        uint8.           [if Torch || MS || Paddle]
+        int8.            [if Torch || MS]
+        int16.           [if Torch || MS || Paddle]
+        int32.           [if Torch || TF || MS || Paddle]
+        int64.           [if Torch || TF || MS || Paddle]
+        float16.         [if Torch || TF || MS]
+        float32.         [if Torch || TF || MS || Paddle]
+        float64.         [if Torch || TF || Paddle]
+        bfloat16.        [if Torch || TF]
+        complex64.       [if Torch]  [property Complex]
+        complex128.      [if Torch]  [property Complex]
+    Input shape:
+        scalar.          [property Scalar]
+        1-D tensor.      [property Vector]
+        tensor rank ≥ 2. [property HighDim]
+        incompatible shape.  [error]
+    Input value:
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.               [if Complex]
+        complex numbers containing Inf only.  [if Complex]
+        complex numbers containing NaN only.  [if Complex]
+        complex numbers containing both Inf and NaN.  [if Complex]
+    Axis:
+        type:
+            int.
+        shape:
+            scalar.
+        value:
+            within [−rank(input), rank(input)−1].
+            outside range.  [error]
+    Descending:
+        type:
+            bool.
+        shape:
+            scalar.
+        value:
+            True.
+            False.

@@ -1,0 +1,54 @@
+### Operator name: floor_divide
+### Description: Computes element-wise floor of input divided by other, rounding toward negative infinity. Supports broadcasting and type promotion for integer and real types; PyTorch accepts scalar inputs; TensorFlow prohibits complex types; MindSpore supports bool inputs (but not both bool simultaneously); Paddle restricts to specified integer and float types.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    input dtype:
+        bool.            [if Torch || MS]
+        uint8.           [if Torch || Paddle]
+        int8.            [if Torch || MS || Paddle]
+        int16.           [if Torch || MS]
+        int32.           [if Torch || MS || Paddle]
+        int64.           [if Torch || MS || Paddle]
+        bfloat16.        [if Torch || TF || Paddle]
+        float16.         [if Torch || TF || MS || Paddle]
+        float32.         [if Torch || TF || MS || Paddle]
+        float64.         [if Torch || TF || MS || Paddle]
+    other dtype:
+        bool.            [if Torch || MS]
+        uint8.           [if Torch || Paddle]
+        int8.            [if Torch || MS || Paddle]
+        int16.           [if Torch || MS]
+        int32.           [if Torch || MS || Paddle]
+        int64.           [if Torch || MS || Paddle]
+        bfloat16.        [if Torch || TF || Paddle]
+        float16.         [if Torch || TF || MS || Paddle]
+        float32.         [if Torch || TF || MS || Paddle]
+        float64.         [if Torch || TF || MS || Paddle]
+    input shape:
+        scalar.          [property Scalar]
+        1-D tensor.      [property Vector]
+        tensor rank ≥ 2. [property HighDim]
+        incompatible shapes.  [error]
+    other shape:
+        scalar.          [property Scalar]
+        1-D tensor.      [property Vector]
+        tensor rank ≥ 2. [property HighDim]
+        incompatible shapes.  [error]
+    input value:
+        finite real number.
+        NaN.
+        Inf.
+    other value:
+        finite non-zero real number.
+        zero.            [error]
+        NaN.
+        Inf.

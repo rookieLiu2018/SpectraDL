@@ -1,0 +1,56 @@
+### Operator name: dropout2d
+### Description: Randomly zeroes entire 2D feature‐map channels of a 4D input tensor with probability `p` during training; supports NCHW layout by default and NHWC layout in TensorFlow and Paddle.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    input shape:
+        4-D tensor with shape [N, C, H, W].                             [property NCHW]
+        4-D tensor with shape [N, H, W, C].                             [if TF || Paddle] [property NHWC]
+        incompatible shape.                                            [error]
+    input dtype:
+        uint8.                                                         [if Torch || TF]
+        int8.                                                          [if Torch || TF || MS]
+        int16.                                                         [if Torch || TF || MS]
+        int32.                                                         [if Torch || TF || MS]
+        int64.                                                         [if Torch || TF || MS]
+        float16.                                                       [if Torch || TF || MS || Paddle]
+        float32.                                                       [if Torch || TF || MS || Paddle]
+        float64.                                                       [if Torch || TF || MS || Paddle]
+        bfloat16.                                                      [if Torch || TF]
+        complex32.                                                     [if Torch || TF] [property Complex]
+        complex64.                                                     [if Torch || TF] [property Complex]
+        complex128.                                                    [if Torch || TF] [property Complex]
+    input value:
+        finite real numbers.                                           [property Finite]
+        Inf.                                                           [property Infinite]
+        NaN.                                                           [property NaN]
+        finite complex numbers.                                        [if Complex]
+        complex numbers containing Inf only.                           [if Complex]
+        complex numbers containing NaN only.                           [if Complex]
+        complex numbers containing both Inf and NaN.                   [if Complex]
+    p type:
+        float.                                                         
+    p shape:
+        scalar.                                                        
+    p value:
+        within [0.0, 1.0].                                             
+        less than 0.0.                                                 [error]
+        greater than 1.0.                                              [error]
+        NaN.                                                           [error]
+        Inf.                                                           [error]
+    training type:
+        bool.                                                          
+    training shape:
+        scalar.                                                        
+    training value:
+        True.                                                          
+        False.                                                         

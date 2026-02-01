@@ -1,0 +1,56 @@
+### Operator name: narrow
+### Description: Extracts a slice from input tensor. For PyTorch and MindSpore, slices along a single dimension using a start index and length; TensorFlow and Paddle support multi-dimensional slicing via begin and size lists.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    input shape:
+        scalar.                     [property Scalar]
+        1-D tensor.                 [property Vector]
+        tensor rank ≥ 2.            [property HighDim]
+    input dtype:
+        uint8.                      [if Torch || TF || MS]
+        int8.                       [if Torch || TF || MS]
+        int16.                      [if Torch || TF || MS]
+        int32.                      [if Torch || TF || MS || Paddle]
+        int64.                      [if Torch || TF || MS || Paddle]
+        float16.                    [if Torch || TF || MS || Paddle]
+        float32.                    [if Torch || TF || MS || Paddle]
+        float64.                    [if Torch || TF || MS || Paddle]
+        bfloat16.                   [if Torch || TF || MS]
+        complex32.                  [if Torch || TF || MS]
+        complex64.                  [if Torch || TF || MS]
+        complex128.                 [if Torch || TF || MS]
+    input value:
+        any tensor value.
+    start type:
+        int.                        
+        Tensor.                     
+        list.                       
+        tuple.                      
+    start shape:
+        scalar.                     [property Scalar]
+        1-D.                        [property Vector]
+    start value:
+        negative integer.           [if Torch || Paddle] [else] [error]
+        non-negative integer.       
+    length type:
+        int.                        
+        Tensor.                     
+        list.                       
+        tuple.                      
+    length shape:
+        scalar.                     [property Scalar]
+        1-D.                        [property Vector]
+    length value:
+        -1.                         [if TF]
+        negative integer other than -1.  [if Paddle] [else] [error]
+        non-negative integer.       
+

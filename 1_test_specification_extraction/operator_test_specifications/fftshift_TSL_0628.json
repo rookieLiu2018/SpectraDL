@@ -1,0 +1,46 @@
+### Operator name: fftshift
+### Description: Periodically shifts n-dimensional FFT data such that the zero-frequency component is moved to the center of the tensor along specified dimensions.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+Input dtype:
+    uint8.           [if Torch || TF || Paddle]
+    int8.            [if Torch || TF || Paddle]
+    int16.           [if Torch || TF || Paddle]
+    int32.           [if Torch || TF || Paddle]
+    int64.           [if Torch || TF || Paddle]
+    float16.         [if Torch || TF || Paddle]
+    float32.         [if Torch || TF || Paddle]
+    float64.         [if Torch || TF || Paddle]
+    bfloat16.        [if Torch || TF || Paddle]
+    complex32.       [if Torch || TF || Paddle]  [property Complex]
+    complex64.       [if Torch || TF || Paddle]  [property Complex]
+    complex128.      [if Torch || TF || Paddle]  [property Complex]
+Input shape:
+    n-D tensor.      [property Nd]
+Input value:
+    any finite real values.
+    Inf.
+    NaN.
+    any finite complex values.                     [if Complex]
+    complex values containing Inf.                 [if Complex]
+    complex values containing NaN.                 [if Complex]
+    complex values containing both Inf and NaN.     [if Complex]
+Axes type:
+    int.
+    tuple of ints.
+    None.
+Axes shape:
+    scalar.
+    tuple of scalars.
+Axes value:
+    None.                                            [property AllAxes]
+    integer in [-rank, rank−1].                      [property SingleAxis]
+    tuple of integers in [-rank, rank−1].            [property MultiAxis]

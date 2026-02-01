@@ -1,0 +1,65 @@
+### Operator name: interpolate
+### Description: Down/up samples the input tensor to either the given size or by a scale factor according to the specified interpolation mode.
+
+Environments:
+    Framework:
+        torch.       [property Torch]
+        tensorflow.  [property TF]
+        mindspore.   [property MS]
+        paddle.      [property Paddle]
+    Device:
+        CPU.         [property CPU]
+        GPU.         [property GPU]
+
+Parameters:
+    Input shape:
+        3-D Tensor. [property Rank3]
+        4-D Tensor. [property Rank4]
+        5-D Tensor. [property Rank5]
+    Input dtype:
+        uint8.      [if Torch || Paddle]
+        int8.       [if Torch]
+        int16.      [if Torch]
+        int32.      [if Torch]
+        int64.      [if Torch]
+        bfloat16.   [if Torch || TF]
+        float16.    [if Torch || TF]
+        float32.    [if Torch || TF || MS || Paddle]
+        float64.    [if Torch || TF || MS || Paddle]
+    Input value:
+        any finite value.
+        Inf.
+        NaN.
+    size type:
+        int.          [if Torch || MS]
+        tuple[int].   [if Torch || MS]
+        list[int].    [if Paddle]
+        Tensor.       [if Paddle || TF]
+        None.         [property Optional]
+    size shape:
+        scalar.               [property has1Dim]
+        2-D vector.           [property has2Dim]
+        3-D vector.           [property has3Dim]
+        incompatible shape.   [error]
+    size value:
+        > 0.      [property Positive]
+        <= 0.     [error]
+    scale_factor type:
+        float.        [if Torch || MS]
+        tuple[float]. [if Torch || MS]
+        list[float].  [if Paddle]
+        Tensor.       [if Paddle]
+        None.         [property Optional]
+    scale_factor shape:
+        scalar.              [property has1Dim]
+        2-D vector.          [property has2Dim]
+        3-D vector.          [property has3Dim]
+        incompatible shape.  [error]
+    scale_factor value:
+        > 0.      [property Positive]
+        <= 0.     [error]
+    mode:
+        nearest.
+        bilinear.
+        bicubic.
+        area.     [property Default]

@@ -1,0 +1,65 @@
+### Operator name: dot
+### Description: Computes the inner product of two tensors. Supports 1D vectors in PyTorch and Paddle (with optional batching for 2D), and general tensor contraction in TensorFlow and MindSpore.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    a shape:
+        1-D tensor.            [property Vector]
+        2-D tensor.            [property Matrix] [if Paddle]
+        n-D tensor.            [property Tensor] [if TF || MS]
+        incompatible shape.    [error]
+    a dtype:
+        uint8.                 [if Torch || Paddle]
+        int8.                  [if Torch || Paddle]
+        int16.                 [if Torch || Paddle]
+        int32.                 [if Torch || Paddle]
+        int64.                 [if Torch || Paddle]
+        float16.               [if Torch || TF || MS || Paddle]
+        bfloat16.              [if Torch || MS]
+        float32.               [if Torch || TF || MS || Paddle]
+        float64.               [if Torch || TF || MS || Paddle]
+        complex32.             [if Torch || MS]
+        complex64.             [if Torch || TF || MS || Paddle]  [property Complex]
+        complex128.            [if Torch || TF || MS || Paddle]  [property Complex]
+    a value:
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.                     [if Complex]
+        complex numbers containing Inf.             [if Complex]
+        complex numbers containing NaN.             [if Complex]
+        complex numbers containing both Inf and NaN. [if Complex]
+    b shape:
+        1-D tensor.            [property Vector]
+        2-D tensor.            [property Matrix] [if Paddle]
+        n-D tensor.            [property Tensor] [if TF || MS]
+        incompatible shape.    [error]
+    b dtype:
+        uint8.                 [if Torch || Paddle]
+        int8.                  [if Torch || Paddle]
+        int16.                 [if Torch || Paddle]
+        int32.                 [if Torch || Paddle]
+        int64.                 [if Torch || Paddle]
+        float16.               [if Torch || TF || MS || Paddle]
+        bfloat16.              [if Torch || MS]
+        float32.               [if Torch || TF || MS || Paddle]
+        float64.               [if Torch || TF || MS || Paddle]
+        complex32.             [if Torch || MS]
+        complex64.             [if Torch || TF || MS || Paddle]  [property Complex]
+        complex128.            [if Torch || TF || MS || Paddle]  [property Complex]
+    b value:
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.                     [if Complex]
+        complex numbers containing Inf.             [if Complex]
+        complex numbers containing NaN.             [if Complex]
+        complex numbers containing both Inf and NaN. [if Complex]

@@ -1,0 +1,36 @@
+### Operator name: real
+### Description: Returns the real part of each element in the input tensor element-wise. If the input is complex, returns a new floating-point tensor of corresponding real values; if the input is real, it is returned unchanged.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+Input dtype:
+        uint8.            [if Torch || MS]
+        int8.             [if Torch || MS]
+        int16.            [if Torch || MS]
+        int32.            [if Torch || MS]
+        int64.            [if Torch || MS]
+        bfloat16.         [if Torch || TF || MS]
+        float16.          [if Torch || TF || MS]
+        float32.          [if Torch || TF || MS]
+        float64.          [if Torch || TF || MS]
+        complex64.        [if Torch || TF || MS || Paddle]  [property Complex]
+        complex128.       [if Torch || TF || MS || Paddle]  [property Complex]
+Input shape:
+        scalar.           [property Scalar]
+        1-D tensor.       [property Vector]
+        n-D tensor.       [property HighDim]
+Input value:
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.                 [property Complex]
+        complex numbers containing Inf.         [property Complex]
+        complex numbers containing NaN.         [property Complex]

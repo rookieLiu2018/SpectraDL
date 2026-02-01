@@ -1,0 +1,49 @@
+### Operator name: dropout1d
+### Description: Randomly zeroes entire channels (1D feature maps) of the input tensor with probability p during training, scaling the remaining elements appropriately across PyTorch, TensorFlow, MindSpore and Paddle.
+
+Environments:
+    Framework:
+        torch.          [property Torch]
+        tensorflow.     [property TF]
+        mindspore.      [property MS]
+        paddle.         [property Paddle]
+    Device:
+        CPU.            [property CPU]
+        GPU.            [property GPU]
+Parameters:
+    Input dtype:
+        uint8.           [if Torch]
+        int8.            [if Torch || MS]
+        int16.           [if Torch || MS]
+        int32.           [if Torch || MS]
+        int64.           [if Torch || MS]
+        bfloat16.        [if Torch]
+        float16.         [if Torch || TF || MS || Paddle]
+        float32.         [if Torch || TF || MS || Paddle]
+        float64.         [if Torch || TF || MS || Paddle]
+        complex32.       [if Torch]  [property Complex]
+        complex64.       [if Torch]  [property Complex]
+        complex128.      [if Torch]  [property Complex]
+    Input shape:
+        2-D tensor.      [property Matrix]
+        3-D tensor.      [property Tensor3D]
+        incompatible shape.  [error]
+    Input value:
+        finite real.
+        Inf.
+        NaN.
+        finite complex numbers.                    [if Complex]
+        complex numbers containing Inf only.       [if Complex]
+        complex numbers containing NaN only.       [if Complex]
+        complex numbers containing both Inf and NaN.[if Complex]
+    p type:
+        float.           [if Torch || TF || MS || Paddle]
+        int.             [if Paddle]
+    p shape:
+        scalar.
+    p value:
+        finite real within [0.0, 1.0).
+        finite real < 0.0.                        [error]
+        finite real ≥ 1.0.                        [error]
+        Inf.                                       [error]
+        NaN.                                       [error]

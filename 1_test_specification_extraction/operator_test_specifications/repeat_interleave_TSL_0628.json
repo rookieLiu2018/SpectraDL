@@ -1,0 +1,48 @@
+### Operator name: repeat_interleave
+### Description: Repeat elements of a tensor along a specified dimension or, if axis is None, on the flattened input, similar to numpy.repeat.
+
+Environments:
+    Framework:
+        torch.          [property Torch]
+        tensorflow.     [property TF]
+        mindspore.      [property MS]
+        paddle.         [property Paddle]
+    Device:
+        CPU.            [property CPU]
+        GPU.            [property GPU]
+
+Parameters:
+    input shape:
+        scalar.
+        1-D tensor.
+        n-D tensor.
+    input dtype:
+        float32.
+        int32.
+        int64.
+    input value:
+        any value.
+    repeats type:
+        int.
+        Tensor.
+        list.
+        tuple.
+    repeats shape:
+        scalar.
+        1-D tensor.
+        list of integers.
+        tuple of integers.
+    repeats dtype:
+        int32.
+        int64.
+    repeats value:
+        non-negative integers.
+        negative integers. [error]
+    axis type:
+        int.
+        None.
+    axis shape:
+        scalar.
+    axis value:
+        valid axis indices.
+        invalid axis indices. [error]

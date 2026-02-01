@@ -1,0 +1,46 @@
+### Operator name: gelu
+### Description: Applies the Gaussian Error Linear Units activation function element-wise with exact (erf-based) and tanh approximation modes. Torch and MindSpore accept a string approximate ('none' or 'tanh'); TensorFlow and Paddle accept a bool approximate (False or True).
+
+Environments:
+    Framework:
+        torch.       [property Torch]
+        tensorflow.  [property TF]
+        mindspore.   [property MS]
+        paddle.      [property Paddle]
+    Device:
+        CPU.         [property CPU]
+        GPU.         [property GPU]
+Parameters:
+    Input dtype:
+        uint8.      [if Torch]
+        int8.       [if Torch]
+        int16.      [if Torch]
+        int32.      [if Torch]
+        int64.      [if Torch]
+        bfloat16.   [if Torch || TF || MS]
+        float16.    [if Torch || TF || MS]
+        float32.    [if Torch || TF || MS || Paddle]
+        float64.    [if Torch || TF || MS || Paddle]
+        complex32.  [if Torch] [property Complex]
+        complex64.  [if Torch || TF] [property Complex]
+        complex128. [if Torch || TF] [property Complex]
+    Input shape:
+        empty.           [property Empty]
+        1-D tensor.      [property Vector]
+        tensor rank ≥ 2. [property HighDim]
+    Input value:
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.                     [if Complex]
+        complex numbers containing Inf only.       [if Complex]
+        complex numbers containing NaN only.       [if Complex]
+        complex numbers containing both Inf and NaN. [if Complex]
+    Approximate type:
+        str.  [if Torch || MS]
+        bool. [if TF || Paddle]
+    Approximate value:
+        none.  [if Torch || MS]
+        tanh.  [if Torch || MS]
+        false. [if TF || Paddle]
+        true.  [if TF || Paddle]

@@ -1,0 +1,37 @@
+### Operator name: inv
+### Description: Computes the inverse of square matrices (or batches thereof) for real and complex tensors. Throws a runtime error if input matrices are not invertible in PyTorch; TensorFlow, Paddle, and MindSpore may raise an exception or return undefined results for singular matrices.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    Input dtype:
+        uint8.           [if MS]
+        int8.            [if MS]
+        int16.           [if MS]
+        int32.           [if MS]
+        int64.           [if MS]
+        float16.         [if TF || MS]
+        float32.         [if Torch || TF || MS || Paddle]
+        float64.         [if Torch || TF || MS || Paddle]
+        bfloat16.        [if MS]
+        complex32.       [if MS]                           [property Complex]
+        complex64.       [if Torch || TF || MS || Paddle]  [property Complex]
+        complex128.      [if Torch || TF || MS || Paddle]  [property Complex]
+    Input shape:
+        2-D square matrix.                           [property Matrix]
+        Batch of square matrices (rank ≥ 3).         [property Batch]
+        scalar (rank 0).                             [error]
+        1-D tensor (rank 1).                         [error]
+        Non-square matrix (last two dims differ).    [error]
+    Input value:
+        finite real numbers.                         [property FiniteReal]
+        Inf or NaN entries (real).                  [error]
+        finite complex numbers.                      [if Complex] [property FiniteComplex]
+        complex numbers with Inf or NaN parts.      [if Complex] [error]

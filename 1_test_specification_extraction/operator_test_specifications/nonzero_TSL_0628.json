@@ -1,0 +1,45 @@
+### Operator name: nonzero
+### Description: Returns indices of non-zero elements of the input tensor. Default (as_tuple=False) yields a 2-D Tensor of shape (z, n) with each row as an index; as_tuple=True yields a tuple of n 1-D Tensors. MindSpore only supports as_tuple=True on Ascend and requires input rank ≥1 on CPU/GPU; PyTorch triggers host-device synchronization on CUDA.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    input shape:
+        scalar.                  [property Scalar]
+        1-D tensor.              [property Vector]
+        tensor rank ≥ 2.         [property HighDim]
+    input dtype:
+        uint8.                   [if Torch || Paddle || MS || TF]
+        int8.                    [if Torch || Paddle || MS || TF]
+        int16.                   [if Torch || Paddle || MS || TF]
+        int32.                   [if Torch || Paddle || MS || TF]
+        int64.                   [if Torch || Paddle || MS || TF]
+        float16.                 [if Torch || Paddle || MS || TF]
+        float32.                 [if Torch || Paddle || MS || TF]
+        float64.                 [if Torch || Paddle || MS || TF]
+        bfloat16.                [if Torch || Paddle || MS || TF]
+        complex32.               [if Torch]               [property Complex]
+        complex64.               [if Torch || Paddle || MS || TF]  [property Complex]
+        complex128.              [if Torch || Paddle || MS || TF]  [property Complex]
+    input value:
+        zero.
+        finite non-zero real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.                          [if Complex]
+        complex numbers containing Inf only.             [if Complex]
+        complex numbers containing NaN only.             [if Complex]
+        complex numbers containing both Inf and NaN.     [if Complex]
+    as_tuple type:
+        bool.
+    as_tuple value:
+        False.
+        True.

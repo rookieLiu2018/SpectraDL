@@ -1,0 +1,43 @@
+### Operator name: log2  
+### Description: Computes the element-wise base-2 logarithm of input tensors.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    Input dtype:
+        uint8.           [if Torch]
+        int8.            [if Torch]
+        int16.           [if Torch]
+        int32.           [if Torch || Paddle]
+        int64.           [if Torch || Paddle]
+        bfloat16.        [if Torch || TF || Paddle]
+        float16.         [if Torch || TF || MS || Paddle]
+        float32.         [if Torch || TF || MS || Paddle]
+        float64.         [if Torch || TF || MS || Paddle]
+        complex32.       [if Torch]                                         [property Complex]
+        complex64.       [if Torch || TF || Paddle]                         [property Complex]
+        complex128.      [if Torch || TF || Paddle]                         [property Complex]
+
+    Input shape:
+        empty.           [property Empty]
+        1-D tensor.      [property Vector]
+        tensor rank ≥ 2. [property HighDim]
+
+    Input value:
+        null.                                         [if Empty]
+        finite real > 0.                              [property InDomain]
+        finite real ≤ 0.                              [if MS] [error]
+        Inf.
+        NaN.
+        finite complex numbers.                       [if Torch || TF || Paddle] [property Complex]
+        complex numbers containing Inf only.          [if Torch || TF || Paddle] [property Complex]
+        complex numbers containing NaN only.          [if Torch || TF || Paddle] [property Complex]
+        complex numbers containing both Inf and NaN.  [if Torch || TF || Paddle] [property Complex]

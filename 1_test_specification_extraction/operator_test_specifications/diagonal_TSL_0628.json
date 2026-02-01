@@ -1,0 +1,49 @@
+### Operator name: diagonal
+### Description: Extracts diagonal values of input tensors along two specified dimensions, returning a new axis of diagonal elements. All frameworks support scalar offsets and dim1/dim2 selection; TensorFlow additionally supports tuple offsets for diagonal bands with padding_value and align options.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    input shape:
+            scalar.               [error]
+            1-D tensor.           [error]
+            2-D tensor.           [property Matrix]
+            tensor rank ≥ 3.      [property HighDim]
+    input dtype:
+            uint8.                [if Torch || TF || MS]
+            int8.                 [if Torch || TF || MS]
+            int16.                [if Torch || TF || MS]
+            int32.                [if Torch || TF || MS || Paddle]
+            int64.                [if Torch || TF || MS || Paddle]
+            float16.              [if Torch || TF || MS || Paddle]
+            float32.              [if Torch || TF || MS || Paddle]
+            float64.              [if Torch || TF || MS || Paddle]
+            bfloat16.             [if Torch || TF || MS || Paddle]
+            complex32.            [if Torch || TF || MS]  [property Complex]
+            complex64.            [if Torch || TF || MS]  [property Complex]
+            complex128.           [if Torch || TF || MS]  [property Complex]
+    input value:
+            finite real numbers.
+            Inf.
+            NaN.
+            finite complex numbers.                    [if Complex]
+            complex numbers containing Inf.             [if Complex]
+            complex numbers containing NaN.             [if Complex]
+            complex numbers containing both Inf and NaN.[if Complex]
+
+    off type:
+            int.
+            tuple of two ints.
+    off shape:
+            scalar.
+            tuple of length 2.
+    off value:
+            any integer.
+            two-element tuple of ints. [if offset[0] > offset[1]] [error]

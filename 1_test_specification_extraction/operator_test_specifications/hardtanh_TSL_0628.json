@@ -1,0 +1,53 @@
+### Operator name: hardtanh
+### Description: Applies the HardTanh activation function element-wise, clipping inputs to a specified range [min_val, max_val] (default [-1.0, 1.0]).
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    Input dtype:
+        uint8.           [if Torch || MS]
+        int8.            [if Torch || MS]
+        int16.           [if Torch || MS]
+        int32.           [if Torch || MS]
+        int64.           [if Torch || MS]
+        float16.         [if Torch || MS]
+        float32.         [if Torch || MS || Paddle]
+        float64.         [if Torch || MS || Paddle]
+        bfloat16.        [if Torch || MS]
+        complex32.       [if Torch || MS]  [property Complex]
+        complex64.       [if Torch || MS]  [property Complex]
+        complex128.      [if Torch || MS]  [property Complex]
+    Input shape:
+        empty.                   [property Empty]
+        1-D tensor.              [property Vector]
+        tensor rank ≥ 2.         [property HighDim]
+        incompatible shape.      [error]
+    Input value:
+        finite real numbers.
+        Inf.
+        -Inf.
+        NaN.
+        finite complex numbers.                       [if Complex]
+        complex numbers containing Inf only.          [if Complex]
+        complex numbers containing NaN only.          [if Complex]
+        complex numbers containing both Inf and NaN.  [if Complex]
+    min_val type:
+        int.
+        float.
+    min_val shape:
+        scalar.
+    min_val value:
+        any real number.
+    max_val type:
+        int.
+        float.
+    max_val shape:
+        scalar.
+    max_val value:
+        any real number.

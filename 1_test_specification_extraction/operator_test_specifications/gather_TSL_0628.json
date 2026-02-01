@@ -1,0 +1,50 @@
+### Operator name: gather
+### Description: Gathers values from the input tensor according to indices along a specified dimension, supporting sparse gradients in PyTorch, N-D indexing in TensorFlow, batch dimensions in MindSpore, and broadcasting in Paddle.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+Input dtype:
+    bool.             [if Torch || TF || MS]
+    uint8.            [if Torch || TF || MS || Paddle]
+    int8.             [if Torch || TF || MS]
+    int16.            [if Torch || TF || MS]
+    int32.            [if Torch || TF || MS || Paddle]
+    int64.            [if Torch || TF || MS || Paddle]
+    float16.          [if Torch || TF || MS || Paddle]
+    float32.          [if Torch || TF || MS || Paddle]
+    float64.          [if Torch || TF || MS || Paddle]
+    bfloat16.         [if Torch || TF || MS || Paddle]
+    complex32.        [if Torch]                              [property Complex]
+    complex64.        [if Torch || TF || MS]                  [property Complex]
+    complex128.       [if Torch || TF || MS]                  [property Complex]
+Input shape:
+    empty.            [property Empty]
+    1-D tensor.       [property Vector]
+    tensor rank ≥ 2.  [property HighDim]
+    incompatible shape. [error]
+Input value:
+    any finite values.
+    NaN.
+    Inf.
+Indices dtype:
+    int32.            [if TF || MS || Paddle]
+    int64.            [if Torch || TF || MS || Paddle]
+Indices shape:
+    empty.            [if Torch || MS || Paddle]
+    1-D tensor.       [if Torch || TF || MS || Paddle]
+    tensor rank ≥ 2.  [if Torch || TF || MS || Paddle]  [property HighDim]
+    incompatible shape. [error]
+Indices value:
+    integer within valid range.
+    negative integer.   [error]
+    out-of-range integer. [error]
+    NaN.               [error]
+    Inf.               [error]

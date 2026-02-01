@@ -1,0 +1,39 @@
+### Operator name: lgamma
+### Description: Computes the natural logarithm of the absolute value of the gamma function element-wise on the input tensor. PyTorch supports all standard dtypes including complex; TensorFlow supports only bfloat16, float16, float32 and float64; Paddle supports floats and integers (integers are auto-casted to float32).
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    Input dtype:
+        uint8.           [if Torch || Paddle]
+        int8.            [if Torch || Paddle]
+        int16.           [if Torch || Paddle]
+        int32.           [if Torch || Paddle]
+        int64.           [if Torch || Paddle]
+        bfloat16.        [if Torch || TF || Paddle]
+        float16.         [if Torch || TF || Paddle]
+        float32.         [if Torch || TF || Paddle]
+        float64.         [if Torch || TF || Paddle]
+        complex32.       [if Torch]  [property Complex]
+        complex64.       [if Torch]  [property Complex]
+        complex128.      [if Torch]  [property Complex]
+    Input shape:
+        empty.           [property Empty]
+        1-D tensor.      [property Vector]
+        tensor rank ≥ 2. [property HighDim]
+        incompatible shape. [error]
+    Input value:
+        finite real numbers excluding non-positive integers.
+        zero or negative integer.
+        Inf.
+        NaN.
+        finite complex numbers. [if Torch]
+        complex numbers containing Inf only. [if Torch]
+        complex numbers containing NaN only. [if Torch]
+        complex numbers containing both Inf and NaN. [if Torch]

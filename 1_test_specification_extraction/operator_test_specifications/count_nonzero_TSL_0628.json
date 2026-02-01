@@ -1,0 +1,54 @@
+### Operator name: count_nonzero
+### Description: Counts the number of non-zero elements of the input tensor across specified dimensions.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    Input shape:
+        scalar.            [property Scalar]
+        1-D tensor.        [property Vector]
+        tensor rank ≥ 2.   [property HighDim]
+        non-tensor.        [error]
+    Input dtype:
+        uint8.             [if Torch || MS || Paddle]
+        int8.              [if Torch || MS]
+        int16.             [if Torch || MS]
+        int32.             [if Torch || MS || Paddle]
+        int64.             [if Torch || MS || Paddle]
+        float16.           [if Torch || TF || MS || Paddle]
+        float32.           [if Torch || TF || MS || Paddle]
+        float64.           [if Torch || TF || MS || Paddle]
+        bfloat16.          [if Torch || TF || MS]
+        complex64.         [if Torch || TF || MS]
+        complex128.        [if Torch || TF || MS]
+        bool.              [if TF || MS || Paddle]
+        string.            [if TF]
+    Input value:
+        zero.                             [property Zero]
+        finite non-zero numbers.          [property NonZero]
+        Inf.                              [property Inf]
+        NaN.                              [property NaN]
+        finite complex numbers.           [if Complex]
+        complex numbers containing Inf.   [if Complex]
+        complex numbers containing NaN.   [if Complex]
+        empty string.                     [if TF]
+        non-empty string.                 [if TF]
+    Axis type:
+        None.             [property Default]
+        int.              [property Int]
+        tuple of ints.    [property Tuple]
+    Axis shape:
+        scalar.           [property Scalar]
+        1-D sequence.     [property Sequence]
+    Axis value:
+        each index ∈ [–rank(input), rank(input)).   [property Valid]
+        index outside [–rank(input), rank(input)).  [error]
+        wrong type.                                  [error]

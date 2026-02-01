@@ -1,0 +1,91 @@
+### Operator name: hinge_embedding_loss
+### Description: Computes the hinge embedding loss between input and target tensors element-wise, defined as xₙ when yₙ = 1 and max(0, margin – xₙ) when yₙ = –1, with optional reduction 'none', 'mean', or 'sum'.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    inputs:
+    targets:
+    margin:
+    reduction:
+
+inputs shape:
+    N-D tensor.
+    incompatible with targets. [error]
+
+inputs dtype:
+    uint8.         [if Torch || MS]
+    int8.          [if Torch || MS]
+    int16.         [if Torch || MS]
+    int32.         [if Torch || MS]
+    int64.         [if Torch || MS]
+    float16.       [if Torch || MS || Paddle]
+    float32.       [if Torch || MS || Paddle]
+    float64.       [if Torch || MS || Paddle]
+    bfloat16.      [if Torch || MS]
+    complex32.     [if Torch || MS]  [property Complex]
+    complex64.     [if Torch || MS]  [property Complex]
+    complex128.    [if Torch || MS]  [property Complex]
+
+inputs value:
+    finite real numbers.
+    Inf.
+    NaN.
+    finite complex numbers.                   [if Complex]
+    complex numbers containing Inf only.      [if Complex]
+    complex numbers containing NaN only.      [if Complex]
+    complex numbers containing both Inf and NaN. [if Complex]
+
+targets shape:
+    same as inputs. [property SameShape]
+    incompatible with inputs. [error]
+
+targets dtype:
+    uint8.         [if Torch || MS]
+    int8.          [if Torch || MS]
+    int16.         [if Torch || MS]
+    int32.         [if Torch || MS]
+    int64.         [if Torch || MS]
+    float16.       [if Torch || MS || Paddle]
+    float32.       [if Torch || MS || Paddle]
+    float64.       [if Torch || MS || Paddle]
+    bfloat16.      [if Torch || MS]
+    complex32.     [if Torch || MS]  [property Complex]
+    complex64.     [if Torch || MS]  [property Complex]
+    complex128.    [if Torch || MS]  [property Complex]
+
+targets value:
+    1.    [property PosOne]
+    -1.   [property NegOne]
+    other values. [error]
+
+margin type:
+    int.
+    float.
+
+margin shape:
+    scalar.
+
+margin value:
+    any real scalar.
+    Inf.
+    NaN.
+
+reduction type:
+    str.
+
+reduction shape:
+    scalar.
+
+reduction value:
+    'none'. [property None]
+    'mean'. [property Mean]
+    'sum'.  [property Sum]
+    other values. [error]

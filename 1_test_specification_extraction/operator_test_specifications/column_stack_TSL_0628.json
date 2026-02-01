@@ -1,0 +1,40 @@
+### Operator name: column_stack
+### Description: Stacks tensors horizontally by concatenating along the second dimension; 0-D and 1-D tensors are first reshaped into columns before stacking (equivalent to hstack in PyTorch; MindSpore treats 1-D as columns and higher-dim tensors as in hstack; Paddle applies the same reshape rule).
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    tensors shape:
+        empty sequence.            [error]
+        scalar.                    [property Scalar]
+        1-D tensor.                [property Vector]
+        tensor rank ≥ 2.           [property HighDim]
+        mixed dims (0-D/1-D with ≥2-D). [property Mixed]
+        mismatched shapes after reshape. [error]
+    tensors dtype:
+        uint8.                     [if Torch]
+        int8.                      [if Torch]
+        int16.                     [if Torch]
+        int32.                     [if Torch || MS || Paddle]
+        int64.                     [if Torch || MS || Paddle]
+        float16.                   [if Torch || MS || Paddle]
+        float32.                   [if Torch || MS || Paddle]
+        float64.                   [if Torch || MS || Paddle]
+        bfloat16.                  [if Torch || MS || Paddle]
+        complex64.                 [if Torch || MS]  [property Complex]
+        complex128.                [if Torch || MS]  [property Complex]
+    tensors value:
+        finite real numbers.       [property Real]
+        Inf.                       [property Inf]
+        NaN.                       [property NaN]
+        finite complex numbers.    [property Complex]
+        complex containing Inf only.     [property Complex]
+        complex containing NaN only.     [property Complex]
+        complex containing both Inf and NaN. [property Complex]

@@ -1,0 +1,60 @@
+### Operator name: fractional_max_pool3d
+### Description: Applies 3D fractional max pooling on input tensors using a stochastic step size determined by kernel_size and output_size.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    input shape:
+            5-D tensor.                    [property FiveD]
+            4-D tensor.                    [if Torch || MS]
+            incompatible tensor shape.     [error]
+    input dtype:
+            uint8.                         [if Torch]
+            int8.                          [if Torch]
+            int16.                         [if Torch]
+            int32.                         [if Torch || MS]
+            int64.                         [if Torch || MS]
+            float16.                       [if Torch || MS || Paddle]
+            float32.                       [if Torch || MS || Paddle]
+            float64.                       [if Torch || MS || Paddle]
+            bfloat16.                      [if Torch || Paddle]
+            complex32.                     [if Torch]  [property Complex]
+            complex64.                     [if Torch]  [property Complex]
+            complex128.                    [if Torch]  [property Complex]
+    input value:
+            finite real numbers.
+            Inf.
+            NaN.
+            finite complex numbers.        [if Complex]
+            complex numbers containing Inf only.  [if Complex]
+            complex numbers containing NaN only.  [if Complex]
+            complex numbers containing both Inf and NaN.  [if Complex]
+
+    kernel type:
+            int.
+            tuple of three ints.           [property TupleType]
+    kernel shape:
+            scalar.
+            tuple of length 3.
+            incompatible shape.            [error]
+    kernel value:
+            positive integer.              [property Positive]
+            non-positive integer.          [error]
+
+    output type:
+            int.
+            tuple of three ints.           [property TupleType]
+    output shape:
+            scalar.
+            tuple of length 3.
+            incompatible shape.            [error]
+    output value:
+            positive integer.              [property Positive]
+            non-positive integer.          [error]

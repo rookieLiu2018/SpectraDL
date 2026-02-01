@@ -1,0 +1,62 @@
+### Operator name: logaddexp
+### Description: Computes element-wise logarithm of the sum of exponentials of two input tensors (log(exp(x) + exp(y))), supporting broadcasting. MindSpore restricts inputs to floating dtypes.
+
+Environments:
+    Framework:
+        torch.        [property Torch]
+        tensorflow.   [property TF]
+        mindspore.    [property MS]
+    Device:
+        CPU.          [property CPU]
+        GPU.          [property GPU]
+Parameters:
+    input shape:
+        empty.            [property Empty]
+        1-D tensor.       [property Vector]
+        n-D tensor.       [property HighDim]
+    input dtype:
+        uint8.            [if Torch || TF]
+        int8.             [if Torch || TF]
+        int16.            [if Torch || TF]
+        int32.            [if Torch || TF]
+        int64.            [if Torch || TF]
+        bfloat16.         [if Torch || TF]
+        float16.          [if Torch || TF || MS]
+        float32.          [if Torch || TF || MS]
+        float64.          [if Torch || TF || MS]
+        complex32.        [if Torch || TF]  [property Complex]
+        complex64.        [if Torch || TF]  [property Complex]
+        complex128.       [if Torch || TF]  [property Complex]
+    input value:
+        finite real numbers.
+        +Inf.
+        -Inf.
+        NaN.
+        finite complex numbers.             [if Complex]
+        complex numbers containing Inf.     [if Complex]
+        complex numbers containing NaN.     [if Complex]
+    other shape:
+        empty.            [property Empty]
+        1-D tensor.       [property Vector]
+        n-D tensor.       [property HighDim]
+    other dtype:
+        uint8.            [if Torch || TF]
+        int8.             [if Torch || TF]
+        int16.            [if Torch || TF]
+        int32.            [if Torch || TF]
+        int64.            [if Torch || TF]
+        bfloat16.         [if Torch || TF]
+        float16.          [if Torch || TF || MS]
+        float32.          [if Torch || TF || MS]
+        float64.          [if Torch || TF || MS]
+        complex32.        [if Torch || TF]  [property Complex]
+        complex64.        [if Torch || TF]  [property Complex]
+        complex128.       [if Torch || TF]  [property Complex]
+    other value:
+        finite real numbers.
+        +Inf.
+        -Inf.
+        NaN.
+        finite complex numbers.             [if Complex]
+        complex numbers containing Inf.     [if Complex]
+        complex numbers containing NaN.     [if Complex]

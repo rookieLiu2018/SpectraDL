@@ -1,0 +1,44 @@
+### Operator name: range
+### Description: Creates a 1-D tensor of evenly spaced values from start to end with given step; the end is inclusive for Torch and exclusive for TensorFlow, Paddle, and MindSpore.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    start shape:
+        scalar.
+    start type:
+        int.             [if Torch || TF || MS || Paddle]
+        float.           [if Torch || TF || MS || Paddle]
+    start value:
+        any real number.
+    end shape:
+        scalar.
+    end type:
+        int.             [if Torch || TF || MS || Paddle]
+        float.           [if Torch || TF || MS || Paddle]
+    end value:
+        any real number.
+    step shape:
+        scalar.
+    step type:
+        int.             [if Torch || TF || MS || Paddle]
+        float.           [if Torch || TF || MS || Paddle]
+    step value:
+        non-zero real number.
+    dtype type:
+        dtype object.    [if Torch || TF || MS]
+        str.             [if Paddle]
+    dtype shape:
+        scalar.
+    dtype value:
+        int32.           [if Torch || TF || MS || Paddle]
+        int64.           [if Torch || TF || MS || Paddle]
+        float32.         [if Torch || TF || MS || Paddle]
+        float64.         [if Torch || TF || MS || Paddle]

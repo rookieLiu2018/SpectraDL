@@ -1,0 +1,63 @@
+### Operator name: std  
+### Description: Computes the standard deviation of input tensors along the specified axes, optionally retaining reduced dimensions and applying Bessel’s correction where supported.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        Ascend.          [property Ascend]
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+Input shape:
+    scalar.
+    1-D tensor.
+    tensor rank ≥ 2.
+Input dtype:
+    uint8.            [if Torch || MS]
+    int8.             [if Torch || MS]
+    int16.            [if Torch || MS]
+    int32.            [if Torch || MS]
+    int64.            [if Torch || MS]
+    bfloat16.         [if Torch || TF || MS]
+    float16.          [if Torch || TF || MS || Paddle]
+    float32.          [if Torch || TF || MS || Paddle]
+    float64.          [if Torch || TF || MS || Paddle]
+    complex32.        [if Torch || MS]  [property Complex]
+    complex64.        [if Torch || TF || MS]  [property Complex]
+    complex128.       [if Torch || TF || MS]  [property Complex]
+Input value:
+    finite real numbers.
+    Inf.
+    NaN.
+    finite complex numbers.                        [if Complex]
+    complex numbers containing Inf only.           [if Complex]
+    complex numbers containing NaN only.           [if Complex]
+    complex numbers containing both Inf and NaN.    [if Complex]
+axis type:
+    NoneType.
+    int.
+    list of int.
+    tuple of int.
+axis shape:
+    scalar.
+    list of ints.
+    tuple of ints.
+axis value:
+    None.
+    integer in [−rank(input), rank(input). 
+    list of unique integers in [−rank(input), rank(input)). 
+    tuple of unique integers in [−rank(input), rank(input)). 
+    integer outside [−rank(input), rank(input)).    [error]
+    list or tuple containing duplicates.           [error]
+    list or tuple containing values outside [−rank(input), rank(input)).    [error]
+keepdim type:
+    bool.
+keepdim shape:
+    scalar.
+keepdim value:
+    True.
+    False.

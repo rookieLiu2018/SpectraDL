@@ -1,0 +1,60 @@
+### Operator name: pad
+### Description: Pads the input tensor according to the padding specifications, supporting constant and reflect modes.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    input shape:
+        1-D or higher.            [property ValidRank]
+        scalar.                   [error]
+    input dtype:
+        uint8.
+        int8.
+        int16.
+        int32.
+        int64.
+        float16.
+        float32.
+        float64.
+        bfloat16.
+        complex64.               [property Complex]
+        complex128.              [property Complex]
+    input value:
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.  [if Complex]
+        complex with Inf.        [if Complex]
+        complex with NaN.        [if Complex]
+    pad type:
+        list[int].               [property List]
+        tuple[int].              [property Tuple]
+        Tensor.                  [property Tensor]
+    pad shape:
+        even-length 1-D vector.  [property EvenLen]
+        odd-length 1-D vector.   [error]
+    pad value:
+        non-negative integer.    [property NonNeg]
+        negative integer.        [error]
+    mode type:
+        string.
+    mode value:
+        constant.
+        reflect.
+    value type:
+        int.
+        float.
+        None.                    [property None]
+    value shape:
+        scalar.
+    value value:
+        any numeric.             
+        None.                
+        any.                     [error]

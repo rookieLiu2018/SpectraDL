@@ -1,0 +1,57 @@
+### Operator name: split
+### Description: Splits a tensor into chunks (sub-tensors) along a specified axis/dimension; behavior varies slightly across frameworks.
+
+Environments:
+    Framework:
+        torch.        [property Torch]
+        tensorflow.   [property TF]
+        mindspore.    [property MS]
+        paddle.       [property Paddle]
+    Device:
+        CPU.          [property CPU]
+        GPU.          [property GPU]
+Parameters:
+    tensor shape:
+        0-D tensor.           [error]
+        1-D tensor.           [property Vector]
+        tensor rank ≥ 2.      [property HighDim]
+        incompatible shape.   [error]
+    tensor dtype:
+        bool.                 [if Paddle]
+        uint8.                [if Torch || MS || Paddle]
+        int8.                 [if Torch || MS || Paddle]
+        int16.                [if Torch || MS]
+        int32.                [if Torch || MS || Paddle]
+        int64.                [if Torch || MS || Paddle]
+        bfloat16.             [if Torch || TF || MS || Paddle]
+        float16.              [if Torch || TF || MS || Paddle]
+        float32.              [if Torch || TF || MS || Paddle]
+        float64.              [if Torch || TF || MS || Paddle]
+        complex64.            [if Torch || TF || MS]
+        complex128.           [if Torch || TF || MS]
+    tensor value:
+        any.                  
+        NaN.                  
+        Inf.                  
+        complex numbers.      [if complex64 || complex128]
+    split_size_or_sections type:
+        int.                  [property Scalar]
+        list of int.          [property Sequence]
+        tuple of int.         [if MS] [property Sequence]
+        1-D Tensor of int.    [if TF || Paddle] [property TensorList]
+    split_size_or_sections shape:
+        scalar.               [if Scalar]
+        1-D.                  [if Sequence || TensorList]
+    split_size_or_sections value:
+        positive integer.                                                     
+        positive integer evenly dividing dimension length.   [if TF || Paddle]
+        positive integer; last chunk may be smaller.         [if Torch || MS]
+        sequence of positive integers summing to dimension length. [property MatchSum]
+        sequence containing one –1 to infer remainder.         [if Paddle] [property Infer]
+    axis type:
+        int.                  [property Int]
+    axis shape:
+        scalar.               [property Scalar]
+    axis value:
+        in range [−rank(tensor), rank(tensor)).   [property InRange]
+        out of range.          [error]

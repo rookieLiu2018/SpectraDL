@@ -1,0 +1,72 @@
+### Operator name: logical_xor
+### Description: Computes the element-wise logical exclusive OR (XOR) of two input tensors, treating zeros as False and nonzeros as True, with support for broadcasting across Torch, TensorFlow, MindSpore, and Paddle.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    x shape:
+        empty.            [property Empty]
+        1-D tensor.       [property Vector]
+        tensor rank ≥ 2.  [property HighDim]
+    y shape:
+        empty.            [property Empty]
+        1-D tensor.       [property Vector]
+        tensor rank ≥ 2.  [property HighDim]
+    shapes:
+        broadcastable.    [property Broadcast]
+        incompatible.     [error]
+    x dtype:
+        bool.             [if Torch || MS || TF || Paddle]
+        uint8.            [if Torch || MS || Paddle]
+        int8.             [if Torch || MS || Paddle]
+        int16.            [if Torch || MS || Paddle]
+        int32.            [if Torch || MS || Paddle]
+        int64.            [if Torch || MS || Paddle]
+        float16.          [if Torch || MS || Paddle]
+        float32.          [if Torch || MS || Paddle]
+        float64.          [if Torch || MS || Paddle]
+        bfloat16.         [if Torch || MS || Paddle]
+        complex64.        [if Torch || MS || Paddle]  [property Complex]
+        complex128.       [if Torch || MS || Paddle]  [property Complex]
+    y dtype:
+        bool.             [if Torch || MS || TF || Paddle]
+        uint8.            [if Torch || MS || Paddle]
+        int8.             [if Torch || MS || Paddle]
+        int16.            [if Torch || MS || Paddle]
+        int32.            [if Torch || MS || Paddle]
+        int64.            [if Torch || MS || Paddle]
+        float16.          [if Torch || MS || Paddle]
+        float32.          [if Torch || MS || Paddle]
+        float64.          [if Torch || MS || Paddle]
+        bfloat16.         [if Torch || MS || Paddle]
+        complex64.        [if Torch || MS || Paddle]  [property Complex]
+        complex128.       [if Torch || MS || Paddle]  [property Complex]
+    x value:
+        False.
+        True.
+        zero finite numeric.
+        non-zero finite numeric.
+        Inf.
+        NaN.
+        finite complex numbers.                       [if Complex]
+        complex numbers containing Inf.               [if Complex]
+        complex numbers containing NaN.               [if Complex]
+        complex numbers containing both Inf and NaN.  [if Complex]
+    y value:
+        False.
+        True.
+        zero finite numeric.
+        non-zero finite numeric.
+        Inf.
+        NaN.
+        finite complex numbers.                       [if Complex]
+        complex numbers containing Inf.               [if Complex]
+        complex numbers containing NaN.               [if Complex]
+        complex numbers containing both Inf and NaN.  [if Complex]

@@ -1,0 +1,73 @@
+### Operator name: sub
+### Description: Performs element-wise subtraction: input - alpha * other, supporting broadcasting, type promotion, and integer, floating, and complex inputs.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    Input shape:
+        scalar.              [property Scalar]
+        1-D tensor.          [property Vector]
+        tensor rank ≥ 2.     [property Tensor]
+        incompatible shape.  [error]
+    Input dtype:
+        uint8.               [if Torch || TF || MS || Paddle]
+        int8.                [if Torch || TF || MS]
+        int16.               [if Torch || TF || MS || Paddle]
+        uint16.              [if Torch || TF || MS]
+        int32.               [if Torch || TF || MS || Paddle]
+        uint32.              [if Torch || TF || MS]
+        int64.               [if Torch || TF || MS || Paddle]
+        uint64.              [if Torch || TF || MS]
+        float16.             [if Torch || TF || MS || Paddle]
+        float32.             [if Torch || TF || MS || Paddle]
+        float64.             [if Torch || TF || MS || Paddle]
+        bfloat16.            [if Torch || TF || MS || Paddle]
+        complex32.           [property Complex] [if Torch || MS]
+        complex64.           [property Complex] [if Torch || TF || MS || Paddle]
+        complex128.          [property Complex] [if Torch || TF || MS || Paddle]
+    Input value:
+        finite real numbers.                       [property Real]
+        Inf.                                       [property PosInf]
+        -Inf.                                      [property NegInf]
+        NaN.                                       [property NaN]
+        finite complex numbers.                    [if Complex]
+        complex numbers containing Inf only.       [if Complex]
+        complex numbers containing NaN only.       [if Complex]
+        complex numbers containing both Inf and NaN.[if Complex]
+    Other shape:
+        scalar.              [property Scalar]
+        1-D tensor.          [property Vector]
+        tensor rank ≥ 2.     [property Tensor]
+        incompatible shape.  [error]
+    Other dtype:
+        uint8.               [if Torch || TF || MS || Paddle]
+        int8.                [if Torch || TF || MS]
+        int16.               [if Torch || TF || MS || Paddle]
+        uint16.              [if Torch || TF || MS]
+        int32.               [if Torch || TF || MS || Paddle]
+        uint32.              [if Torch || TF || MS]
+        int64.               [if Torch || TF || MS || Paddle]
+        uint64.              [if Torch || TF || MS]
+        float16.             [if Torch || TF || MS || Paddle]
+        float32.             [if Torch || TF || MS || Paddle]
+        float64.             [if Torch || TF || MS || Paddle]
+        bfloat16.            [if Torch || TF || MS || Paddle]
+        complex32.           [property Complex] [if Torch || MS]
+        complex64.           [property Complex] [if Torch || TF || MS || Paddle]
+        complex128.          [property Complex] [if Torch || TF || MS || Paddle]
+    Other value:
+        finite real numbers.                       [property Real]
+        Inf.                                       [property PosInf]
+        -Inf.                                      [property NegInf]
+        NaN.                                       [property NaN]
+        finite complex numbers.                    [if Complex]
+        complex numbers containing Inf only.       [if Complex]
+        complex numbers containing NaN only.       [if Complex]
+        complex numbers containing both Inf and NaN.[if Complex]

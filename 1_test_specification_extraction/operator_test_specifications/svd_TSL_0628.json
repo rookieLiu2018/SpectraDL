@@ -1,0 +1,42 @@
+### Operator name: svd
+### Description: Computes the singular value decomposition (SVD) of each matrix in a tensor, returning U, S, and Vh for real or complex inputs with options for full or reduced forms (TensorFlow orders outputs as s, u, v when compute_uv=True).
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    A shape:
+        n-D tensor with shape `[..., M, N]`.       [property Matrix]
+        tensor rank < 2.                          [error]
+    A dtype:
+        uint8.            [if TF]
+        int8.             [if TF]
+        int16.            [if TF]
+        int32.            [if TF]
+        int64.            [if TF]
+        float16.          [if TF]
+        float32.          [if Torch || TF || Paddle]
+        float64.          [if Torch || TF || Paddle]
+        bfloat16.         [if TF]
+        complex32.        [if TF]                [property Complex]
+        complex64.        [if Torch || TF]       [property Complex]
+        complex128.       [if Torch || TF]       [property Complex]
+    A value:
+        finite real numbers.                       [property Real]
+        Inf.                                       
+        NaN.                                       
+        finite complex numbers.                    [if Complex]
+        complex numbers containing Inf only.       [if Complex]
+        complex numbers containing NaN only.       [if Complex]
+        complex numbers containing both Inf and NaN. [if Complex]
+    full_matrices type:
+        bool.
+    full_matrices value:
+        True.
+        False.

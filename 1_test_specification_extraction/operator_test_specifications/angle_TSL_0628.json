@@ -1,0 +1,40 @@
+### Operator name: angle
+### Description: Computes the element-wise argument (angle) of input tensors in radians; for complex inputs returns atan2(imag, real) propagating NaNs; for real inputs returns zero (PyTorch≥1.8 and Paddle return π for negative values).
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    Input dtype:
+        uint8.           [if Torch]
+        int8.            [if Torch]
+        int16.           [if Torch]
+        int32.           [if Torch]
+        int64.           [if Torch]
+        bfloat16.        [if Torch]
+        float16.         [if Torch]
+        float32.         [if Torch || TF || Paddle]
+        float64.         [if Torch || TF || Paddle]
+        complex32.       [if Torch]                         [property Complex]
+        complex64.       [if Torch || TF || MS || Paddle]   [property Complex]
+        complex128.      [if Torch || TF || MS || Paddle]   [property Complex]
+    Input shape:
+        empty.                           [property Empty]
+        1-D tensor.                      [property Vector]
+        tensor rank ≥ 2.                 [property HighDim]
+        incompatible shape.              [error]
+    Input value:
+        null.                            [if Empty]
+        finite real.                     [if Torch || TF || Paddle]
+        Inf.
+        NaN.
+        finite complex numbers.          [if Complex]
+        complex numbers containing Inf only.  [if Complex]
+        complex numbers containing NaN only.  [if Complex]
+        complex numbers containing both Inf and NaN.  [if Complex]

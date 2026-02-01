@@ -1,0 +1,48 @@
+### Operator name: einsum
+### Description: Performs Einstein summation on input tensors by specifying subscripts in an equation string, supporting implicit or explicit output notation, ellipsis for broadcasting, sublist format, and optional opt_einsum optimization when available.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    equation type:
+        str.
+    equation shape:
+        scalar.
+    equation value:
+        valid equation string with letters, commas, ellipsis and optional '->'.        [property ValidFormat]
+        empty string.                                                              [property Empty]
+        invalid characters or misplaced elements.                                   [error]
+        mismatched number of operands and subscripts.                               [error]
+    operands dtype:
+        uint8.
+        int8.
+        int16.
+        int32.
+        int64.
+        float16.
+        float32.
+        float64.
+        bfloat16.
+        complex32.      [property Complex]
+        complex64.      [property Complex]
+        complex128.     [property Complex]
+    operands shape:
+        scalar.          [property Scalar]
+        1-D tensor.      [property Vector]
+        n-D tensor.      [property HighDim]
+        incompatible shape for given equation.  [error]
+    operands value:
+        finite real numbers.                        [property FiniteReal]
+        Inf.                                         
+        NaN.                                         
+        finite complex numbers.                     [property Complex]
+        complex numbers with only Inf.              [property Complex]
+        complex numbers with only NaN.              [property Complex]
+        complex numbers with both Inf and NaN.      [property Complex]

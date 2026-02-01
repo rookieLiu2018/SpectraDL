@@ -1,0 +1,86 @@
+### Operator name: max_pool3d
+### Description: Applies a 3D max pooling operation over an input tensor with configurable kernel size, stride, and padding.
+
+Environments:
+    Framework:
+        torch.         [property Torch]
+        tensorflow.    [property TF]
+        mindspore.     [property MS]
+        paddle.        [property Paddle]
+    Device:
+        CPU.           [property CPU]
+        GPU.           [property GPU]
+Parameters:
+    Input dtype:
+        uint8.         [if Torch || MS || Paddle]
+        uint16.        [if MS]
+        uint32.        [if MS]
+        uint64.        [if MS]
+        int8.          [if Torch || MS || Paddle]
+        int16.         [if Torch || MS || Paddle]
+        int32.         [if Torch || MS || Paddle]
+        int64.         [if Torch || MS || Paddle]
+        float16.       [if Torch || TF || MS || Paddle]
+        float32.       [if Torch || TF || MS || Paddle]
+        float64.       [if Torch || TF || MS || Paddle]
+        bfloat16.      [if Torch || TF || Paddle]
+        complex32.     [if Torch]  [property Complex]
+        complex64.     [if Torch || TF]  [property Complex]
+        complex128.    [if Torch || TF]  [property Complex]
+
+    Input shape:
+        4-D tensor.                   [if Torch]
+        5-D tensor.                   [if Torch || TF || MS || Paddle]
+        incompatible shape.           [error]
+
+    Input value:
+        any finite real numbers.
+        Inf.
+        NaN.
+
+    kernel_size type:
+        int.                          [if Torch || TF || MS || Paddle]
+        list of ints.                 [if Torch || TF || MS || Paddle]
+        tuple of ints.                [if Torch || MS || Paddle]
+
+    kernel_size shape:
+        scalar.                       [if Torch || TF || MS || Paddle]
+        list length = 1.              [if TF]
+        list length = 3.              [if Torch || TF || MS || Paddle]
+        list length = 5.              [if TF]
+
+    kernel_size value:
+        integer ≥ 1.                  [if Torch || TF || MS || Paddle]
+
+    stride type:
+        int.                          [if Torch || TF || MS || Paddle]
+        list of ints.                 [if Torch || TF || MS || Paddle]
+        tuple of ints.                [if Torch || MS || Paddle]
+
+    stride shape:
+        scalar.                       [if Torch || TF || MS || Paddle]
+        list length = 1.              [if TF]
+        list length = 3.              [if Torch || TF || MS || Paddle]
+        list length = 5.              [if TF]
+
+    stride value:
+        integer ≥ 1.                  [if Torch || TF || MS || Paddle]
+
+    padding type:
+        int.                          [if Torch || MS || Paddle]
+        list of ints.                 [if Torch || MS || Paddle]
+        tuple of ints.                [if Torch || MS || Paddle]
+        string.                       [if TF || Paddle]
+
+    padding shape:
+        scalar.                       [if Torch || MS || Paddle]
+        list length = 3.              [if Torch || MS || Paddle]
+        list length = 6.              [if MS || Paddle]
+        nested list of 3 pairs.       [if Paddle]
+        enum string.                  [if TF || Paddle]
+
+    padding value:
+        integer ≥ 0.                  [if Torch || MS || Paddle]
+        integer ≤ kernel_size/2.      [if Torch]
+        "VALID".                      [if TF || Paddle]
+        "SAME".                       [if TF || Paddle]

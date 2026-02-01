@@ -1,0 +1,95 @@
+### Operator name: addmm
+### Description: Performs a matrix multiplication of mat1 and mat2, scales the product by alpha, scales the input by beta, and adds them. Supports broadcasting of input to the matrix product. PyTorch supports sparse layouts and TensorFloat32 on Ampere, Paddle preserves LoD information, MindSpore returns the same dtype as input.
+
+Environments:
+    Framework:
+        torch.       [property Torch]
+        mindspore.   [property MS]
+        paddle.      [property Paddle]
+    Device:
+        CPU.         [property CPU]
+        GPU.         [property GPU]
+Parameters:
+    input shape:
+        2-D tensor broadcastable to (n×p).   [property Matrix]
+        incompatible shape.                  [error]
+    input dtype:
+        uint8.
+        int8.
+        int16.
+        int32.
+        int64.
+        float16.
+        float32.
+        float64.
+        bfloat16.
+        complex32.   [property Complex]
+        complex64.   [property Complex]
+        complex128.  [property Complex]
+    input value:
+        any finite real number.
+        Inf.
+        NaN.
+        any finite complex number.           [property Complex]
+        complex numbers with Inf.            [property Complex]
+        complex numbers with NaN.            [property Complex]
+    mat1 shape:
+        2-D tensor.      [property Matrix]
+        incompatible shape.  [error]
+    mat1 dtype:
+        uint8.
+        int8.
+        int16.
+        int32.
+        int64.
+        float16.
+        float32.
+        float64.
+        bfloat16.
+        complex32.   [property Complex]
+        complex64.   [property Complex]
+        complex128.  [property Complex]
+    mat1 value:
+        any finite real number.
+        Inf.
+        NaN.
+        any finite complex number.           [property Complex]
+        complex numbers with Inf.            [property Complex]
+        complex numbers with NaN.            [property Complex]
+    mat2 shape:
+        2-D tensor.      [property Matrix]
+        incompatible shape.  [error]
+    mat2 dtype:
+        uint8.
+        int8.
+        int16.
+        int32.
+        int64.
+        float16.
+        float32.
+        float64.
+        bfloat16.
+        complex32.   [property Complex]
+        complex64.   [property Complex]
+        complex128.  [property Complex]
+    mat2 value:
+        any finite real number.
+        Inf.
+        NaN.
+        any finite complex number.           [property Complex]
+        complex numbers with Inf.            [property Complex]
+        complex numbers with NaN.            [property Complex]
+    alpha type:
+        float.
+        int.
+    alpha shape:
+        scalar.
+    alpha value:
+        any real number.
+    beta type:
+        float.
+        int.
+    beta shape:
+        scalar.
+    beta value:
+        any real number.

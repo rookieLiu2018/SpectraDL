@@ -1,0 +1,54 @@
+### Operator name: bincount
+### Description: Counts the occurrences of each non-negative integer in the input tensor, producing a frequency tensor (optionally weighted and with a minimum number of bins). TensorFlow additionally supports specifying axis, maximum length, binary output, and Ragged/Sparse inputs; PyTorch, Paddle, and MindSpore operate on 1-D tensors with optional weights and minlength.
+
+Environments:
+    Framework:
+        torch.          [property Torch]
+        tensorflow.     [property TF]
+        mindspore.      [property MS]
+        paddle.         [property Paddle]
+    Device:
+        CPU.            [property CPU]
+        GPU.            [property GPU]
+
+Parameters:
+    input shape:
+        1-D tensor. [property Vector]
+        other shapes. [error]
+    input dtype:
+        int32. [property Index]
+        int64. [property Index]
+        other dtype. [error]
+    input value:
+        non-negative integers. [property ValidIndex]
+        negative integers. [error]
+        non-integer values (including floats, NaN, or Inf). [error]
+    weights shape:
+        same shape as input. [property SameShape]
+        other shapes. [error]
+    weights dtype:
+        uint8.
+        int8.
+        int16.
+        int32.
+        int64.
+        float16.
+        float32.
+        float64.
+        bfloat16.
+        complex32.     [property Complex]
+        complex64.     [property Complex]
+        complex128.    [property Complex]
+        other dtype.   [error]
+    weights value:
+        finite real numbers.
+        finite complex numbers. [if Complex]
+        NaN or Inf. [error]
+    minlength type:
+        int.
+    minlength shape:
+        scalar.
+    minlength value:
+        non-negative integers. [property NonNegative]
+        negative integers. [error]
+        non-integer values. [error]

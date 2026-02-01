@@ -1,0 +1,79 @@
+### Operator name: cov
+### Description: Estimates the covariance matrix of the variables given by the input, with optional bias correction and frequency/amplitude weights.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    input shape:
+        scalar.                        [property Scalar]
+        1-D tensor.                    [property Vector]
+        2-D matrix.                    [property Matrix]
+        tensor rank > 2.               [error]
+    input dtype:
+        uint8.                         [property Int]
+        int8.                          [property Int]
+        int16.                         [property Int]
+        int32.                         [property Int]
+        int64.                         [property Int]
+        float16.                       [property Float]
+        float32.                       [property Float]
+        float64.                       [property Float]
+        bfloat16.                      [property Float]
+        complex32.                     [if Torch || Paddle] [property Complex] [else] [error]
+        complex64.                     [if Torch || Paddle] [property Complex] [else] [error]
+        complex128.                    [if Torch || Paddle] [property Complex] [else] [error]
+    input value:
+        finite real numbers.
+        NaN.
+        Inf.
+        finite complex numbers.                       [if Complex]
+        complex numbers containing NaN only.          [if Complex]
+        complex numbers containing Inf only.          [if Complex]
+        complex numbers containing both Inf and NaN.  [if Complex]
+
+    correction type:
+        int.
+    correction shape:
+        scalar.
+    correction value:
+        any integer.
+
+    fweights shape:
+        scalar.
+        1-D tensor.                    [property Vector]
+        tensor rank > 1.               [error]
+    fweights dtype:
+        uint8.                         [property Int]
+        int8.                          [property Int]
+        int16.                         [property Int]
+        int32.                         [property Int]
+        int64.                         [property Int]
+    fweights value:
+        non-negative integers.
+        negative integers.             [error]
+        floating values.               [error]
+        NaN.                           [error]
+        Inf.                           [error]
+
+    aweights shape:
+        scalar.
+        1-D tensor.                    [property Vector]
+        tensor rank > 1.               [error]
+    aweights dtype:
+        float16.                       [property Float]
+        float32.                       [property Float]
+        float64.                       [property Float]
+        bfloat16.                      [property Float]
+    aweights value:
+        non-negative real numbers.
+        negative real numbers.         [error]
+        floating non-integer values.   [property Float]
+        NaN.                           [error]
+        Inf.                           [error]

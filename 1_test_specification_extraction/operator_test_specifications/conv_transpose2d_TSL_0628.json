@@ -1,0 +1,91 @@
+### Operator name: conv_transpose2d
+### Description: Applies a 2D transposed convolution (sometimes called deconvolution) over an input tensor composed of multiple channels, supporting configurable stride, padding and dilation. PyTorch and Paddle use weight tensors of shape (in_channels, out_channels/groups, kH, kW) in NCHW format; TensorFlow uses filters of shape (kH, kW, out_channels, in_channels) with NHWC or NCHW data_format.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+Input shape:
+        4-D tensor.  
+Input dtype:
+        uint8.           [if Torch]
+        int8.            [if Torch]
+        int16.           [if Torch]
+        int32.           [if Torch]
+        int64.           [if Torch]
+        float16.         [if Torch]
+        float32.         [if Torch || TF || Paddle]
+        float64.         [if Torch || TF || Paddle]
+        bfloat16.        [if Torch]
+        complex32.       [if Torch]  [property Complex]
+        complex64.       [if Torch]  [property Complex]
+        complex128.      [if Torch]  [property Complex]
+Input value:
+        finite real numbers.
+        infinite values.
+        NaN.
+        finite complex numbers.                       [if Complex]
+        complex numbers containing Inf only.          [if Complex]
+        complex numbers containing NaN only.          [if Complex]
+Weight shape:
+        4-D tensor of shape (in_channels, out_channels/groups, kH, kW).  [if Torch || Paddle]
+        4-D tensor of shape (kH, kW, out_channels, in_channels).        [if TF]
+Weight dtype:
+        uint8.           [if Torch]
+        int8.            [if Torch]
+        int16.           [if Torch]
+        int32.           [if Torch]
+        int64.           [if Torch]
+        float16.         [if Torch]
+        float32.         [if Torch || TF || Paddle]
+        float64.         [if Torch || TF || Paddle]
+        bfloat16.        [if Torch]
+        complex32.       [if Torch]  [property Complex]
+        complex64.       [if Torch]  [property Complex]
+        complex128.      [if Torch]  [property Complex]
+Weight value:
+        finite real numbers.
+        infinite values.
+        NaN.
+        finite complex numbers.                       [if Complex]
+        complex numbers containing Inf only.          [if Complex]
+        complex numbers containing NaN only.          [if Complex]
+Stride type:
+        int.              [if Torch || TF || Paddle]
+        tuple.            [if Torch || Paddle]
+        list.             [if TF || Paddle]
+Stride shape:
+        scalar.           [if Torch || TF || Paddle]
+        tuple of 2 ints.  [if Torch || Paddle]
+        list of ints.     [if TF || Paddle]
+Stride value:
+        integers ≥ 1.
+Padding type:
+        int.              [if Torch || Paddle]
+        tuple.            [if Torch || Paddle]
+        string.           [if TF || Paddle]
+        list.             [if TF || Paddle]
+Padding shape:
+        scalar.                 [if Torch || Paddle]
+        tuple of 2 ints.        [if Torch || Paddle]
+        string in {VALID, SAME}. [if TF || Paddle]
+        list of ints.           [if TF || Paddle]
+Padding value:
+        integers ≥ 0.
+        'VALID'.
+        'SAME'.
+Dilation type:
+        int.              [if Torch || TF || Paddle]
+        tuple.            [if Torch || Paddle]
+        list.             [if TF || Paddle]
+Dilation shape:
+        scalar.           [if Torch || TF || Paddle]
+        tuple of 2 ints.  [if Torch || Paddle]
+        list of ints.     [if TF || Paddle]
+Dilation value:
+        integers ≥ 1.

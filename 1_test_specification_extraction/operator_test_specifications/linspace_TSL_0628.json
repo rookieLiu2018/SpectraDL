@@ -1,0 +1,68 @@
+### Operator name: linspace
+### Description: Generates a one-dimensional tensor of `num` evenly spaced values from `start` to `end` inclusive, with TensorFlow supporting N-D `start`/`end` tensors and axis selection; other frameworks require scalar `start`/`end`.
+
+Environments:
+    Framework:
+        torch.         [property Torch]
+        tensorflow.    [property TF]
+        mindspore.     [property MS]
+        paddle.        [property Paddle]
+    Device:
+        CPU.           [property CPU]
+        GPU.           [property GPU]
+
+Parameters:
+    start shape:
+        scalar.             [if Torch || MS || Paddle]
+        N-D tensor.         [if TF]
+        incompatible shape. [error]
+    start dtype:
+        uint8.              [if Torch || MS]
+        int8.               [if Torch || MS]
+        int16.              [if Torch || MS]
+        int32.              [if Torch || MS || Paddle]
+        int64.              [if Torch || MS || Paddle]
+        float16.            [if Torch || MS]
+        float32.            [if Torch || MS || TF || Paddle]
+        float64.            [if Torch || MS || TF || Paddle]
+        bfloat16.           [if Torch || MS || TF]
+        complex64.          [if Torch || MS] [property Complex]
+        complex128.         [if Torch || MS] [property Complex]
+    start value:
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.               [if Complex]
+        complex numbers containing Inf.       [if Complex]
+        complex numbers containing NaN.       [if Complex]
+    end shape:
+        scalar.             [if Torch || MS || Paddle]
+        N-D tensor.         [if TF]
+        incompatible shape. [error]
+    end dtype:
+        uint8.              [if Torch || MS]
+        int8.               [if Torch || MS]
+        int16.              [if Torch || MS]
+        int32.              [if Torch || MS || Paddle]
+        int64.              [if Torch || MS || Paddle]
+        float16.            [if Torch || MS]
+        float32.            [if Torch || MS || TF || Paddle]
+        float64.            [if Torch || MS || TF || Paddle]
+        bfloat16.           [if Torch || MS || TF]
+        complex64.          [if Torch || MS] [property Complex]
+        complex128.         [if Torch || MS] [property Complex]
+    end value:
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.               [if Complex]
+        complex numbers containing Inf.       [if Complex]
+        complex numbers containing NaN.       [if Complex]
+    num type:
+        int.
+        Tensor.
+    num shape:
+        scalar.
+    num value:
+        positive integer (>=1).
+        non-positive integer. [error]

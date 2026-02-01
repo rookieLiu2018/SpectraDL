@@ -1,0 +1,41 @@
+### Operator name: logsigmoid
+### Description: Applies element-wise LogSigmoid activation defined as log(1/(1+exp(-x))). Supports a wide range of dtypes in PyTorch and TensorFlow, float16/float32 in MindSpore, and float32/float64/complex64/complex128 in Paddle.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+Input dtype:
+    uint8.            [if Torch || TF]
+    int8.             [if Torch || TF]
+    int16.            [if Torch || TF]
+    int32.            [if Torch || TF]
+    int64.            [if Torch || TF]
+    bfloat16.         [if Torch || TF]
+    float16.          [if Torch || TF || MS]
+    float32.          [if Torch || TF || MS || Paddle]
+    float64.          [if Torch || TF || Paddle]
+    complex64.        [if Torch || TF || Paddle]  [property Complex]
+    complex128.       [if Torch || TF || Paddle]  [property Complex]
+
+Input shape:
+    empty.            [property Empty]
+    1-D tensor.       [property Vector]
+    tensor rank ≥ 2.  [property HighDim]
+    incompatible shape.  [error]
+
+Input value:
+    finite real number.
+    Inf.
+    NaN.
+    finite complex numbers.            [if Complex]
+    complex numbers containing Inf.    [if Complex]
+    complex numbers containing NaN.    [if Complex]
+    complex numbers containing both Inf and NaN.  [if Complex]

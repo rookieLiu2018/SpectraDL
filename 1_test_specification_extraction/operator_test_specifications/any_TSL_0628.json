@@ -1,0 +1,35 @@
+### Operator name: any
+### Description: Tests if any element in input tensors evaluates to True across specified dimensions or overall, returning a Boolean tensor (PyTorch returns uint8 output for uint8 inputs).
+
+Environments:
+    Framework:
+        torch.         [property Torch]
+        tensorflow.    [property TF]
+        mindspore.     [property MS]
+        paddle.        [property Paddle]
+    Device:
+        CPU.           [property CPU]
+        GPU.           [property GPU]
+
+Parameters:
+    Input shape:
+        scalar.        [property Empty]
+        1-D tensor.    [property Vector]
+        n-D tensor.    [property HighDim]
+    Input dtype:
+        bool.          [property Bool]
+    Input value:
+        True.
+        False.
+    Axis type:
+        None.
+        int.           [property Int]
+        tuple of ints. [property Tuple]
+        list of ints.  [property List]
+    Axis value:
+        each element ∈ [−rank(input), rank(input)].  [property Range]
+    Keepdim type:
+        bool.
+    Keepdim value:
+        True.
+        False.

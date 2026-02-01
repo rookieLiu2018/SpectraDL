@@ -1,0 +1,33 @@
+### Operator name: irfftn  
+### Description: Computes the n-dimensional inverse real fast Fourier transform, the inverse of rfftn, reconstructing real-valued signals from their Hermitian frequency-domain representation.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    Input shape:
+        n-D tensor.  
+    Input dtype:
+        complex64.       [if Torch || TF || Paddle] [property Complex]
+        complex128.      [if Torch || TF || Paddle] [property Complex]
+    Input value:
+        complex numbers satisfying Hermitian symmetry. [property Hermitian]
+    s type:
+        sequence of ints. [property Sequence]
+        None.  
+    s shape:
+        list of ints.  
+    s value:
+        integer ≥ -1.    [property Range]
+    dim type:
+        sequence of ints. [property Sequence]
+        None.  
+    dim shape:
+        list of ints.  
+    dim value:
+        valid dimension indices. [property Index]

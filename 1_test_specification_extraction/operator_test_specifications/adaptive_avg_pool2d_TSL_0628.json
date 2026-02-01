@@ -1,0 +1,50 @@
+### Operator name: adaptive_avg_pool2d
+### Description: Applies 2D adaptive average pooling over input tensors. The output spatial dimensions are adaptively determined by output_size while preserving the input data type.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+Input dtype:
+    uint8.            [if Torch]
+    int8.             [if Torch]
+    int16.            [if Torch]
+    int32.            [if Torch]
+    int64.            [if Torch]
+    bfloat16.         [if Torch]
+    float16.          [if Torch || MS]
+    float32.          [if Torch || MS || Paddle]
+    float64.          [if Torch || MS || Paddle]
+    complex32.        [if Torch]  [property Complex]
+    complex64.        [if Torch]  [property Complex]
+    complex128.       [if Torch]  [property Complex]
+Input shape:
+    3-D tensor.       [if Torch || MS]
+    4-D tensor.       [if Torch || MS || Paddle]
+    other dims.       [error]
+Input value:
+    finite real numbers.
+    Inf.
+    NaN.
+    finite complex numbers.                [if Complex]
+    complex numbers containing only Inf.   [if Complex]
+    complex numbers containing only NaN.   [if Complex]
+    complex numbers containing Inf and NaN.[if Complex]
+Output_size type:
+    int.
+    list.
+    tuple.
+Output_size shape:
+    scalar.
+    list of two ints.
+    tuple of two ints.
+    other shapes.      [error]
+Output_size value:
+    positive int.
+    zero or negative int.  [error]
+    None.

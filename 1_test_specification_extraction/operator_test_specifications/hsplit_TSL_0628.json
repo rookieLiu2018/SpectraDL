@@ -1,0 +1,53 @@
+### Operator name: hsplit
+### Description: Splits input tensors horizontally (along axis 1 for ndim ≥ 2 and axis 0 for 1-D) into multiple sub-tensors, equivalent to tensor_split on the corresponding dimension.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    input shape:
+            scalar.                      [error]
+            1-D tensor.                 [property Vector]
+            tensor rank ≥ 2.            [property HighDim]
+    input dtype:
+            bool.                       [if Paddle]
+            uint8.                      [if Torch || TF || MS || Paddle]
+            int8.                       [if Torch || TF || MS]
+            int16.                      [if Torch || TF || MS]
+            int32.                      [if Torch || TF || MS || Paddle]
+            int64.                      [if Torch || TF || MS || Paddle]
+            float16.                    [if Torch || TF || MS || Paddle]
+            float32.                    [if Torch || TF || MS || Paddle]
+            float64.                    [if Torch || TF || MS || Paddle]
+            bfloat16.                   [if Torch || TF || MS || Paddle]
+            complex32.                  [if Torch || TF || MS]
+            complex64.                  [if Torch || TF || MS]
+            complex128.                 [if Torch || TF || MS]
+    input value:
+            any finite real numbers.
+            Inf.
+            NaN.
+            finite complex numbers.                      [if Torch || TF || MS]
+            complex numbers with Inf.                    [if Torch || TF || MS]
+            complex numbers with NaN.                    [if Torch || TF || MS]
+    indices_or_sections type:
+            int.
+            list.
+            tuple.
+    indices_or_sections shape:
+            scalar.
+            list of ints.
+            tuple of ints.
+    indices_or_sections value:
+            positive integer evenly dividing the size of split dimension.
+            positive integer not evenly dividing the size of split dimension.      [error]
+            non-positive integer.                                                [error]
+            sequence of unique ints within [0, size of split dimension].
+            sequence containing out-of-range or duplicate ints.                   [error]
+            sequence of ints not sorted ascendingly.                              [error]

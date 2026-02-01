@@ -1,0 +1,43 @@
+### Operator name: solve
+### Description: Solves systems of linear equations for square matrix A and right-hand side B (AX=B by default or XA=B when left=False), supporting batched inputs and float and complex dtypes; TensorFlow uses ‘adjoint’ to optionally solve with the conjugate-transpose of the matrix.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    A shape:
+        (*, n, n).       [property Square]
+        other shapes.    [error]
+    A dtype:
+        float16.         [if TF]
+        float32.         [if Torch || TF || Paddle]
+        float64.         [if Torch || TF || Paddle]
+        complex64.       [if Torch || TF] [property Complex]
+        complex128.      [if Torch || TF] [property Complex]
+    A value:
+        finite real matrices.
+        finite complex matrices.     [if Complex]
+        matrices containing Inf or NaN.    [error]
+        singular matrices.    [error]
+    B shape:
+        (*, n).          [property VecBatch]
+        (*, n, k).       [property MatBatch]
+        (n,).            [property Vec]
+        (n, k).          [property Mat]
+        other shapes.    [error]
+    B dtype:
+        float16.         [if TF]
+        float32.         [if Torch || TF || Paddle]
+        float64.         [if Torch || TF || Paddle]
+        complex64.       [if Torch || TF] [property Complex]
+        complex128.      [if Torch || TF] [property Complex]
+    B value:
+        finite real entries.
+        finite complex entries.     [if Complex]
+        containing Inf.
+        containing NaN.

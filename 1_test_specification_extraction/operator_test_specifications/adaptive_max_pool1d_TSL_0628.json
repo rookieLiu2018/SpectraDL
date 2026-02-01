@@ -1,0 +1,46 @@
+### Operator name: adaptive_max_pool1d
+### Description: Applies a 1D adaptive maximum pooling over input signal with multiple planes to produce an output of a specified size. Supports optional return of pooling indices in PyTorch and Paddle. MindSpore requires the input length to be divisible by output_size and supports only float16 and float32.
+
+Environments:
+    Framework:
+        torch.    [property Torch]
+        mindspore.    [property MS]
+        paddle.    [property Paddle]
+    Device:
+        CPU.    [property CPU]
+        GPU.    [property GPU]
+        Ascend.    [property Ascend]
+
+Parameters:
+    input shape:
+        3-D tensor.  
+        incompatible shape. [error]
+    input dtype:
+        uint8.    [if Torch]
+        int8.    [if Torch]
+        int16.    [if Torch]
+        int32.    [if Torch]
+        int64.    [if Torch]
+        float16.    [if Torch || MS]
+        float32.    [if Torch || MS || Paddle]
+        float64.    [if Torch || Paddle]
+        bfloat16.    [if Torch]
+        complex32.    [if Torch] [property Complex]
+        complex64.    [if Torch] [property Complex]
+        complex128.    [if Torch] [property Complex]
+    input value:
+        finite real numbers.  
+        Inf.  
+        NaN.  
+        finite complex numbers. [if Complex]
+        complex numbers containing Inf. [if Complex]
+        complex numbers containing NaN. [if Complex]
+        complex numbers containing both Inf and NaN. [if Complex]
+    output_size type:
+        int.  
+    output_size shape:
+        scalar.  
+    output_size value:
+        integer ≥ 1.  
+        integer < 1. [error]
+        non-integer. [error]

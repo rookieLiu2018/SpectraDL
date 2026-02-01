@@ -1,0 +1,44 @@
+### Operator name: pdist  
+### Description: Computes the p-norm distance between every pair of row vectors in the input, returning a 1D tensor of length N(N-1)/2.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    input shape:
+        2-D tensor.      [property TwoD]
+        rank != 2.       [error]
+    input dtype:
+        uint8.           [if Torch || Paddle]
+        int8.            [if Torch || Paddle]
+        int16.           [if Torch || Paddle]
+        int32.           [if Torch || Paddle]
+        int64.           [if Torch || Paddle]
+        bfloat16.        [if Torch || Paddle]
+        float16.         [if Torch || MS || Paddle]
+        float32.         [if Torch || MS || Paddle]
+        float64.         [if Torch || MS || Paddle]
+        complex32.       [if Torch || Paddle] [property Complex]
+        complex64.       [if Torch || Paddle] [property Complex]
+        complex128.      [if Torch || Paddle] [property Complex]
+    input value:
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.              [if Complex]
+        complex numbers containing Inf.      [if Complex]
+        complex numbers containing NaN.      [if Complex]
+    p type:
+        float.
+    p shape:
+        scalar.
+    p value:
+        finite real ≥ 0.  [property NonNegative]
+        ∞.                [property Infinite]
+        negative real.    [error]
+        NaN.              [error]

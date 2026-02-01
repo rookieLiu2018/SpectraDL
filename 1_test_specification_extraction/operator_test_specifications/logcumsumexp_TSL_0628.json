@@ -1,0 +1,41 @@
+### Operator name: logcumsumexp  
+### Description: Calculates the logarithm of the cumulative sum of exponentials of elements in the input tensor along a specified dimension (named dim in PyTorch, axis in MindSpore and Paddle).  
+
+Environments:  
+    Framework:  
+        torch.           [property Torch]  
+        mindspore.       [property MS]  
+        paddle.          [property Paddle]  
+    Device:  
+        CPU.             [property CPU]  
+        GPU.             [property GPU]  
+
+Parameters:  
+Input dtype:  
+    uint8.            [if Torch || MS || Paddle]  
+    int8.             [if Torch || MS || Paddle]  
+    int16.            [if Torch || MS || Paddle]  
+    int32.            [if Torch || MS || Paddle]  
+    int64.            [if Torch || MS || Paddle]  
+    float16.          [if Torch || MS || Paddle]  
+    float32.          [if Torch || MS || Paddle]  
+    float64.          [if Torch || MS || Paddle]  
+    bfloat16.         [if Torch || MS || Paddle]  
+Input shape:  
+    empty.            [property Scalar]  
+    1-D tensor.       [property Vector]  
+    tensor rank ≥ 2.  [property HighDim]  
+    incompatible shape. [error]  
+Input value:  
+    arbitrary finite real numbers.  
+    +Inf.  
+    -Inf.  
+    NaN.  
+dim type:  
+    int.  
+dim shape:  
+    scalar.           [property Scalar]  
+dim value:  
+    valid axis indices.   [property ValidAxis]  
+    invalid axis indices. [error]  
+    non-integer axis.     [error]  

@@ -1,0 +1,32 @@
+### Operator name: one_hot
+### Description: Computes a one-hot representation of an input indices tensor by appending a new last dimension of size depth (or num_classes), setting elements at the specified indices to on_value (default 1) and others to off_value (default 0). PyTorch infers depth from max index when num_classes=–1; TensorFlow maps negative or out-of-range indices to off_value while other frameworks error.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    Indices shape:
+        scalar.                      [property Scalar]
+        1-D tensor.                  [property Vector]
+        tensor rank ≥ 2.             [property HighDim]
+    Indices dtype:
+        int32.
+        int64.
+    Indices value:
+        integer within [0, depth - 1].
+        invalid indices (< 0 or ≥ depth).  [if TF] [else] [error]
+    depth type:
+        int.
+    depth shape:
+        scalar.
+    depth value:
+        -1.  [if Torch] [else] [error]
+        integer ≥ 0.
+        integer < -1.  [error]

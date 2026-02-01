@@ -1,0 +1,37 @@
+### Operator name: trace
+### Description: Returns the sum of elements of the main diagonal of the input tensor. Supports 2-D matrices and higher-dimensional tensors by tracing each inner-most matrix.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    input dtype:
+        uint8.           [if Torch || MS]
+        int8.            [if Torch || MS]
+        int16.           [if Torch || MS]
+        int32.           [if Torch || TF || MS || Paddle]
+        int64.           [if Torch || TF || MS || Paddle]
+        float16.         [if Torch || TF || MS || Paddle]
+        float32.         [if Torch || TF || MS || Paddle]
+        float64.         [if Torch || TF || MS || Paddle]
+        bfloat16.        [if Torch || TF || MS]
+        complex64.       [if Torch || TF]
+        complex128.      [if Torch || TF]
+    input shape:
+        rank < 2.        [error]
+        rank = 2.        [property Matrix]
+        rank > 2.        [property Batch]
+    input value:
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.                    [if Complex]
+        complex numbers containing Inf only.       [if Complex]
+        complex numbers containing NaN only.       [if Complex]
+        complex numbers containing both Inf and NaN. [if Complex]

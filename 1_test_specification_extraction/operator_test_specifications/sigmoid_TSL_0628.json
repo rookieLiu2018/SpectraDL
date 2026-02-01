@@ -1,0 +1,38 @@
+### Operator name: sigmoid
+### Description: Computes the Sigmoid activation function element-wise, defined as Sigmoid(x) = 1 / (1 + exp(−x)), for real or complex inputs.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    Input dtype:
+        uint8.           [if Torch || Paddle]
+        int8.            [if Torch || Paddle]
+        int16.           [if Torch || Paddle]
+        int32.           [if Torch || Paddle]
+        int64.           [if Torch || Paddle]
+        bfloat16.        [if Torch || TF || Paddle]
+        float16.         [if Torch || TF || MS || Paddle]
+        float32.         [if Torch || TF || MS || Paddle]
+        float64.         [if Torch || TF || MS || Paddle]
+        complex32.       [if Torch]                                [property Complex]
+        complex64.       [if Torch || TF || MS || Paddle]         [property Complex]
+        complex128.      [if Torch || TF || MS || Paddle]         [property Complex]
+    Input shape:
+        empty.            [property Empty]
+        1-D tensor.
+        tensor rank ≥ 2.
+        incompatible shape.                                         [error]
+    Input value:
+        null.                                  [if Empty]
+        any finite real number.
+        Inf.
+        NaN.
+        any finite complex number.                                  [if Complex]
+        complex number containing both Inf and NaN.                 [if Complex]

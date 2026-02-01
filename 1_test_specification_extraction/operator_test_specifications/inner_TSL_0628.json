@@ -1,0 +1,65 @@
+### Operator name: inner
+### Description: Computes the inner product of two tensors. For 1-D tensors, returns their dot product; for higher-dimensional tensors, sums the product over the last dimension of each tensor. If either tensor is a scalar, the operation is equivalent to element-wise multiplication.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    input shape:
+        scalar.
+        1-D tensor.        [property Vector]
+        tensor rank ≥ 2.   [property HighDim]
+        incompatible shape. [error]
+    input dtype:
+        uint8.
+        int8.
+        int16.
+        int32.
+        int64.
+        bfloat16.
+        float16.
+        float32.
+        float64.
+        complex32.         [property Complex]
+        complex64.         [property Complex]
+        complex128.        [property Complex]
+    input value:
+        any finite real number.                 [property Real]
+        Inf.
+        NaN.
+        any finite complex number.              [if Complex]
+        complex number containing Inf.          [if Complex]
+        complex number containing NaN.          [if Complex]
+        complex number containing both Inf and NaN. [if Complex]
+    other shape:
+        scalar.
+        1-D tensor.        [property Vector]
+        tensor rank ≥ 2.   [property HighDim]
+        incompatible shape. [error]
+    other dtype:
+        uint8.
+        int8.
+        int16.
+        int32.
+        int64.
+        bfloat16.
+        float16.
+        float32.
+        float64.
+        complex32.         [property Complex]
+        complex64.         [property Complex]
+        complex128.        [property Complex]
+    other value:
+        any finite real number.                 [property Real]
+        Inf.
+        NaN.
+        any finite complex number.              [if Complex]
+        complex number containing Inf.          [if Complex]
+        complex number containing NaN.          [if Complex]
+        complex number containing both Inf and NaN. [if Complex]

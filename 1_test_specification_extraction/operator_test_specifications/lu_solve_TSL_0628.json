@@ -1,0 +1,55 @@
+### Operator name: lu_solve
+### Description: Solves the linear system A X = b using a pivoted LU factorization from lu_factor.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+        Ascend.          [property Ascend]
+Parameters:
+    b shape:
+        (*, m, k).
+        incompatible shape.             [error]
+    b dtype:
+        float16.                        [if MS]
+        float32.                        [if Torch || TF || MS]
+        float64.                        [if Torch || TF || MS]
+        complex64.                      [if Torch] [property Complex]
+        complex128.                     [if Torch] [property Complex]
+    b value:
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.         [if Complex]
+        complex numbers with Inf.       [if Complex]
+        complex numbers with NaN.       [if Complex]
+    LU_data shape:
+        (*, m, m).
+        incompatible shape.             [error]
+    LU_data dtype:
+        float16.                        [if MS]
+        float32.                        [if Torch || TF || MS]
+        float64.                        [if Torch || TF || MS]
+        complex64.                      [if Torch] [property Complex]
+        complex128.                     [if Torch] [property Complex]
+    LU_data value:
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.         [if Complex]
+        complex numbers with Inf.       [if Complex]
+        complex numbers with NaN.       [if Complex]
+    LU_pivots shape:
+        (*, m).
+        incompatible shape.             [error]
+    LU_pivots dtype:
+        int32.                          [if TF || MS]
+        int64.                          [if Torch]
+    LU_pivots value:
+        integers ≥ 0 and < m.
+        negative integers.              [error]
+        non-integer values.             [error]

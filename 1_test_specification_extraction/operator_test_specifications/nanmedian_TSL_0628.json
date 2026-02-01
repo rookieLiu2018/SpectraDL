@@ -1,0 +1,50 @@
+### Operator name: nanmedian
+### Description: Computes the median of the input tensor elements, ignoring NaNs, and optionally returns indices of median values along a specified dimension.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    input shape:
+        scalar.
+        1-D tensor.
+        tensor rank ≥ 2.
+    input dtype:
+        uint8.           [if Torch]
+        int8.            [if Torch]
+        int16.           [if Torch || MS || Paddle]
+        int32.           [if Torch || MS || Paddle]
+        int64.           [if Torch || MS || Paddle]
+        float16.         [if Torch || Paddle]
+        float32.         [if Torch || MS || Paddle]
+        float64.         [if Torch || MS || Paddle]
+        bfloat16.        [if Torch || Paddle]
+        complex32.       [if Torch]  [property Complex]
+        complex64.       [if Torch]  [property Complex]
+        complex128.      [if Torch]  [property Complex]
+    input value:
+        finite real numbers.
+        NaN.
+        Inf.
+        finite complex numbers.                     [if Complex]
+        complex numbers containing Inf.             [if Complex]
+        complex numbers containing NaN.             [if Complex]
+        complex numbers containing both Inf and NaN. [if Complex]
+    dim type:
+        int.
+    dim shape:
+        scalar.
+    dim value:
+        integer in range [-rank(input), rank(input)).
+    keepdim type:
+        bool.
+    keepdim shape:
+        scalar.
+    keepdim value:
+        True.
+        False.

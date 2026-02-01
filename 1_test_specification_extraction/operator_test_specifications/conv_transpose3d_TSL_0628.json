@@ -1,0 +1,113 @@
+### Operator name: conv_transpose3d
+### Description: Applies a 3D transposed convolution (deconvolution) over a 5-D input tensor composed of multiple channels. PyTorch uses weight shape (in_channels, out_channels/groups, kT, kH, kW) and only NCDHW layout; TensorFlow’s conv3d_transpose expects filters of shape [kD, kH, kW, output_channels, in_channels], supports both NDHWC and NCDHW, and requires an explicit output_shape; Paddle’s conv3d_transpose uses weight shape [C_in, C_out, kD, kH, kW] and supports both NCDHW and NDHWC.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    Input dtype:
+        uint8.           [if Torch]
+        int8.            [if Torch]
+        int16.           [if Torch]
+        int32.           [if Torch]
+        int64.           [if Torch]
+        float16.         [if Torch]
+        float32.         [if Torch || TF || Paddle]
+        float64.         [if Torch || Paddle]
+        bfloat16.        [if Torch]
+        complex64.       [if Torch]  [property Complex]
+        complex128.      [if Torch]  [property Complex]
+
+    Input shape:
+        NCDHW format.    [if Torch || TF || Paddle]  [property NCDHW]
+        NDHWC format.    [if TF || Paddle]            [property NDHWC]
+        other shapes.    [error]
+
+    Input value:
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.                    [if Complex]
+        complex numbers containing Inf only.       [if Complex]
+        complex numbers containing NaN only.       [if Complex]
+        complex numbers containing both Inf and NaN.[if Complex]
+
+    Weight dtype:
+        uint8.           [if Torch]
+        int8.            [if Torch]
+        int16.           [if Torch]
+        int32.           [if Torch]
+        int64.           [if Torch]
+        float16.         [if Torch]
+        float32.         [if Torch || TF || Paddle]
+        float64.         [if Torch || Paddle]
+        bfloat16.        [if Torch]
+        complex64.       [if Torch]  [property Complex]
+        complex128.      [if Torch]  [property Complex]
+
+    Weight shape:
+        [in_channels, out_channels/groups, kD, kH, kW].    [if Torch || Paddle]  [property IO_Kernel]
+        [kD, kH, kW, output_channels, in_channels].         [if TF]               [property Kernel_IO]
+        other shapes.                                       [error]
+
+    Weight value:
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.                    [if Complex]
+        complex numbers containing Inf only.       [if Complex]
+        complex numbers containing NaN only.       [if Complex]
+        complex numbers containing both Inf and NaN.[if Complex]
+
+    Stride type:
+        int.
+        list of three ints.
+
+    Stride shape:
+        scalar.
+        list of length 3.
+        other.            [error]
+
+    Stride value:
+        element ≥ 1.
+        element < 1.     [error]
+
+    Padding type:
+        int.                [if Torch || Paddle]
+        str.                [if TF || Paddle]
+        list of three ints. [if Torch || Paddle]
+        list of six ints.   [if Paddle]
+        tuple of three ints.[if Torch || Paddle]
+        other.              [error]
+
+    Padding shape:
+        scalar.
+        list of length 3.
+        list of length 6.   [if Paddle]
+        tuple of length 3.
+        other.              [error]
+
+    Padding value:
+        non-negative ints.
+        negative ints.      [error]
+        'SAME'.             [if TF || Paddle]
+        'VALID'.            [if TF || Paddle]
+
+    Dilation type:
+        int.
+        list of three ints.
+
+    Dilation shape:
+        scalar.
+        list of length 3.
+        other.            [error]
+
+    Dilation value:
+        element ≥ 1.
+        element < 1.     [error]

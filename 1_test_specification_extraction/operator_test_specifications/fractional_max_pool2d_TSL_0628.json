@@ -1,0 +1,25 @@
+### Operator name: fractional_max_pool2d
+### Description: Applies 2D fractional max pooling over an input tensor using stochastic pooling regions to downsample the height and width dimensions.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    input shape:
+        4-D tensor.               [property FourD]
+        incompatible shape.       [error]
+    input dtype:
+        float16.                  [property Torch || Paddle]
+        bfloat16.                 [property TF || Paddle]
+        float32.                  [property Torch || TF || Paddle]
+        float64.                  [property Torch || TF || Paddle]
+    input value:
+        finite real numbers.
+        Inf.
+        NaN.

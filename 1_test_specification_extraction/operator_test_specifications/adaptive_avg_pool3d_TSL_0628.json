@@ -1,0 +1,48 @@
+### Operator name: adaptive_avg_pool3d
+### Description: Performs 3D adaptive average pooling on an input tensor, adjusting the output depth, height, and width to output_size (single integer or 3‐tuple, with None for unchanged dimensions). PyTorch and Paddle require a 5-D input, MindSpore accepts 4-D or 5-D inputs, and Paddle also offers an optional data_format argument.
+
+Environments:
+    Framework:
+        torch.       [property Torch]
+        mindspore.   [property MS]
+        paddle.      [property Paddle]
+    Device:
+        CPU.         [property CPU]
+        GPU.         [property GPU]
+Parameters:
+input shape:
+    5-D tensor.               [if Torch || MS || Paddle]
+    4-D tensor.               [if MS]
+    incompatible shape.       [error]
+input dtype:
+    uint8.                    [if Torch]
+    int8.                     [if Torch]
+    int16.                    [if Torch]
+    int32.                    [if Torch]
+    int64.                    [if Torch]
+    bfloat16.                 [if Torch]
+    float16.                  [if Torch || MS]
+    float32.                  [if Torch || MS || Paddle]
+    float64.                  [if Torch || MS || Paddle]
+    complex32.                [if Torch] [property Complex]
+    complex64.                [if Torch] [property Complex]
+    complex128.               [if Torch] [property Complex]
+input value:
+    arbitrary finite real numbers.
+    Inf.
+    NaN.
+    arbitrary finite complex numbers.                      [if Complex]
+    complex numbers containing Inf only.                    [if Complex]
+    complex numbers containing NaN only.                    [if Complex]
+    complex numbers containing both Inf and NaN.            [if Complex]
+output_size type:
+    int.
+    tuple.
+    list.                      [if Paddle]
+output_size shape:
+    scalar.
+    3 elements.
+output_size value:
+    positive integer(s).
+    zero or negative integer(s).                            [error]
+    None.                       [if tuple || list]

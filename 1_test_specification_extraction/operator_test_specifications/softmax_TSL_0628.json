@@ -1,0 +1,50 @@
+### Operator name: softmax
+### Description: Applies the softmax function to input tensors along a specified dimension, rescales elements to the range [0,1], and ensures they sum to 1.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    Input dtype:
+        uint8.            [if Torch]
+        int8.             [if Torch]
+        int16.            [if Torch]
+        int32.            [if Torch]
+        int64.            [if Torch]
+        bfloat16.         [if Torch || Paddle]
+        float16.          [if Torch || TF || MS || Paddle]
+        float32.          [if Torch || TF || MS || Paddle]
+        float64.          [if Torch || TF || MS || Paddle]
+        complex32.        [if Torch] [property Complex]
+        complex64.        [if Torch] [property Complex]
+        complex128.       [if Torch] [property Complex]
+    Input shape:
+        empty.            [if TF] [error]
+        scalar.           [error]
+        1-D tensor.       [property Vector]
+        tensor rank ≥ 2.  [property HighDim]
+        incompatible shape. [error]
+    Input value:
+        any finite real numbers.
+        +Inf.
+        -Inf.
+        NaN.
+        finite complex numbers.                   [if Complex]
+        complex numbers containing Inf only.      [if Complex]
+        complex numbers containing NaN only.      [if Complex]
+        complex numbers containing both Inf and NaN. [if Complex]
+    Axis type:
+        int.              [property Int]
+    Axis shape:
+        scalar.           [property Scalar]
+    Axis value:
+        integer in [−D, D).
+        integer less than −D.                    [error]
+        integer ≥ D.                             [error]

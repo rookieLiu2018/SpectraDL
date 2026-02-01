@@ -1,0 +1,47 @@
+### Operator name: irfft
+### Description: Computes the one-dimensional inverse real-valued discrete Fourier transform (inverse of rfft), converting a half-Hermitian frequency-domain input tensor to a real-valued output.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    Input dtype:
+        uint8.            [error]
+        int8.             [error]
+        int16.            [error]
+        int32.            [error]
+        int64.            [error]
+        float16.          [error]
+        float32.          [error]
+        float64.          [error]
+        bfloat16.         [error]
+        complex64.        
+        complex128.       
+
+    Input shape:
+        scalar.           [error]
+        1-D tensor.       [property Vector]
+        n-D tensor.       [property Tensor]
+
+    Input value:
+        finite complex numbers.                      
+        complex numbers containing Inf.               [property HasInf]
+        complex numbers containing NaN.               [property HasNaN]
+        complex numbers containing both Inf and NaN.  [property HasInf, HasNaN]
+
+    n type:
+        int.
+
+    n shape:
+        scalar.
+
+    n value:
+        None.              
+        positive integer.   [property Valid]
+        non-positive integer. [error]

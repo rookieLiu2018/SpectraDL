@@ -1,0 +1,45 @@
+### Operator name: flipud
+### Description: Flips the elements of each column in the up/down (vertical) direction, preserving row structure. For TensorFlow, flips image tensors vertically along the height dimension.
+
+Environments:
+    Framework:
+        torch.       [property Torch]
+        tensorflow.  [property TF]
+        mindspore.   [property MS]
+        paddle.      [property Paddle]
+    Device:
+        CPU.         [property CPU]
+        GPU.         [property GPU]
+
+Parameters:
+    Input dtype:
+        uint8.       [if Torch || TF || MS]
+        int8.        [if Torch || TF || MS]
+        int16.       [if Torch || TF || MS]
+        int32.       [if Torch || TF || MS || Paddle]
+        int64.       [if Torch || TF || MS || Paddle]
+        float16.     [if Torch || TF || MS]
+        float32.     [if Torch || TF || MS || Paddle]
+        float64.     [if Torch || TF || MS || Paddle]
+        bfloat16.    [if Torch || TF || MS]
+        complex32.   [if Torch || TF || MS]
+        complex64.   [if Torch || TF || MS]
+        complex128.  [if Torch || TF || MS]
+        bool.        [if Paddle]
+
+    Input shape:
+        1-D tensor.           [if Torch || MS || Paddle]
+        tensor rank ≥2.       [if Torch || MS || Paddle]
+        3-D tensor.           [if TF]
+        4-D tensor.           [if TF]
+        incompatible shape.   [error]
+
+    Input value:
+        finite real numbers.
+        ±Inf.
+        NaN.
+        finite complex numbers.                     [if Torch || TF || MS]
+        complex numbers containing Inf only.        [if Torch || TF || MS]
+        complex numbers containing NaN only.        [if Torch || TF || MS]
+        complex numbers containing both Inf and NaN. [if Torch || TF || MS]
+        no invalid values.

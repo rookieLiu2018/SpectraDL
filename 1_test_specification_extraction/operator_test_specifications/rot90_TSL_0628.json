@@ -1,0 +1,47 @@
+### Operator name: rot90
+### Description: Rotate an n-D tensor by 90 degrees in the plane specified by the dims axis. Rotation direction is from the first axis towards the second if k > 0, and from the second towards the first if k < 0. For TensorFlow, input must be a 3-D or 4-D image tensor with shape [height, width, channels] or [batch, height, width, channels].
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+Input shape:
+    n-D tensor.                                       [if Torch || MS || Paddle]
+    3-D tensor of shape [height, width, channels].    [if TF]
+    4-D tensor of shape [batch, height, width, channels]. [if TF]
+    incompatible shape.                               [error]
+Input dtype:
+    uint8.        [if Torch || MS || Paddle]
+    int8.         [if Torch || MS]
+    int16.        [if Torch || MS]
+    int32.        [if Torch || MS || Paddle]
+    int64.        [if Torch || MS || Paddle]
+    bool.         [if Paddle]
+    float16.      [if Torch || TF || MS || Paddle]
+    float32.      [if Torch || TF || MS || Paddle]
+    float64.      [if Torch || TF || MS || Paddle]
+    bfloat16.     [if Torch || TF || MS]
+    complex32.    [if Torch || MS]                    [property Complex]
+    complex64.    [if Torch || TF || MS]              [property Complex]
+    complex128.   [if Torch || TF || MS]              [property Complex]
+Input value:
+    real numbers.
+    Inf.
+    NaN.
+    complex numbers.                                  [if Complex]
+    complex numbers containing Inf only.              [if Complex]
+    complex numbers containing NaN only.              [if Complex]
+    complex numbers containing both Inf and NaN.      [if Complex]
+k type:
+    int.
+k shape:
+    scalar.
+k value:
+    any integer.

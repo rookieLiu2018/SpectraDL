@@ -1,0 +1,62 @@
+### Operator name: prelu
+### Description: Applies the Parametric Rectified Linear Unit activation element-wise: PReLU(x) = max(0, x) + weight * min(0, x), where weight is a learnable parameter (scalar or 1-D tensor matching the number of channels).
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    input shape:
+            scalar.            [property Scalar]
+            1-D tensor.        [property Vector]
+            tensor rank ≥ 2.   [property HighDim]
+    input dtype:
+            uint8.             [if Torch || TF || MS]
+            int8.              [if Torch || TF || MS]
+            int16.             [if Torch || TF || MS]
+            int32.             [if Torch || TF || MS]
+            int64.             [if Torch || TF || MS]
+            float16.           [if Torch || TF || MS]
+            bfloat16.          [if Torch || TF || MS]
+            float32.           [if Torch || TF || MS || Paddle]
+            float64.           [if Torch || TF || MS || Paddle]
+            complex32.         [if Torch || TF || MS]  [property Complex]
+            complex64.         [if Torch || TF || MS]  [property Complex]
+            complex128.        [if Torch || TF || MS]  [property Complex]
+    input value:
+            finite real.
+            Inf.
+            NaN.
+            finite complex.                       [if Complex]
+            complex containing only Inf.          [if Complex]
+            complex containing only NaN.          [if Complex]
+            complex containing both Inf and NaN.  [if Complex]
+    weight shape:
+            scalar.            [property Scalar]
+            1-D tensor.        [property Vector]
+    weight dtype:
+            uint8.             [if Torch || TF || MS]
+            int8.              [if Torch || TF || MS]
+            int16.             [if Torch || TF || MS]
+            int32.             [if Torch || TF || MS]
+            int64.             [if Torch || TF || MS]
+            float16.           [if Torch || TF || MS]
+            bfloat16.          [if Torch || TF || MS]
+            float32.           [if Torch || TF || MS || Paddle]
+            float64.           [if Torch || TF || MS || Paddle]
+            complex32.         [if Torch || TF || MS]  [property Complex]
+            complex64.         [if Torch || TF || MS]  [property Complex]
+            complex128.        [if Torch || TF || MS]  [property Complex]
+    weight value:
+            finite real.
+            Inf.
+            NaN.
+            finite complex.                       [if Complex]
+            complex containing only Inf.          [if Complex]
+            complex containing only NaN.          [if Complex]
+            complex containing both Inf and NaN.  [if Complex]

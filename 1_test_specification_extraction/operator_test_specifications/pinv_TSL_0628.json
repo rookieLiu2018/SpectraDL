@@ -1,0 +1,68 @@
+### Operator name: pinv
+### Description: Computes the Moore-Penrose pseudo-inverse of input matrices using SVD or eigendecomposition when hermitian; supports float and complex types, optional absolute and relative tolerances, batching, and hermitian flag.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+A dtype:
+        float16.         [if Torch || TF || Paddle]
+        bfloat16.        [if TF || Paddle]
+        float32.         [if Torch || TF || MS || Paddle]
+        float64.         [if Torch || TF || MS || Paddle]
+        complex64.       [if Torch || Paddle]  [property Complex]
+        complex128.      [if Torch || Paddle]  [property Complex]
+
+A shape:
+        scalar.          [error]
+        1-D tensor.      [error]
+        2-D matrix.      [property Matrix]
+        tensor rank ≥ 3. [property Batched]
+
+A value:
+        any finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.                [if Complex]
+        complex numbers containing Inf.        [if Complex]
+        complex numbers containing NaN.        [if Complex]
+
+atol type:
+        float.
+        Tensor.
+
+atol shape:
+        scalar.                                [property Scalar]
+        broadcastable to singular values.      [property Broadcastable]
+
+atol value:
+        None.
+        finite real ≥ 0.                       [property NonNeg]
+        any Tensor.                            [property Broadcastable]
+
+rtol type:
+        float.
+        Tensor.
+
+rtol shape:
+        scalar.                                [property Scalar]
+        broadcastable to singular values.      [property Broadcastable]
+
+rtol value:
+        None.
+        finite real ≥ 0.                       [property NonNeg]
+        any Tensor.                            [property Broadcastable]
+
+hermitian type:
+        bool.
+
+hermitian value:
+        True.
+        False.

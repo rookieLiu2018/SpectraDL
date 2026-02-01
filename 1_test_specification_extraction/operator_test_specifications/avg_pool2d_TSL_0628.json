@@ -1,0 +1,80 @@
+### Operator name: avg_pool2d
+### Description: Applies 2D average pooling over input tensors in spatial windows of size `(kH, kW)` with configurable stride and padding, computing the mean of values in each region. Supports both NCHW and NHWC layouts and various framework-specific padding rules.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    Input shape:
+        4-D NCHW.        [property Torch || MS || Paddle]
+        4-D NHWC.        [property TF || Paddle]
+        not 4-D.         [error]
+    Input dtype:
+        uint8.           [if Torch || MS]
+        int8.            [if Torch || MS]
+        int16.           [if Torch || MS]
+        int32.           [if Torch || MS]
+        int64.           [if Torch || MS]
+        float16.         [if Torch || MS]
+        float32.         [if Torch || MS || Paddle || TF]
+        float64.         [if Torch || MS || Paddle || TF]
+        bfloat16.        [if Torch || MS || TF]
+        complex32.       [if Torch || MS]
+        complex64.       [if Torch || MS || TF]
+        complex128.      [if Torch || MS || TF]
+        qint8.           [if TF]
+        quint8.          [if TF]
+        qint32.          [if TF]
+    Input value:
+        finite real.                          [property !Complex]
+        Inf.
+        NaN.
+        finite complex.                       [property Complex]
+        complex with Inf.                     [property Complex]
+        complex with NaN.                     [property Complex]
+    kernel_size type:
+        int.            [property Torch || MS || TF || Paddle]
+        list.           [property TF || Paddle]
+        tuple.          [property Torch || MS || Paddle]
+    kernel_size shape:
+        scalar.         [property Torch || MS || TF || Paddle]
+        length-2.       [property Torch || MS || Paddle || TF]
+        length-4.       [property TF]
+    kernel_size value:
+        ≥ 1.
+        zero or negative.  [error]
+    stride type:
+        int.            [property Torch || MS || TF || Paddle]
+        list.           [property TF || Paddle]
+        tuple.          [property Torch || MS || Paddle]
+        None.           [property Torch]
+    stride shape:
+        scalar.         [property Torch || MS || TF || Paddle]
+        length-2.       [property Torch || MS || Paddle || TF]
+        length-4.       [property TF]
+        None.           [property Torch]
+    stride value:
+        ≥ 1.      
+        zero or negative.  [error]
+    padding type:
+        int.            [property Torch || MS || Paddle]
+        tuple.          [property Torch || MS || Paddle]
+        list.           [property Paddle]
+        string.         [property TF || Paddle]
+    padding shape:
+        scalar.         [property Torch || MS || Paddle]
+        length-2.       [property Paddle]
+        length-4.       [property MS || Paddle]
+        list of pairs.  [property Paddle]
+        'VALID'.        [property TF]
+        'SAME'.         [property TF]
+    padding value:
+        ≥ 0.            [property Torch || MS || Paddle]
+        negative.       [error]
+        other string.   [error]

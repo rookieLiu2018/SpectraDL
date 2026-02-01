@@ -1,0 +1,84 @@
+### Operator name: lp_pool2d
+### Description: Applies 2D power-average (Lp) pooling over input tensors, computing (∑ xᵖ)^(1/p) per window; supports p=1 (sum/average) and p=∞ (max); PyTorch sets gradient to zero when the p-power sum is zero.
+
+Environments:
+    Framework:
+        torch.        [property Torch]
+        mindspore.    [property MS]
+        paddle.       [property Paddle]
+    Device:
+        CPU.          [property CPU]
+        GPU.          [property GPU]
+
+Parameters:
+Input dtype:
+        uint8.           [if Torch || MS]
+        int8.            [if Torch || MS]
+        int16.           [if Torch || MS]
+        int32.           [if Torch || MS]
+        int64.           [if Torch || MS]
+        float16.         [if Torch || MS]
+        float32.         [if Torch || MS || Paddle]
+        float64.         [if Torch || MS || Paddle]
+        bfloat16.        [if Torch || MS]
+        complex32.       [if Torch || MS]  [property Complex]
+        complex64.       [if Torch || MS]  [property Complex]
+        complex128.      [if Torch || MS]  [property Complex]
+
+Input shape:
+        4-D tensor.              [property FourD]
+        tensor rank ≠ 4.         [error]
+
+Input value:
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.                     [if Complex]
+        complex numbers containing Inf.             [if Complex]
+        complex numbers containing NaN.             [if Complex]
+
+norm_type type:
+        int.
+        float.
+
+norm_type shape:
+        scalar.
+
+norm_type value:
+        non-zero real number.
+
+kernel_size type:
+        int.                [property IntType]
+        tuple.              [property TupleType]
+
+kernel_size shape:
+        scalar.             [if IntType]
+        tuple of two ints.  [if TupleType]
+        tuple length ≠ 2.   [error]
+
+kernel_size value:
+        ≥ 1.                [if IntType]
+        all elements ≥ 1.   [if TupleType]
+
+stride type:
+        int.                [property IntType]
+        tuple.              [property TupleType]
+
+stride shape:
+        scalar.             [if IntType]
+        tuple of two ints.  [if TupleType]
+        tuple length ≠ 2.   [error]
+
+stride value:
+        ≥ 1.                [if IntType]
+        all elements ≥ 1.   [if TupleType]
+
+ceil_mode type:
+        bool.
+
+ceil_mode shape:
+        scalar.
+
+ceil_mode value:
+        True.
+        False.

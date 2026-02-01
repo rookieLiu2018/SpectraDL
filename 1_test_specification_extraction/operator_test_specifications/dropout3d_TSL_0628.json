@@ -1,0 +1,50 @@
+### Operator name: dropout3d
+### Description: Randomly zeroes out entire channels (3D feature maps) of the input 5D tensor with probability p during training; known as SpatialDropout3D in TensorFlow Keras.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    Input shape:
+        5D tensor with shape [N, C, D, H, W].
+        5D tensor with shape [N, D, H, W, C].              [if TF || Paddle]
+    Input dtype:
+        uint8.           [if Torch]
+        int8.            [if Torch || MS]
+        int16.           [if Torch || MS]
+        int32.           [if Torch || MS]
+        int64.           [if Torch || MS]
+        bfloat16.        [if Torch || TF]
+        float16.         [if Torch || TF || MS]
+        float32.         [if Torch || TF || MS || Paddle]
+        float64.         [if Torch || TF || MS || Paddle]
+        complex32.       [if Torch]                        [property Complex]
+        complex64.       [if Torch || TF]                   [property Complex]
+        complex128.      [if Torch || TF]                   [property Complex]
+    Input value:
+        any finite real numbers.
+        Inf.
+        NaN.
+        any finite complex numbers.                          [if Torch || TF]
+        complex numbers containing Inf only.                 [if Torch || TF]
+        complex numbers containing NaN only.                 [if Torch || TF]
+        complex numbers containing both Inf and NaN.         [if Torch || TF]
+    p type:
+        float.
+    p shape:
+        scalar.
+    p value:
+        within [0.0, 1.0].
+    training type:
+        bool.
+    training shape:
+        scalar.
+    training value:
+        True.
+        False.

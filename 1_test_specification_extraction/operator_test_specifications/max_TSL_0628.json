@@ -1,0 +1,66 @@
+### Operator name: max
+### Description: Computes the maximum values of elements in the input tensor. Without an axis/dim argument, returns the global maximum. With axis/dim specified, reduces along that axis, optionally retaining dimensions. Supports an initial value for reduction in TensorFlow and MindSpore, and returns indices of maxima in PyTorch and MindSpore signatures.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    Input dtype:
+        uint8.           [if Torch || TF || MS]
+        int8.            [if Torch || TF || MS]
+        int16.           [if Torch || TF || MS]
+        int32.           [if Torch || TF || MS || Paddle]
+        int64.           [if Torch || TF || MS || Paddle]
+        float16.         [if Torch || TF || MS || Paddle]
+        float32.         [if Torch || TF || MS || Paddle]
+        float64.         [if Torch || TF || MS || Paddle]
+        bfloat16.        [if Torch || TF || MS || Paddle]
+        complex32.       [if Torch || TF || MS]  [property Complex]
+        complex64.       [if Torch || TF || MS]  [property Complex]
+        complex128.      [if Torch || TF || MS]  [property Complex]
+        float8_e4m3fn.   [if Paddle]
+        float8_e5m2.     [if Paddle]
+
+    Input shape:
+        scalar.          [property Scalar]
+        1-D tensor.      [property Vector]
+        tensor rank ≥ 2. [property HighDim]
+
+    Input value:
+        finite real numbers.
+        -Inf.
+        +Inf.
+        NaN.
+        finite complex numbers.                      [if Complex]
+        complex numbers containing Inf only.         [if Complex]
+        complex numbers containing NaN only.         [if Complex]
+        complex numbers containing both Inf and NaN. [if Complex]
+
+    Axis type:
+        int.              [if Torch || TF || MS || Paddle]
+        list of int.      [if TF || Paddle]
+        tuple of int.     [if Paddle]
+        None.             [if TF || MS || Paddle]
+
+    Axis shape:
+        list of int.      [if TF || Paddle]
+        tuple of int.     [if Paddle]
+
+    Axis value:
+        integer within [−rank(input), rank(input)).                          [property Range]
+        each element within [−rank(input), rank(input)), elements unique.    [property Range, Unique]
+        None.
+
+    Keepdim type:
+        bool.
+
+    Keepdim value:
+        True.
+        False.

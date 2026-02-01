@@ -1,0 +1,86 @@
+### Operator name: isclose
+### Description: Returns a boolean tensor indicating element-wise whether input and other are close within given relative (rtol) and absolute (atol) tolerances; NaNs are considered equal when equal_nan is True. MindSpore additionally supports integer and boolean inputs on Ascend, while Paddle and TensorFlow restrict to floating-point and complex types.
+
+Environments:
+    Framework:
+        torch.         [property Torch]
+        tensorflow.    [property TF]
+        mindspore.     [property MS]
+        paddle.        [property Paddle]
+    Device:
+        CPU.           [property CPU]
+        GPU.           [property GPU]
+Parameters:
+    input dtype:
+        uint8.         [if Torch || MS]
+        int8.          [if Torch || MS]
+        int16.         [if Torch || MS]
+        int32.         [if Torch || MS]
+        int64.         [if Torch || MS]
+        bool.          [if Torch || MS]
+        float16.       [if Torch || TF || MS || Paddle]
+        float32.       [if Torch || TF || MS || Paddle]
+        float64.       [if Torch || TF || MS || Paddle]
+        bfloat16.      [if Torch || TF || MS]
+        complex32.     [if Torch]                            [property Complex]
+        complex64.     [if Torch || TF || MS || Paddle]     [property Complex]
+        complex128.    [if Torch || TF || MS || Paddle]     [property Complex]
+    input shape:
+        any tensor shape.
+        shapes not broadcastable with other.             [error]
+    input value:
+        finite real numbers.
+        -Inf.
+        Inf.
+        NaN.
+        complex finite numbers.                          [if Complex]
+        complex numbers containing only Inf.             [if Complex]
+        complex numbers containing only NaN.             [if Complex]
+        complex numbers containing both Inf and NaN.     [if Complex]
+    other dtype:
+        uint8.         [if Torch || MS]
+        int8.          [if Torch || MS]
+        int16.         [if Torch || MS]
+        int32.         [if Torch || MS]
+        int64.         [if Torch || MS]
+        bool.          [if Torch || MS]
+        float16.       [if Torch || TF || MS || Paddle]
+        float32.       [if Torch || TF || MS || Paddle]
+        float64.       [if Torch || TF || MS || Paddle]
+        bfloat16.      [if Torch || TF || MS]
+        complex32.     [if Torch]                            [property Complex]
+        complex64.     [if Torch || TF || MS || Paddle]     [property Complex]
+        complex128.    [if Torch || TF || MS || Paddle]     [property Complex]
+    other shape:
+        any tensor shape.
+        shapes not broadcastable with input.             [error]
+    other value:
+        finite real numbers.
+        -Inf.
+        Inf.
+        NaN.
+        complex finite numbers.                          [if Complex]
+        complex numbers containing only Inf.             [if Complex]
+        complex numbers containing only NaN.             [if Complex]
+        complex numbers containing both Inf and NaN.     [if Complex]
+    rtol type:
+        float.
+    rtol shape:
+        scalar.
+    rtol value:
+        finite real numbers.
+        Inf.
+        NaN.
+    atol type:
+        float.
+    atol shape:
+        scalar.
+    atol value:
+        finite real numbers.
+        Inf.
+        NaN.
+    equal_nan type:
+        bool.
+    equal_nan value:
+        False.
+        True.

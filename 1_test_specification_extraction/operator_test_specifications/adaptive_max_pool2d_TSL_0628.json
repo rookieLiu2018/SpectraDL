@@ -1,0 +1,53 @@
+### Operator name: adaptive_max_pool2d
+### Description: Applies a 2D adaptive max pooling over input tensors, resizing them to the specified output size and optionally returning pooling indices (named return_indices in PyTorch/MindSpore and return_mask in Paddle).
+
+Environments:
+    Framework:
+        torch.       [property Torch]
+        mindspore.   [property MS]
+        paddle.      [property Paddle]
+    Device:
+        CPU.         [property CPU]
+        GPU.         [property GPU]
+Parameters:
+    input shape:
+            3-D tensor.                              [if Torch || MS]
+            4-D tensor.                              [if Torch || MS || Paddle]
+            tensor with rank < 3 or > 4.             [error]
+    input dtype:
+            uint8.                                   [if Torch]
+            int8.                                    [if Torch]
+            int16.                                   [if Torch]
+            int32.                                   [if Torch || Paddle]
+            int64.                                   [if Torch || Paddle]
+            bfloat16.                                [if Torch]
+            float16.                                 [if Torch || MS || Paddle]
+            float32.                                 [if Torch || MS || Paddle]
+            float64.                                 [if Torch || MS || Paddle]
+            complex32.                               [if Torch]
+            complex64.                               [if Torch]
+            complex128.                              [if Torch]
+    input value:
+            finite real numbers.
+            Inf.
+            NaN.
+            finite complex numbers.                  [if Torch]
+            complex numbers containing Inf.          [if Torch]
+            complex numbers containing NaN.          [if Torch]
+    output_size type:
+            int.                                     [if Torch || MS || Paddle]
+            tuple.                                   [if Torch || MS || Paddle]
+            list.                                    [if Paddle]
+    output_size shape:
+            scalar.                                  [property Scalar]
+            length-2 sequence.                       [property Sequence2]
+            other.                                   [error]
+    output_size value:
+            positive integer.
+            None.
+            non-positive integer.                    [error]
+    return_indices type:
+            bool.                                    [if Torch || MS || Paddle]
+    return_indices value:
+            True.
+            False.

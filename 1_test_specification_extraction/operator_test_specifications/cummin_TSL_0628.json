@@ -1,0 +1,46 @@
+### Operator name: cummin
+### Description: Computes the cumulative minimum of input elements along a specified dimension/axis, returning a tuple (values, indices) where values is the cumulative minimum tensor and indices gives the location of each minimum.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    Input dtype:
+        uint8.           [property Integer]
+        int8.            [property Integer]
+        int16.           [property Integer]
+        int32.           [property Integer]
+        int64.           [property Integer]
+        float16.         [property Real]
+        float32.         [property Real]
+        float64.         [property Real]
+        bfloat16.        [property Real]
+        complex32.       [property Complex]
+        complex64.       [property Complex]
+        complex128.      [property Complex]
+    Input shape:
+        1-D tensor.      [property Vector]
+        tensor rank ≥ 2. [property HighDim]
+        scalar tensor.   [error]
+        incompatible shape. [error]
+    Input value:
+        any finite real numbers.                   [property Real]
+        Inf.
+        NaN.
+        any finite complex numbers.                [property Complex]
+        complex numbers containing Inf only.       [property Complex]
+        complex numbers containing NaN only.       [property Complex]
+        complex numbers containing both Inf and NaN. [property Complex]
+    dim/axis type:
+        int.
+        None.            [if Paddle] [else] [error]
+    dim/axis shape:
+        scalar.
+    dim/axis value:
+        in [−rank(input), rank(input)−1].
+        None.            [if Paddle] [else] [error]

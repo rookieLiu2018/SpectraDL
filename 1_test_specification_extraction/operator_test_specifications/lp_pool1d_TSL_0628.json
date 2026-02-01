@@ -1,0 +1,65 @@
+### Operator name: lp_pool1d
+### Description: Applies 1D Lp (power-average) pooling over input tensors with parameters norm_type p (p≠0), kernel_size, stride, and ceil_mode; p=1 yields sum pooling, p=∞ yields max pooling. Output length = floor((L_in − kernel_size)/stride + 1) or ceil if ceil_mode. Paddle API additionally supports padding, data_format, and name.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    x shape:
+        2-D tensor.                      [if MS]
+        3-D tensor.                      [if Torch || MS || Paddle]
+        incompatible shape.              [error]
+    x dtype:
+        uint8.                           [if Torch || MS]
+        int8.                            [if Torch || MS]
+        int16.                           [if Torch || MS]
+        int32.                           [if Torch || MS]
+        int64.                           [if Torch || MS]
+        float16.                         [if Torch || MS || Paddle]
+        float32.                         [if Torch || MS || Paddle]
+        float64.                         [if Torch || MS || Paddle]
+        bfloat16.                        [if Torch || MS]
+        complex32.                       [if Torch || MS] [property Complex]
+        complex64.                       [if Torch || MS] [property Complex]
+        complex128.                      [if Torch || MS] [property Complex]
+    x value:
+        finite real numbers.             [property Real]
+        Inf.
+        NaN.
+        finite complex numbers.          [if Complex]
+        complex numbers containing Inf only.     [if Complex]
+        complex numbers containing NaN only.     [if Complex]
+        complex numbers containing both Inf and NaN.  [if Complex]
+    norm_type type:
+        int.
+        float.
+    norm_type value:
+        non-zero.                        [property NonZero]
+        zero.                            [error]
+    kernel_size type:
+        int.
+    kernel_size shape:
+        scalar.
+    kernel_size value:
+        ≥1.                              [property Positive]
+        <1.                              [error]
+    stride type:
+        int.
+    stride shape:
+        scalar.
+    stride value:
+        None.                            [property DefaultStride]
+        ≥1.                              [property Positive]
+        <1.                              [error]
+    ceil_mode type:
+        bool.
+    ceil_mode shape:
+        scalar.
+    ceil_mode value:
+        True.
+        False.                           [property DefaultFalse]

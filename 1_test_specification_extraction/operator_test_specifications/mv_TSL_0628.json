@@ -1,0 +1,63 @@
+### Operator name: mv
+### Description: Performs a matrix-vector product of a matrix and a vector. PyTorch, MindSpore, and Paddle require 2-D matrices and 1-D vectors of matching dimensions without broadcasting. TensorFlow supports matrices of rank ≥2 and vectors of rank ≥1 with broadcasting over leading dimensions, and offers optional transpose, adjoint, and sparse flags.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    Matrix shape:
+        2-D tensor.             [if Torch || MS || Paddle || TF]
+        tensor rank > 2.        [if TF] [property Broadcast]
+        incompatible shape.     [error]
+    Matrix dtype:
+        uint8.                  [if Torch] 
+        int8.                   [if Torch]
+        int16.                  [if Torch]
+        int32.                  [if Torch || TF || MS]
+        int64.                  [if Torch || MS]
+        float16.                [if Torch || TF || MS]
+        float32.                [if Torch || TF || MS || Paddle]
+        float64.                [if Torch || TF || MS || Paddle]
+        bfloat16.               [if Torch || MS]
+        complex32.              [if Torch || MS] [property Complex]
+        complex64.              [if Torch || TF || MS] [property Complex]
+        complex128.             [if Torch || TF || MS] [property Complex]
+    Matrix value:
+        any finite real numbers.                             
+        Inf.                                                 
+        NaN.                                                 
+        any finite complex numbers.      [if Complex]        
+        complex numbers containing Inf only.  [if Complex]    
+        complex numbers containing NaN only.  [if Complex]    
+        complex numbers containing both Inf and NaN.  [if Complex]
+    Vector shape:
+        1-D tensor.             [if Torch || MS || Paddle || TF]
+        tensor rank > 1.        [if TF] [property Broadcast]
+        incompatible shape.     [error]
+    Vector dtype:
+        uint8.                  [if Torch]
+        int8.                   [if Torch]
+        int16.                  [if Torch]
+        int32.                  [if Torch || TF || MS]
+        int64.                  [if Torch || MS]
+        float16.                [if Torch || TF || MS]
+        float32.                [if Torch || TF || MS || Paddle]
+        float64.                [if Torch || TF || MS || Paddle]
+        bfloat16.               [if Torch || MS]
+        complex32.              [if Torch || MS] [property Complex]
+        complex64.              [if Torch || TF || MS] [property Complex]
+        complex128.             [if Torch || TF || MS] [property Complex]
+    Vector value:
+        any finite real numbers.                             
+        Inf.                                                 
+        NaN.                                                 
+        any finite complex numbers.      [if Complex]        
+        complex numbers containing Inf only.  [if Complex]    
+        complex numbers containing NaN only.  [if Complex]    
+        complex numbers containing both Inf and NaN.  [if Complex]

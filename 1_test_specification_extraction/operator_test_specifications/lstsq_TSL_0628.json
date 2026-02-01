@@ -1,0 +1,47 @@
+### Operator name: lstsq
+### Description: Solves the linear least squares problem AX = B for X, returning the solution, residuals, rank, and singular values. Supports batching, various drivers and rcond settings in PyTorch, fast and complete modes with l2_regularizer in TensorFlow, and float32/float64 drivers in Paddle.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        paddle.          [property Paddle]
+        mindspore.       [property MS]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    A shape:
+        Tensor of shape (*, m, n).
+    A dtype:
+        bfloat16.        [if TF]
+        float16.         [if TF]
+        float32.         [if Torch || TF || Paddle]
+        float64.         [if Torch || TF || Paddle]
+        complex64.       [if Torch || TF]  [property Complex]
+        complex128.      [if Torch || TF]  [property Complex]
+    A value:
+        any finite real number.
+        Inf.
+        NaN.
+        finite complex numbers.                     [if Complex]
+        complex numbers containing Inf only.        [if Complex]
+        complex numbers containing NaN only.        [if Complex]
+        complex numbers containing both Inf and NaN. [if Complex]
+    B shape:
+        Tensor of shape (*, m, k).
+    B dtype:
+        bfloat16.        [if TF]
+        float16.         [if TF]
+        float32.         [if Torch || TF || Paddle]
+        float64.         [if Torch || TF || Paddle]
+        complex64.       [if Torch || TF]  [property Complex]
+        complex128.      [if Torch || TF]  [property Complex]
+    B value:
+        any finite real number.
+        Inf.
+        NaN.
+        finite complex numbers.                     [if Complex]
+        complex numbers containing Inf only.        [if Complex]
+        complex numbers containing NaN only.        [if Complex]
+        complex numbers containing both Inf and NaN. [if Complex]

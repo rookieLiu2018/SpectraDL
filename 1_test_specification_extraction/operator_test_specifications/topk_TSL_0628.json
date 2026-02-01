@@ -1,0 +1,60 @@
+### Operator name: topk
+### Description: Returns the k largest elements of the input tensor along a specified dimension, along with their indices. Optionally returns smallest elements in frameworks that support the `largest` flag (Torch, Paddle, MindSpore). Results can be sorted if the `sorted` option is true.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    input shape:
+        scalar.                          [error]
+        n-D tensor.                      [property ND]
+    input dtype:
+        uint8.                           [if Torch || MS || TF]
+        int8.                            [if Torch || MS || TF]
+        int16.                           [if Torch || MS || TF]
+        int32.                           [if Torch || MS || TF || Paddle]
+        int64.                           [if Torch || MS || TF || Paddle]
+        float16.                         [if Torch || MS || TF]
+        float32.                         [if Torch || MS || TF || Paddle]
+        float64.                         [if Torch || MS || TF || Paddle]
+        bfloat16.                        [if Torch || MS || TF]
+        complex32.                       [if Torch || MS || TF]  [property Complex]
+        complex64.                       [if Torch || MS || TF]  [property Complex]
+        complex128.                      [if Torch || MS || TF]  [property Complex]
+    input value:
+        any finite value.                [property Valid]
+        NaN.
+        Inf.
+        complex numbers with finite real and imaginary parts.  [if Complex]
+        complex numbers containing NaN.                     [if Complex]
+        complex numbers containing Inf.                     [if Complex]
+    k type:
+        int.
+    k shape:
+        scalar.                          [property Scalar]
+    k value:
+        positive integer.                [property Valid]
+        zero or negative integer.        [error]
+        non-integer.                     [error]
+    dim type:
+        int.                             [property Optional]
+        None.                            [property Optional]
+    dim shape:
+        scalar.                          [property Scalar]
+    dim value:
+        integer within valid dimension range.  [property Valid]
+        out-of-range integer.                  [error]
+        None.                                  [property Optional]
+    sorted type:
+        bool.
+    sorted shape:
+        scalar.                          [property Scalar]
+    sorted value:
+        true.
+        false.

@@ -1,0 +1,38 @@
+### Operator name: fftn
+### Description: Computes the N-dimensional discrete Fourier transform over designated dimensions of input tensors.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    input shape:
+            n-D tensor.  
+    input dtype:
+            complex64.    [property Complex]
+            complex128.   [property Complex]
+    input value:
+            finite complex numbers.                         [property Complex]
+            complex numbers containing Inf only.            [property Complex]
+            complex numbers containing NaN only.            [property Complex]
+            complex numbers containing both Inf and NaN.    [property Complex]
+    s type:
+            tuple of ints.         [if Torch || Paddle]
+            Tensor of int32.       [if TF]
+    s shape:
+            1-D.  
+    s value:
+            positive integers. (>0).  
+            -1.  
+    axes type:
+            tuple of ints.         [if Torch || Paddle]
+            Tensor of int32.       [if TF]
+    axes shape:
+            1-D.  
+    axes value:
+            integers in [0, rank−1].  
+            integers in [−rank, −1].  

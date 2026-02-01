@@ -1,0 +1,30 @@
+### Operator name: eig
+### Description: Computes eigenvalues and right eigenvectors of square matrices or batches via eigenvalue decomposition. Supports real and complex inputs; outputs are always complex. TensorFlow references only the lower triangular part of each matrix. Paddle implementation is CPU-only.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    Input shape:
+        2-D square.                       [property Matrix]
+        n-D with last two dims equal.     [property Batch]
+        incompatible shape.               [error]
+    Input dtype:
+        float16.                          [if TF]
+        bfloat16.                         [if TF]
+        float32.                          [if Torch || TF || Paddle]
+        float64.                          [if Torch || TF || Paddle]
+        complex64.                        [if Torch || TF || Paddle]  [property Complex]
+        complex128.                       [if Torch || TF || Paddle]  [property Complex]
+    Input value:
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.           [if Complex]
+        complex numbers containing Inf.   [if Complex]
+        complex numbers containing NaN.   [if Complex]

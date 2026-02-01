@@ -1,0 +1,32 @@
+### Operator name: cholesky
+### Description: Computes the Cholesky decomposition of real symmetric or complex Hermitian positive-definite matrices or batches, returning a lower-triangular factor with positive diagonal entries.
+
+Environments:
+    Framework:
+        torch.         [property Torch]
+        tensorflow.    [property TF]
+        mindspore.     [property MS]
+        paddle.        [property Paddle]
+    Device:
+        CPU.           [property CPU]
+        GPU.           [property GPU]
+Parameters:
+    input shape:
+        scalar.                     [error]
+        1-D tensor.                 [error]
+        2-D tensor.                 [property Matrix]
+        tensor rank > 2.            [property Batch]
+        incompatible shape.         [error]
+    input dtype:
+        float16.                    [if TF]
+        float32.                    [if Torch || TF || MS || Paddle]
+        float64.                    [if Torch || TF || MS || Paddle]
+        complex64.                  [if Torch || TF] [property Complex]
+        complex128.                 [if Torch || TF] [property Complex]
+    input value:
+        real symmetric positive-definite matrices.      [if !Complex] [property PD]
+        complex Hermitian positive-definite matrices.   [if Complex]  [property PD]
+        non-symmetric or non-Hermitian matrices.        [error]
+        non-positive-definite matrices.                 [error]
+        matrices containing NaN.                        [error]
+        matrices containing Inf.                        [error]

@@ -1,0 +1,43 @@
+### Operator name: chunk
+### Description: Splits an input tensor into a specified number of chunks along a given dimension, returning a tuple (or list) of sub-tensors; may return fewer than the requested number of chunks if the tensor size along the specified dimension is not evenly divisible.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    input shape:
+        scalar.
+        1-D tensor.
+        tensor rank ≥ 2.
+    input dtype:
+        bool.            [if Torch || MS || Paddle]
+        int32.           [if Torch || MS || Paddle]
+        int64.           [if Torch || MS || Paddle]
+        float16.         [if Torch || MS || Paddle]
+        float32.         [if Torch || MS || Paddle]
+        float64.         [if Torch || MS || Paddle]
+    input value:
+        any values.
+        Inf.
+        NaN.
+    chunks type:
+        int.
+    chunks shape:
+        scalar.
+    chunks value:
+        ≤ 0.             [error]
+        positive integer. [property Positive]
+    dim type:
+        int.
+    dim shape:
+        scalar.
+    dim value:
+        < -rank(input).  [error]
+        ≥ rank(input).   [error]
+        within [-rank(input), rank(input)-1]. [property ValidDim]

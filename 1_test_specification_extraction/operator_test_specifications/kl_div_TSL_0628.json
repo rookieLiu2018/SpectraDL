@@ -1,0 +1,62 @@
+### Operator name: kl_div
+### Description: Computes the Kullback-Leibler divergence loss between log-probability inputs and target distributions with configurable reduction.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    input shape:
+        n-D tensor.  
+    input dtype:
+        uint8.           [property DT]
+        int8.            [property DT]
+        int16.           [property DT]
+        int32.           [property DT]
+        int64.           [property DT]
+        float16.         [property DT]
+        float32.         [property DT]
+        float64.         [property DT]
+        bfloat16.        [property DT]
+        complex32.       [property Complex, property DT]
+        complex64.       [property Complex, property DT]
+        complex128.      [property Complex, property DT]
+    input value:
+        finite real numbers.  
+        Inf.  
+        NaN.  
+    target shape:
+        n-D tensor same as input.  
+        incompatible shape.  [error]
+    target dtype:
+        uint8.           [property DT]
+        int8.            [property DT]
+        int16.           [property DT]
+        int32.           [property DT]
+        int64.           [property DT]
+        float16.         [property DT]
+        float32.         [property DT]
+        float64.         [property DT]
+        bfloat16.        [property DT]
+        complex32.       [property Complex, property DT]
+        complex64.       [property Complex, property DT]
+        complex128.      [property Complex, property DT]
+    target value:
+        finite real numbers.  
+        Inf.  
+        NaN.  
+    reduction type:
+        str.  
+    reduction value:
+        'none'.  
+        'batchmean'.           [if Torch || MS || Paddle]
+        'sum'.  
+        'mean'.  
+        'sum_over_batch_size'. [if TF]
+        'mean_with_sample_weight'. [if TF]
+        None.                  [if TF]

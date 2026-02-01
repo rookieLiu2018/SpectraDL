@@ -1,0 +1,67 @@
+### Operator name: mm
+### Description: Performs a matrix multiplication of the matrices input and mat2. Does not broadcast; supports batch dimensions in TensorFlow and Paddle.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    input shape:
+        scalar.                          [error]
+        1-D tensor.                      [error]
+        2-D tensor.
+        n-D tensor (rank > 2).           [if TF || Paddle] [property Batch] [else] [error]
+        incompatible shape.              [error]
+    input dtype:
+        uint8.                           [if Torch || MS || Paddle]
+        int8.                            [if Torch || MS || Paddle]
+        int16.                           [if Torch || MS]
+        int32.                           [if Torch || TF || MS || Paddle]
+        int64.                           [if Torch || TF || MS || Paddle]
+        float16.                         [if Torch || TF || MS || Paddle]
+        float32.                         [if Torch || TF || MS || Paddle]
+        float64.                         [if Torch || TF || MS || Paddle]
+        bfloat16.                        [if Torch || TF || MS || Paddle]
+        complex32.                       [if Torch || MS]  [property Complex]
+        complex64.                       [if Torch || TF || MS || Paddle]  [property Complex]
+        complex128.                      [if Torch || TF || MS || Paddle]  [property Complex]
+    input value:
+        any finite real number.
+        Inf.
+        NaN.
+        any finite complex number.       [if Complex]
+        complex number with Inf.         [if Complex]
+        complex number with NaN.         [if Complex]
+        complex number with Inf and NaN. [if Complex]
+    mat2 shape:
+        scalar.                          [error]
+        1-D tensor.                      [error]
+        2-D tensor.
+        n-D tensor (rank > 2).           [if TF || Paddle] [property Batch] [else] [error]
+        incompatible shape.              [error]
+    mat2 dtype:
+        uint8.                           [if Torch || MS || Paddle]
+        int8.                            [if Torch || MS || Paddle]
+        int16.                           [if Torch || MS]
+        int32.                           [if Torch || TF || MS || Paddle]
+        int64.                           [if Torch || TF || MS || Paddle]
+        float16.                         [if Torch || TF || MS || Paddle]
+        float32.                         [if Torch || TF || MS || Paddle]
+        float64.                         [if Torch || TF || MS || Paddle]
+        bfloat16.                        [if Torch || TF || MS || Paddle]
+        complex32.                       [if Torch || MS]  [property Complex]
+        complex64.                       [if Torch || TF || MS || Paddle]  [property Complex]
+        complex128.                      [if Torch || TF || MS || Paddle]  [property Complex]
+    mat2 value:
+        any finite real number.
+        Inf.
+        NaN.
+        any finite complex number.       [if Complex]
+        complex number with Inf.         [if Complex]
+        complex number with NaN.         [if Complex]
+        complex number with Inf and NaN. [if Complex]

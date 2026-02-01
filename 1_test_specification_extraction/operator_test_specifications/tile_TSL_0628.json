@@ -1,0 +1,51 @@
+### Operator name: tile
+### Description: Constructs a tensor by repeating the elements of the input tensor according to repetition counts per dimension. The repetition argument is `dims` in PyTorch and MindSpore (constant tuple), `multiples` in TensorFlow (Tensor), and `repeat_times` in Paddle (list/tuple or Tensor).
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+Input shape:
+    scalar.            [property Scalar]
+    1-D tensor.        [property Vector]
+    tensor rank ≥ 2.   [property HighDim]
+Input dtype:
+    uint8.             [if Torch || TF || MS]
+    int8.              [if Torch || TF || MS]
+    int16.             [if Torch || TF || MS]
+    int32.             [if Torch || TF || MS || Paddle]
+    int64.             [if Torch || TF || MS || Paddle]
+    bfloat16.          [if Torch || TF || MS]
+    float16.           [if Torch || TF || MS || Paddle]
+    float32.           [if Torch || TF || MS || Paddle]
+    float64.           [if Torch || TF || MS || Paddle]
+    complex32.         [if Torch || TF || MS]
+    complex64.         [if Torch || TF || MS || Paddle]
+    complex128.        [if Torch || TF || MS || Paddle]
+    bool.              [if Paddle]
+Input value:
+    finite real numbers.                      [property Valid]
+    Inf.                                       [property Valid]
+    NaN.                                       [property Valid]
+    finite complex numbers.                    [if Complex]
+    complex numbers containing Inf.            [if Complex]
+    complex numbers containing NaN.            [if Complex]
+
+Dims type:
+    tuple[int].        [if Torch || MS || Paddle]
+    list[int].         [if Paddle]
+    Tensor.            [if TF || Paddle]
+Dims shape:
+    1-D.               [property Vector]
+    incompatible shape.[error]
+Dims value:
+    integer ≥ 0.       [property NonNeg]
+    integer < 0.       [error]
+    non-integer.       [error]

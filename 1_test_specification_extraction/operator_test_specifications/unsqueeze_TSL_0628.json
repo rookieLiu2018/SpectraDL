@@ -1,0 +1,53 @@
+### Operator name: unsqueeze
+### Description: Inserts a dimension of size one at the specified axis/index in the input tensor’s shape, following Python indexing rules, returning a view that shares the same data.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    input shape:
+            scalar.
+            1-D.
+            n-D.
+    input dtype:
+            uint8.
+            int8.
+            int16.
+            int32.
+            int64.
+            bool.
+            float16.
+            float32.
+            float64.
+            bfloat16.
+            complex64.       [property Complex]
+            complex128.      [property Complex]
+    input value:
+            finite real numbers.
+            Inf.
+            NaN.
+            finite complex numbers.                         [if Complex]
+            complex numbers containing Inf only.            [if Complex]
+            complex numbers containing NaN only.            [if Complex]
+            complex numbers containing both Inf and NaN.    [if Complex]
+    axis type:
+            int.
+            list of int.      [if Paddle]
+            tuple of int.     [if Paddle]
+            Tensor.           [if Paddle]
+    axis shape:
+            scalar.
+            list of int.      [if Paddle]
+            tuple of int.     [if Paddle]
+            1-D tensor.       [if Paddle]
+    axis value:
+            integer within [-(rank+1), rank].
+            integer < -(rank+1).    [error]
+            integer > rank.         [error]

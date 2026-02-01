@@ -1,0 +1,47 @@
+### Operator name: le
+### Description: Computes element-wise less-than-or-equal comparison between input and other tensors or scalars, returning a boolean tensor.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+Input dtype:
+    bool.            [if Torch || MS || Paddle] [property Bool].
+    uint8.           [if Torch || TF || Paddle].
+    int8.            [if Torch || TF || Paddle].
+    int16.           [if Torch || TF || Paddle].
+    int32.           [if Torch || TF || Paddle].
+    int64.           [if Torch || TF || Paddle].
+    float16.         [if Torch || TF || MS || Paddle].
+    float32.         [if Torch || TF || MS || Paddle].
+    float64.         [if Torch || TF || MS || Paddle].
+    bfloat16.        [if Torch || TF || Paddle].
+    uint16.          [if TF].
+    uint32.          [if TF].
+    uint64.          [if TF].
+    complex64.       [if Torch]                     [property Complex].
+    complex128.      [if Torch]                     [property Complex].
+
+Input shape:
+    scalar.                [property Empty].
+    1-D tensor.            [property Vector].
+    tensor rank ≥ 2.       [property HighDim].
+    broadcastable shapes.   [property BroadCast].
+    incompatible shape.     [error].
+
+Input value:
+    True.                                   [if Bool].
+    False.                                  [if Bool].
+    finite real numbers.                    [property Real].
+    NaN.                                    
+    Inf.                                    
+    finite complex numbers.                 [if Complex].
+    complex numbers containing NaN only.    [if Complex].
+    complex numbers containing Inf only.    [if Complex].
+    complex numbers containing both Inf and NaN.  [if Complex].

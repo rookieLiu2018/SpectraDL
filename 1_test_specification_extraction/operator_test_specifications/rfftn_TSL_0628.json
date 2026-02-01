@@ -1,0 +1,53 @@
+### Operator name: rfftn
+### Description: Computes the N-dimensional discrete Fourier transform of a real-valued input tensor, omitting the redundant negative-frequency components in the last dimension.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        paddle.          [property Paddle]
+        mindspore.       [property MS]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    input shape:
+        scalar.                                      [error]
+        1-D tensor.
+        tensor rank ≥ 2.
+    input dtype:
+        float16.                                     [if Torch || Paddle]
+        float32.                                     [if Torch || TF || Paddle]
+        float64.                                     [if Torch || TF || Paddle]
+        bfloat16.                                    [if Torch || Paddle]
+    input value:
+        finite real numbers.
+        NaN.
+        Inf.
+        complex numbers.                             [error]
+    s type:
+        Sequence[int] | None.
+    s shape:
+        1-D.
+    s value:
+        None.
+        sequence of –1 or positive integers.
+        sequence containing other integers.          [error]
+    dim type:
+        Sequence[int] | None.
+    dim shape:
+        1-D.
+    dim value:
+        None.
+        sequence of valid dimensions.                [property ValidDim]
+        sequence containing invalid dimensions.       [error]
+    norm type:
+        str | None.
+    norm shape:
+        scalar.
+    norm value:
+        "backward".
+        "forward".
+        "ortho".
+        other string.                                [error]

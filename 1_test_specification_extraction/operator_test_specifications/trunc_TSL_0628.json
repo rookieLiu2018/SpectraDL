@@ -1,0 +1,39 @@
+### Operator name: trunc
+### Description: Returns a new tensor with the truncated integer values of the elements of the input tensor.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+Input dtype:
+    uint8.           [if Torch || Paddle]
+    int8.            [if Torch || Paddle]
+    int16.           [if Torch || Paddle]
+    int32.           [if Torch || MS || Paddle]
+    int64.           [if Torch || MS || Paddle]
+    float16.         [if Torch || MS]
+    float32.         [if Torch || MS || Paddle]
+    float64.         [if Torch || MS || Paddle]
+    bfloat16.        [if Torch || MS]
+    complex32.       [if Torch || MS]  [property Complex]
+    complex64.       [if Torch || MS]  [property Complex]
+    complex128.      [if Torch || MS]  [property Complex]
+
+Input shape:
+    scalar.          [property Scalar]
+    1-D tensor.      [property Vector]
+    tensor rank ≥ 2. [property HighDim]
+
+Input value:
+    finite real numbers.
+    Inf.
+    NaN.
+    finite complex numbers.                      [if Complex]
+    complex numbers containing Inf only.         [if Complex]
+    complex numbers containing NaN only.         [if Complex]
+    complex numbers containing both Inf and NaN. [if Complex]

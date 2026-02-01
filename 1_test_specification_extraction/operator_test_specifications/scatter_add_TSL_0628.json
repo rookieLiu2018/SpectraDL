@@ -1,0 +1,79 @@
+### Operator name: scatter_add
+### Description: Out-of-place scatter-add operation that adds values from a source/updates tensor into an input tensor at specified indices, returning a new tensor. Corresponds to torch.scatter_add, tf.tensor_scatter_nd_add, mindspore.tensor_scatter_elements(reduction='add'), and paddle.put_along_axis(reduce='add').
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+Input dtype:
+    uint8.            [if Torch || Paddle]
+    int8.             [if Torch]
+    int16.            [if Torch]
+    int32.            [if Torch || TF || MS || Paddle]
+    int64.            [if Torch || TF || MS || Paddle]
+    float16.          [if Torch || TF || MS || Paddle]
+    float32.          [if Torch || TF || MS || Paddle]
+    float64.          [if Torch || TF || MS || Paddle]
+    bfloat16.         [if Torch || TF || Paddle]
+    complex64.        [if Torch || TF]  [property Complex]
+    complex128.       [if Torch || TF]  [property Complex]
+
+Input shape:
+    scalar.               [error]
+    1-D Tensor.           [property Rank1]
+    tensor rank ≥ 2.      [property RankGe2]
+    incompatible shape.   [error]
+
+Input value:
+    finite real numbers.
+    Inf.
+    NaN.
+    finite complex numbers.                       [if Complex]
+    complex numbers containing Inf only.          [if Complex]
+    complex numbers containing NaN only.          [if Complex]
+    complex numbers containing both Inf and NaN.  [if Complex]
+
+Indices dtype:
+    int32.            [if Torch || TF || MS || Paddle]
+    int64.            [if Torch || TF || MS || Paddle]
+
+Indices shape:
+    n-D Tensor.       [property ND]
+    incompatible shape.  [error]
+
+Indices value:
+    valid in-bound indices.           [property InRange]
+    out-of-bound indices.             [error]
+
+Updates dtype:
+    uint8.            [if Torch || Paddle]
+    int8.             [if Torch]
+    int16.            [if Torch]
+    int32.            [if Torch || TF || MS || Paddle]
+    int64.            [if Torch || TF || MS || Paddle]
+    float16.          [if Torch || TF || MS || Paddle]
+    float32.          [if Torch || TF || MS || Paddle]
+    float64.          [if Torch || TF || MS || Paddle]
+    bfloat16.         [if Torch || TF || Paddle]
+    complex64.        [if Torch || TF]  [property Complex]
+    complex128.       [if Torch || TF]  [property Complex]
+
+Updates shape:
+    same as indices shape.            [property MatchesIndices]
+    incompatible shape.               [error]
+
+Updates value:
+    finite real numbers.
+    Inf.
+    NaN.
+    finite complex numbers.                       [if Complex]
+    complex numbers containing Inf only.          [if Complex]
+    complex numbers containing NaN only.          [if Complex]
+    complex numbers containing both Inf and NaN.  [if Complex]

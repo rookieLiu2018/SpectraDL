@@ -1,0 +1,63 @@
+### Operator name: bmm
+### Description: Performs a batch matrix-matrix product of matrices stored in two input tensors.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    input shape:
+        3-D tensor.           [if Torch || Paddle || MS]
+        n-D tensor (n > 3).   [if MS]
+        incompatible shape.   [error]
+    input dtype:
+        uint8.                [property Unsigned]
+        int8.
+        int16.
+        int32.
+        int64.
+        float16.
+        float32.
+        float64.
+        bfloat16.
+        complex32.            [property Complex]
+        complex64.            [property Complex]
+        complex128.           [property Complex]
+    input value:
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.                 [property Complex]
+        complex numbers containing Inf.         [property Complex]
+        complex numbers containing NaN.         [property Complex]
+        complex numbers containing both Inf and NaN. [property Complex]
+    mat2 shape:
+        3-D tensor.           [if Torch || Paddle || MS]
+        n-D tensor (n > 3).   [if MS]
+        incompatible shape.   [error]
+    mat2 dtype:
+        uint8.                [property Unsigned]
+        int8.
+        int16.
+        int32.
+        int64.
+        float16.
+        float32.
+        float64.
+        bfloat16.
+        complex32.            [property Complex]
+        complex64.            [property Complex]
+        complex128.           [property Complex]
+    mat2 value:
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.                 [property Complex]
+        complex numbers containing Inf.         [property Complex]
+        complex numbers containing NaN.         [property Complex]
+        complex numbers containing both Inf and NaN. [property Complex]

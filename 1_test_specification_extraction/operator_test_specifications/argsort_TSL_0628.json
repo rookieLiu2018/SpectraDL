@@ -1,0 +1,54 @@
+### Operator name: argsort
+### Description: Returns the indices that would sort a tensor along a specified dimension in ascending or descending order. Parameter names and options differ: torch uses dim, descending, stable; tensorflow uses axis, direction, stable; paddle uses axis, descending, stable; mindspore uses axis and descending.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    Input dtype:
+        uint8.           [if Torch || TF || MS || Paddle]
+        int8.            [if Torch || TF || MS]
+        int16.           [if Torch || TF || MS || Paddle]
+        int32.           [if Torch || TF || MS || Paddle]
+        int64.           [if Torch || TF || MS || Paddle]
+        float16.         [if Torch || TF || MS || Paddle]
+        float32.         [if Torch || TF || MS || Paddle]
+        float64.         [if Torch || TF || MS || Paddle]
+        bfloat16.        [if Torch || TF || MS || Paddle]
+    Input shape:
+        1-D tensor.
+        n-D tensor (n ≥ 2).
+        scalar.          [error]
+    Input value:
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.             [if Torch]
+        complex numbers containing Inf only. [if Torch]
+        complex numbers containing NaN only. [if Torch]
+        complex numbers containing both Inf and NaN. [if Torch]
+    Axis type:
+        int.
+    Axis shape:
+        scalar.
+        non-scalar.      [error]
+    Axis value:
+        any integer within [−rank(input), rank(input)).  
+        integer outside [−rank(input), rank(input)).  [error]
+    Descending type:
+        bool.            [if Torch || MS || Paddle]
+        string.          [if TF]
+    Descending shape:
+        scalar.
+    Descending value:
+        True.            [if Torch || MS || Paddle]
+        False.           [if Torch || MS || Paddle]
+        'ASCENDING'.     [if TF]
+        'DESCENDING'.    [if TF]
+        invalid string.  [error]

@@ -1,0 +1,41 @@
+### Operator name: atleast_1d  
+### Description: Ensures inputs have at least one dimension by converting scalars to 1-D tensors; inputs with one or more dimensions are returned unchanged. Accepts a tensor or sequence of tensors and returns a tensor or sequence of tensors respectively.
+
+Environments:  
+    Framework:  
+        torch.           [property Torch]  
+        tensorflow.      [property TF]  
+        mindspore.       [property MS]  
+        paddle.          [property Paddle]  
+    Device:  
+        CPU.             [property CPU]  
+        GPU.             [property GPU]  
+
+Parameters:  
+Input dtype:  
+    bool.            [if Torch || TF || MS || Paddle]  
+    uint8.           [if Torch || TF || MS || Paddle]  
+    int8.            [if Torch || TF || MS || Paddle]  
+    int16.           [if Torch || TF || MS || Paddle]  
+    int32.           [if Torch || TF || MS || Paddle]  
+    int64.           [if Torch || TF || MS || Paddle]  
+    bfloat16.        [if Torch || TF || MS || Paddle]  
+    float16.         [if Torch || TF || MS || Paddle]  
+    float32.         [if Torch || TF || MS || Paddle]  
+    float64.         [if Torch || TF || MS || Paddle]  
+    complex64.       [if Torch || TF || MS || Paddle]  [property Complex]  
+    complex128.      [if Torch || TF || MS || Paddle]  [property Complex]  
+
+Input shape:  
+    scalar.          [property Scalar]  
+    1-D tensor.      [property Vector]  
+    tensor rank ≥ 2. [property HighDim]  
+
+Input value:  
+    finite real numbers.  
+    Inf.  
+    NaN.  
+    finite complex numbers.                       [if Complex]  
+    complex numbers containing Inf only.          [if Complex]  
+    complex numbers containing NaN only.          [if Complex]  
+    complex numbers containing both Inf and NaN.  [if Complex]  

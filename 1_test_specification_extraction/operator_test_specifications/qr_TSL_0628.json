@@ -1,0 +1,46 @@
+### Operator name: qr
+### Description: Computes the QR decomposition of a matrix or batches of matrices with options for reduced, complete, and R-only modes. TensorFlow uses `full_matrices` to select complete vs reduced and does not support R-only; PyTorch and Paddle support `mode='r'` to return R only (with Q empty).
+
+Environments:
+    Framework:
+        torch.         [property Torch]
+        tensorflow.    [property TF]
+        paddle.        [property Paddle]
+    Device:
+        CPU.           [property CPU]
+        GPU.           [property GPU]
+
+Parameters:
+    A shape:
+        n-D tensor with inner-most 2 dims forming [M, N] matrices, rank ≥ 2.  [property BatchMatrix]
+        incompatible shape.                                                   [error]
+    A dtype:
+        float32.        [if Torch || TF || Paddle]
+        float64.        [if Torch || TF || Paddle]
+        float16.        [if TF]
+        complex64.      [if Torch || TF || Paddle]  [property Complex]
+        complex128.     [if Torch || TF || Paddle]  [property Complex]
+    A value:
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.                       [if Complex]
+        complex numbers containing Inf only.          [if Complex]
+        complex numbers containing NaN only.          [if Complex]
+        complex numbers containing both Inf and NaN.  [if Complex]
+    mode type:
+        str.
+    mode shape:
+        scalar.
+    mode value:
+        'reduced'.     [if Torch || TF || Paddle]
+        'complete'.    [if Torch || TF || Paddle]
+        'r'.           [if Torch || Paddle]
+    name type:
+        str.           [if Torch || TF || Paddle]
+        None.          [if Torch || TF || Paddle]
+    name shape:
+        scalar.
+    name value:
+        any string.
+        None.

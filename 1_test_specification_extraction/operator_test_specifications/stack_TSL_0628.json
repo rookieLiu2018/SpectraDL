@@ -1,0 +1,47 @@
+### Operator name: stack
+### Description: Concatenates a sequence of tensors along a new dimension, inserting a specified axis to form a tensor of rank one higher.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    tensors dtype:
+        uint8.           [if Torch || MS]
+        int8.            [if Torch || MS]
+        int16.           [if Torch || MS]
+        int32.           [if Torch || MS || Paddle]
+        int64.           [if Torch || MS || Paddle]
+        float16.         [if Torch || TF || MS]
+        float32.         [if Torch || TF || MS || Paddle]
+        float64.         [if Torch || TF || MS || Paddle]
+        bfloat16.        [if Torch || TF || MS]
+        complex32.       [if Torch || MS]                       [property Complex]
+        complex64.       [if Torch || TF || MS]                 [property Complex]
+        complex128.      [if Torch || TF || MS]                 [property Complex]
+    tensors shape:
+        any n-D shape.   [property ND]
+        mismatched shapes.  [error]
+    tensors value:
+        finite real numbers.
+        real containing Inf.
+        real containing NaN.
+        real containing both Inf and NaN.
+        finite complex numbers.                      [if Complex]
+        complex containing Inf.                      [if Complex]
+        complex containing NaN.                      [if Complex]
+        complex containing both Inf and NaN.         [if Complex]
+    axis type:
+        int.
+    axis shape:
+        scalar.
+    axis value:
+        in [-(R+1), R+1).  # valid range based on input rank
+        < -(R+1).          [error]
+        ≥ R+1.             [error]
+        non-integer.       [error]

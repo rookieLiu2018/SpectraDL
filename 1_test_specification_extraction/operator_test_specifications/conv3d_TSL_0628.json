@@ -1,0 +1,107 @@
+### Operator name: conv3d
+### Description: Applies a 3D convolution over input tensors with configurable stride, padding, dilation, groups and optional bias; supports real and complex data types across PyTorch, TensorFlow, MindSpore, and Paddle frameworks.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    input shape:
+        5-D tensor.                          [property Tensor]
+        incompatible shape.                  [error]
+    input dtype:
+        uint8.
+        int8.
+        int16.
+        int32.
+        int64.
+        float16.
+        float32.
+        float64.
+        bfloat16.
+        complex32.                           [property Complex]
+        complex64.                           [property Complex]
+        complex128.                          [property Complex]
+    input value:
+        any finite real number.
+        Inf.
+        NaN.
+        any finite complex number.           [if Complex]
+        complex number containing Inf only.  [if Complex]
+        complex number containing NaN only.  [if Complex]
+        complex number containing both Inf and NaN.  [if Complex]
+
+    weight shape:
+        5-D tensor.                          [property Tensor]
+        incompatible shape.                  [error]
+    weight dtype:
+        same as input.
+    weight value:
+        any finite real number.
+        Inf.
+        NaN.
+        any finite complex number.           [if Complex]
+        complex number containing Inf only.  [if Complex]
+        complex number containing NaN only.  [if Complex]
+        complex number containing both Inf and NaN.  [if Complex]
+
+    bias shape:
+        1-D tensor.                          [property Vector]
+        incompatible shape.                  [error]
+    bias dtype:
+        same as input.
+    bias value:
+        any finite real number.
+        Inf.
+        NaN.
+        any finite complex number.           [if Complex]
+        complex number containing Inf only.  [if Complex]
+        complex number containing NaN only.  [if Complex]
+        complex number containing both Inf and NaN.  [if Complex]
+
+    stride type:
+        int.
+        tuple of three ints.
+        list of three ints.
+    stride shape:
+        scalar.
+        tuple of length 3.
+        list of length 3.
+    stride value:
+        each element ≥ 1.
+
+    padding type:
+        string.
+        int.
+        tuple of three ints.
+        list of three ints.
+    padding shape:
+        scalar.
+        tuple of length 3.
+        list of length 3.
+    padding value:
+        "valid".
+        "same".
+        integer ≥ 0.
+        each element ≥ 0.
+
+    dilation type:
+        int.
+        tuple of three ints.
+        list of three ints.
+    dilation shape:
+        scalar.
+        tuple of length 3.
+        list of length 3.
+    dilation value:
+        each element ≥ 1.
+
+    groups type:
+        int.
+    groups value:
+        ≥ 1.

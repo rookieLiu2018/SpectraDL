@@ -1,0 +1,99 @@
+### Operator name: nll_loss
+### Description: Computes the negative log likelihood loss between input log-probabilities and target classes, with optional weighting and configurable reduction.
+
+Environments:
+    Framework:
+        torch.      [property Torch]
+        mindspore.  [property MS]
+        paddle.     [property Paddle]
+    Device:
+        CPU.        [property CPU]
+        GPU.        [property GPU]
+
+Parameters:
+    Input shape:
+        (N, C) where C = number of classes.                                                [property 2D]
+        (N, C, d1, d2, …, dK) where K ≥ 1.                                                  [property ND]
+        other shapes.                                                                      [error]
+    Input dtype:
+        uint8.        [if Torch]
+        int8.         [if Torch]
+        int16.        [if Torch]
+        int32.        [if Torch]
+        int64.        [if Torch]
+        float16.      [if Torch || MS]
+        float32.      [if Torch || MS || Paddle]
+        float64.      [if Torch || Paddle]
+        bfloat16.     [if Torch]
+        complex32.    [if Torch]  [property Complex]
+        complex64.    [if Torch]  [property Complex]
+        complex128.   [if Torch]  [property Complex]
+    Input value:
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.                                [if Complex]
+        complex numbers containing Inf.                        [if Complex]
+        complex numbers containing NaN.                        [if Complex]
+
+    Target shape:
+        1-D tensor.                                                                        [property Vector]
+        N-D tensor with rank ≥ 2.                                                         [property ND]
+        other shapes.                                                                      [error]
+    Target dtype:
+        uint8.        [if Torch]
+        int8.         [if Torch]
+        int16.        [if Torch]
+        int32.        [if Torch || MS]
+        int64.        [if Torch || Paddle]
+        float16.      [if Torch]
+        float32.      [if Torch]
+        float64.      [if Torch]
+        bfloat16.     [if Torch]
+        complex32.    [if Torch]  [property Complex]
+        complex64.    [if Torch]  [property Complex]
+        complex128.   [if Torch]  [property Complex]
+    Target value:
+        integer in [0, C-1].                                                               [property InDomain]
+        integer < 0.                                                                      [error]
+        integer ≥ C.                                                                      [error]
+
+    Weight shape:
+        1-D tensor of size C.                                                             [property Vector]
+        other shapes.                                                                      [error]
+    Weight dtype:
+        uint8.        [if Torch]
+        int8.         [if Torch]
+        int16.        [if Torch]
+        int32.        [if Torch]
+        int64.        [if Torch]
+        float16.      [if Torch || MS]
+        float32.      [if Torch || MS || Paddle]
+        float64.      [if Torch || Paddle]
+        bfloat16.     [if Torch]
+        complex32.    [if Torch]  [property Complex]
+        complex64.    [if Torch]  [property Complex]
+        complex128.   [if Torch]  [property Complex]
+    Weight value:
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.                                [if Complex]
+        complex numbers containing Inf.                        [if Complex]
+        complex numbers containing NaN.                        [if Complex]
+
+    ignore_index type:
+        int.                                                                              [property Int]
+    ignore_index shape:
+        scalar.                                                                           [property Scalar]
+    ignore_index value:
+        any integer.
+
+    reduction type:
+        str.
+    reduction shape:
+        scalar.
+    reduction value:
+        'none'.
+        'mean'.
+        'sum'.

@@ -1,0 +1,63 @@
+### Operator name: bucketize
+### Description: Returns the indices of the buckets to which each value in the input belongs, where boundaries define bucket edges. Supports N-D tensors and scalar inputs. The right flag controls whether intervals are closed on the right or left. PyTorch and Paddle allow specifying output dtype via the out_int32 flag (default int64); MindSpore always outputs int32.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    input shape:
+        scalar.          [if Torch]
+        n-D tensor.
+    input dtype:
+        uint8.           [if Torch || MS]
+        int8.            [if Torch || MS]
+        int16.           [if Torch || MS]
+        int32.           [if Torch || MS || Paddle]
+        int64.           [if Torch || MS || Paddle]
+        float16.         [if Torch || MS]
+        float32.         [if Torch || MS || Paddle]
+        float64.         [if Torch || MS || Paddle]
+        bfloat16.        [if Torch || MS]
+        complex32.       [if Torch || MS]  [property Complex]
+        complex64.       [if Torch || MS]  [property Complex]
+        complex128.      [if Torch || MS]  [property Complex]
+    input value:
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.                     [if Complex]
+        complex numbers containing Inf only.         [if Complex]
+        complex numbers containing NaN only.         [if Complex]
+        complex numbers containing both Inf and NaN. [if Complex]
+    boundaries shape:
+        1-D tensor.      [if Torch || Paddle]
+        list.            [if MS]
+    boundaries dtype:
+        uint8.           [if Torch || MS]
+        int8.            [if Torch || MS]
+        int16.           [if Torch || MS]
+        int32.           [if Torch || MS || Paddle]
+        int64.           [if Torch || MS || Paddle]
+        float16.         [if Torch || MS]
+        float32.         [if Torch || MS || Paddle]
+        float64.         [if Torch || MS || Paddle]
+        bfloat16.        [if Torch || MS]
+        complex32.       [if Torch || MS]  [property Complex]
+        complex64.       [if Torch || MS]  [property Complex]
+        complex128.      [if Torch || MS]  [property Complex]
+    boundaries value:
+        strictly increasing sequence of finite real numbers.
+        non-increasing sequence.  [error]
+        Inf.
+        NaN.
+    right type:
+        bool.
+    right value:
+        False.
+        True.

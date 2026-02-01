@@ -1,0 +1,27 @@
+### Operator name: eigvals
+### Description: Computes the eigenvalues of a square matrix or batches of square matrices.
+
+Environments:
+    Framework:
+        torch.          [property Torch]
+        tensorflow.     [property TF]
+        mindspore.      [property MS]
+        paddle.         [property Paddle]
+    Device:
+        CPU.            [property CPU]
+        GPU.            [property GPU]
+
+Parameters:
+    Input shape:
+        (*, N, N).              [property Square]
+        any other shape.        [error]
+    Input dtype:
+        float32.
+        float64.
+        complex64.              [property Complex]
+        complex128.             [property Complex]
+    Input value:
+        finite real numbers.
+        finite complex numbers. [if Complex]
+        Inf.
+        NaN.

@@ -1,0 +1,71 @@
+### Operator name: grid_sample
+### Description: Computes sampling on input tensor using flow-field grid for spatial (4-D) or volumetric (5-D) inputs, supporting nearest and bilinear interpolation in all frameworks, bicubic interpolation only in PyTorch (4-D), data types float32 and float64 in MindSpore and Paddle versus broad dtype support in PyTorch, padding modes zeros, border, reflection, and optional align_corners.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    input shape:
+        4-D tensor.         [property SpatialCase]
+        5-D tensor.         [property VolumetricCase]
+        incompatible shape. [error]
+    input dtype:
+        uint8.             [if Torch]
+        int8.              [if Torch]
+        int16.             [if Torch]
+        int32.             [if Torch]
+        int64.             [if Torch]
+        float16.           [if Torch]
+        float32.           [if Torch || MS || Paddle]
+        float64.           [if Torch || MS || Paddle]
+        bfloat16.          [if Torch]
+        complex32.         [if Torch] [property Complex]
+        complex64.         [if Torch] [property Complex]
+        complex128.        [if Torch] [property Complex]
+    input value:
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.                      [if Complex]
+        complex numbers containing Inf.              [if Complex]
+        complex numbers containing NaN.              [if Complex]
+        complex numbers containing both Inf and NaN. [if Complex]
+    grid shape:
+        4-D tensor.         [property SpatialCase]
+        5-D tensor.         [property VolumetricCase]
+        incompatible shape. [error]
+    grid dtype:
+        same as input dtype.
+    grid value:
+        finite real within [-1, 1].
+        finite real less than -1.
+        finite real greater than 1.
+        Inf.
+        NaN.                                       [property NaNInterpretedAsMinusOne]
+        finite complex numbers.                   [if Complex]
+        complex numbers containing Inf.           [if Complex]
+        complex numbers containing NaN.           [if Complex]
+        complex numbers containing both Inf and NaN. [if Complex]
+    mode type:
+        str.
+    mode value:
+        'bilinear'.
+        'nearest'.
+        'bicubic'.         [if Torch && SpatialCase] [else] [error]
+    padding_mode type:
+        str.
+    padding_mode value:
+        'zeros'.
+        'border'.
+        'reflection'.
+    align_corners type:
+        bool.
+    align_corners value:
+        True.
+        False.

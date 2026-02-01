@@ -1,0 +1,51 @@
+### Operator name: eye  
+### Description: Constructs a 2-D identity matrix (or a batch of matrices in TensorFlow) with ones on the diagonal and zeros elsewhere, allowing specification of number of rows, number of columns (defaulting to rows), and element dtype.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    num_rows type:
+        int.  
+    num_rows shape:
+        scalar.
+    num_rows value:
+        integer ≥ 0.
+        negative integer.        [error]
+
+    num_columns type:
+        int.  
+    num_columns shape:
+        scalar.
+    num_columns value:
+        integer ≥ 0.
+        negative integer.        [error]
+
+    dtype type:
+        torch.dtype.      [if Torch]
+        tf.DType.         [if TF]
+        mindspore.dtype.  [if MS]
+        numpy.dtype.      [if Paddle]
+        str.              [if Paddle]
+    dtype shape:
+        scalar.
+    dtype value:
+        uint8.            [if Torch || TF || MS]
+        int8.             [if Torch || TF || MS]
+        int16.            [if Torch || TF || MS]
+        int32.            [if Torch || TF || MS || Paddle]
+        int64.            [if Torch || TF || MS || Paddle]
+        float16.          [if Torch || TF || MS || Paddle]
+        float32.          [if Torch || TF || MS || Paddle]
+        float64.          [if Torch || TF || MS || Paddle]
+        bfloat16.         [if Torch || TF || MS]
+        complex32.        [if Torch || TF || MS]  [property Complex]
+        complex64.        [if Torch || TF || MS || Paddle]  [property Complex]
+        complex128.       [if Torch || TF || MS || Paddle]  [property Complex]

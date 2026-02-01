@@ -1,0 +1,31 @@
+### Operator name: det
+### Description: Computes the determinant of square matrices or batches of square matrices.
+
+Environments:
+    Framework:
+        torch.         [property Torch]
+        tensorflow.    [property TF]
+        paddle.        [property Paddle]
+    Device:
+        CPU.           [property CPU]
+        GPU.           [property GPU]
+
+Parameters:
+Input shape:
+    2-D square matrix (n, n).                              [property Matrix].
+    n-D tensor with n ≥ 3 and last two dimensions equal.   [property BatchMatrix].
+    other shapes.                                          [error].
+Input dtype:
+    float32.                                               [if Torch || TF || Paddle].
+    float64.                                               [if Torch || TF || Paddle].
+    float16.                                               [if TF || Paddle].
+    complex64.                                             [if Torch || TF || Paddle]  [property Complex].
+    complex128.                                            [if Torch || TF || Paddle]  [property Complex].
+Input value:
+    finite real numbers.                                   .
+    Inf.                                                   .
+    NaN.                                                   .
+    finite complex numbers.                                [if Complex].
+    complex numbers containing Inf.                        [if Complex].
+    complex numbers containing NaN.                        [if Complex].
+    complex numbers containing both Inf and NaN.           [if Complex].

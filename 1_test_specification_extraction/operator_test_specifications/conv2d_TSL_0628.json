@@ -1,0 +1,98 @@
+### Operator name: conv2d
+### Description: Applies a 2D convolution over input tensors with configurable stride, padding, and dilation, supporting both numeric and string padding modes, multiple data formats, and complex data types (where available).
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    input shape:
+            4-D tensor.                      [if Torch||MS||Paddle]
+            tensor rank ≥ 4.                 [if TF]
+            incompatible shape.              [error]
+    input dtype:
+            uint8.                           [if Torch||MS]
+            int8.                            [if Torch||MS]
+            int16.                           [if Torch||MS]
+            int32.                           [if Torch||MS]
+            int64.                           [if Torch||MS]
+            bfloat16.                        [if Torch||TF||MS]
+            float16.                         [if Torch||TF||MS||Paddle]
+            float32.                         [if Torch||TF||MS||Paddle]
+            float64.                         [if Torch||TF||MS||Paddle]
+            complex32.                       [if Torch||MS] [property Complex]
+            complex64.                       [if Torch||MS] [property Complex]
+            complex128.                      [if Torch||MS] [property Complex]
+    input value:
+            any finite number.
+            Inf.
+            NaN.
+            finite complex numbers.          [if Complex]
+            complex numbers containing Inf.  [if Complex]
+            complex numbers containing NaN.  [if Complex]
+
+    weight shape:
+            4-D tensor.                      [if Torch||TF||MS||Paddle]
+            incompatible shape.              [error]
+    weight dtype:
+            uint8.                           [if Torch||MS]
+            int8.                            [if Torch||MS]
+            int16.                           [if Torch||MS]
+            int32.                           [if Torch||MS]
+            int64.                           [if Torch||MS]
+            bfloat16.                        [if Torch||TF||MS]
+            float16.                         [if Torch||TF||MS||Paddle]
+            float32.                         [if Torch||TF||MS||Paddle]
+            float64.                         [if Torch||TF||MS||Paddle]
+            complex32.                       [if Torch||MS]
+            complex64.                       [if Torch||MS]
+            complex128.                      [if Torch||MS]
+    weight value:
+            any finite number.
+            Inf.
+            NaN.
+            finite complex numbers.          [if Complex]
+            complex numbers containing Inf.  [if Complex]
+            complex numbers containing NaN.  [if Complex]
+
+    stride type:
+            int.                             
+            list of ints.                    [property TF||Paddle]
+            tuple of ints.                   [property Torch||MS||Paddle]
+    stride shape:
+            scalar.                          [property Torch||TF||MS||Paddle]
+            1-D tensor length 2.            [property Torch||MS||Paddle]
+            1-D tensor length 4.            [property TF]
+    stride value:
+            positive integers.               [property Torch||TF||MS||Paddle]
+
+    padding type:
+            int.                             
+            tuple of ints.                   [property Torch||MS||Paddle]
+            list of ints.                    [property TF||Paddle]
+            string.                          [property Torch||TF||Paddle]
+    padding shape:
+            scalar.                          [property Torch||TF||MS||Paddle]
+            1-D tensor length 2.            [property Torch||MS||Paddle]
+            1-D tensor length 4.            [property TF||Paddle]
+    padding value:
+            ≥ 0.                              [property Torch||TF||MS||Paddle]
+            'valid'.                         [property Torch||TF||Paddle]
+            'same'.                          [property Torch||TF||Paddle]
+
+    dilation type:
+            int.                             
+            list of ints.                    [property TF||Paddle]
+            tuple of ints.                   [property Torch||MS||Paddle]
+    dilation shape:
+            scalar.                          [property Torch||TF||MS||Paddle]
+            1-D tensor length 2.            [property Torch||MS||Paddle]
+            1-D tensor length 4.            [property TF]
+    dilation value:
+            integers ≥ 1.                    [property Torch||TF||MS||Paddle]

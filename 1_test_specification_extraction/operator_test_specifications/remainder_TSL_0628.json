@@ -1,0 +1,52 @@
+### Operator name: remainder
+### Description: Computes element-wise Python-style remainder (modulus) of dividend and divisor with floor-division semantics, supporting broadcasting and type promotion for integer and floating inputs (boolean scalars in MindSpore); complex inputs are not supported.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    Input shape:
+        empty.               [property Empty]
+        1-D tensor.          [property Vector]
+        tensor rank ≥ 2.     [property HighDim]
+        incompatible shape.  [error]
+    Input dtype:
+        uint8.               [if Torch || TF || MS]
+        int8.                [if Torch || TF || MS]
+        int16.               [if Torch || TF || MS]
+        int32.               [if Torch || TF || MS || Paddle]
+        int64.               [if Torch || TF || MS || Paddle]
+        float16.             [if Torch || TF || MS || Paddle]
+        float32.             [if Torch || TF || MS || Paddle]
+        float64.             [if Torch || TF || MS || Paddle]
+        bfloat16.            [if Torch || TF || MS || Paddle]
+    Input value:
+        finite real.
+        Inf.
+        NaN.
+    Other shape:
+        empty.               [property Empty]
+        1-D tensor.          [property Vector]
+        tensor rank ≥ 2.     [property HighDim]
+        incompatible shape.  [error]
+    Other dtype:
+        uint8.               [if Torch || TF || MS]
+        int8.                [if Torch || TF || MS]
+        int16.               [if Torch || TF || MS]
+        int32.               [if Torch || TF || MS || Paddle]
+        int64.               [if Torch || TF || MS || Paddle]
+        float16.             [if Torch || TF || MS || Paddle]
+        float32.             [if Torch || TF || MS || Paddle]
+        float64.             [if Torch || TF || MS || Paddle]
+        bfloat16.            [if Torch || TF || MS || Paddle]
+    Other value:
+        zero.                [error]
+        finite non-zero real.
+        Inf.
+        NaN.

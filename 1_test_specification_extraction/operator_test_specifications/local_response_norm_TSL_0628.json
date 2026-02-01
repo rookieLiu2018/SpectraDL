@@ -1,0 +1,51 @@
+### Operator name: local_response_norm
+### Description: Applies local response normalization over an input tensor, normalizing across channels (2nd dimension in PyTorch/Paddle) or along the last dimension for 4-D tensors in TensorFlow.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+Input shape:
+    3-D tensor.                           [if Torch || Paddle]
+    4-D tensor.                           [if Torch || TF || Paddle]
+    5-D tensor.                           [if Torch || Paddle]
+    n-D tensor.                           [if Torch]
+    incompatible shape.                   [error]
+Input dtype:
+    uint8.                                [if Torch]
+    int8.                                 [if Torch]
+    int16.                                [if Torch]
+    int32.                                [if Torch]
+    int64.                                [if Torch]
+    bfloat16.                             [if Torch || TF]
+    float16.                              [if Torch || TF || Paddle]
+    float32.                              [if Torch || TF || Paddle]
+    float64.                              [if Torch]
+    complex32.                            [if Torch]  [property Complex]
+    complex64.                            [if Torch]  [property Complex]
+    complex128.                           [if Torch]  [property Complex]
+Input value:
+    finite real numbers.                 
+    Inf.                                  
+    NaN.                                  
+    finite complex numbers.              [if Complex]
+    complex numbers containing Inf only. [if Complex]
+    complex numbers containing NaN only. [if Complex]
+    complex numbers containing both Inf and NaN. [if Complex]
+alpha type:
+    float.                               
+alpha shape:
+    scalar.                              
+alpha value:
+    > 0.                                 
+beta type:
+    float.                               
+beta shape:
+    scalar.                              
+beta value:
+    > 0.                                 

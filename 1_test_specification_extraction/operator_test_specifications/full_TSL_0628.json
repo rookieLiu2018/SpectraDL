@@ -1,0 +1,34 @@
+### Operator name: full
+### Description: Creates a tensor of specified shape filled with a given scalar value. The output dtype is inferred from the fill value or can be explicitly specified.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    shape type:
+        tuple of int.    [if Torch || MS || Paddle]
+        list of int.     [if Torch || MS || Paddle]
+        Tensor.          [if Paddle]
+    shape shape:
+        1-D sequence.
+    shape value:
+        non-negative integer.
+        negative integer. [error]
+        non-integer.      [error]
+    fill_value type:
+        integer.
+        float.
+        Tensor.          [if Paddle]
+    fill_value shape:
+        scalar.
+    fill_value value:
+        finite number.
+        NaN.
+        Inf.
+        non-numeric.      [error]

@@ -1,0 +1,71 @@
+### Operator name: xlogy
+### Description: Computes input * log(other) element-wise, returning 0 when input is zero and NaN when other is NaN. Supports tensor-scalar mixing (Torch, MindSpore), tensor-only operations (TensorFlow), broadcasting, and implicit type conversion with dtype promotion.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    input type:
+        Tensor.          [property Tensor]
+        Number.          [if Torch || MS] [property Scalar]
+        bool.            [if MS]            [property Scalar]
+    other type:
+        Tensor.          [property Tensor]
+        Number.          [if Torch || MS] [property Scalar]
+        bool.            [if MS]            [property Scalar]
+    input shape:
+        scalar.                 [if Scalar]
+        any tensor shape.       [if Tensor] [property Broadcastable]
+        incompatible shape.     [error]
+    other shape:
+        scalar.                 [if Scalar]
+        any tensor shape.       [if Tensor] [property Broadcastable]
+        incompatible shape.     [error]
+    input dtype:
+        uint8.           [if Torch]
+        int8.            [if Torch]
+        int16.           [if Torch]
+        int32.           [if Torch]
+        int64.           [if Torch]
+        bfloat16.        [if Torch || TF]
+        float16.         [if Torch || TF || MS]
+        float32.         [if Torch || TF || MS]
+        float64.         [if Torch || TF || MS]
+        complex64.       [if Torch || TF || MS]  [property Complex]
+        complex128.      [if Torch || TF || MS]  [property Complex]
+    other dtype:
+        uint8.           [if Torch]
+        int8.            [if Torch]
+        int16.           [if Torch]
+        int32.           [if Torch]
+        int64.           [if Torch]
+        bfloat16.        [if Torch || TF]
+        float16.         [if Torch || TF || MS]
+        float32.         [if Torch || TF || MS]
+        float64.         [if Torch || TF || MS]
+        complex64.       [if Torch || TF || MS]  [property Complex]
+        complex128.      [if Torch || TF || MS]  [property Complex]
+    input value:
+        0.                         [property Zero]
+        finite non-zero real.      [property Real]
+        Inf.
+        -Inf.
+        NaN.
+        finite complex.            [if Complex]
+        complex with Inf.          [if Complex]
+        complex with NaN.          [if Complex]
+    other value:
+        finite real > 0.
+        finite real = 0.
+        finite real < 0.
+        Inf.
+        NaN.
+        finite complex.            [if Complex]
+        complex with Inf.          [if Complex]
+        complex with NaN.          [if Complex]

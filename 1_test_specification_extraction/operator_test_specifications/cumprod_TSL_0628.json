@@ -1,0 +1,49 @@
+### Operator name: cumprod
+### Description: Returns the cumulative product of input tensor elements along the specified dimension. If a dtype is provided, the input is cast to that dtype before computation to prevent overflow. TensorFlow additionally supports exclusive and reverse modes.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    input shape:
+        empty.                             [property Empty]
+        1-D tensor.                        [property Vector]
+        tensor rank ≥ 2.                   [property HighDim]
+        incompatible shape.                [error]
+    input dtype:
+        uint8.                             [if Torch || TF || MS || Paddle]
+        uint16.                            [if TF]
+        int8.                              [if Torch || TF || MS]
+        int16.                             [if Torch || TF || MS]
+        int32.                             [if Torch || TF || MS || Paddle]
+        int64.                             [if Torch || TF || MS || Paddle]
+        float16.                           [if Torch || TF || MS || Paddle]
+        float32.                           [if Torch || TF || MS || Paddle]
+        float64.                           [if Torch || TF || MS || Paddle]
+        bfloat16.                          [if TF || Paddle]
+        complex32.                         [if Torch]  [property Complex]
+        complex64.                         [if Torch || TF || MS || Paddle]  [property Complex]
+        complex128.                        [if Torch || TF || MS || Paddle]  [property Complex]
+        qint8.                             [if TF || Paddle]
+        quint8.                            [if TF || Paddle]
+        qint32.                            [if TF || Paddle]
+    input value:
+        finite real numbers.
+        Inf.
+        NaN.
+        finite complex numbers.           [if Complex]
+        complex numbers containing Inf only.   [if Complex]
+        complex numbers containing NaN only.   [if Complex]
+        complex numbers containing both Inf and NaN.  [if Complex]
+    dim type:
+        int.
+    dim shape:
+        scalar.
+    dim value:
+        integer in [-rank(input), rank(input)).

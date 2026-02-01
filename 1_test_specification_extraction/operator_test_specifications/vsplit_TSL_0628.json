@@ -1,0 +1,56 @@
+### Operator name: vsplit
+### Description: Splits input tensors of rank ≥2 vertically along axis 0 into multiple sub-tensors based on indices_or_sections.
+
+Environments:
+    Framework:
+        torch.        [property Torch]
+        tensorflow.   [property TF]
+        mindspore.    [property MS]
+        paddle.       [property Paddle]
+    Device:
+        CPU.          [property CPU]
+        GPU.          [property GPU]
+
+Parameters:
+    input shape:
+            2-D tensor.                 [property Matrix]
+            n-D tensor with n ≥ 2.      [property HighDim]
+            incompatible shape.         [error]
+    input dtype:
+            bool.                       [if Paddle]
+            uint8.                      [if Torch || TF || MS || Paddle]
+            int8.                       [if Torch || TF || MS]
+            int16.                      [if Torch || TF || MS]
+            int32.                      [if Torch || TF || MS || Paddle]
+            int64.                      [if Torch || TF || MS || Paddle]
+            float16.                    [if Torch || TF || MS || Paddle]
+            float32.                    [if Torch || TF || MS || Paddle]
+            float64.                    [if Torch || TF || MS || Paddle]
+            bfloat16.                   [if Torch || TF || Paddle]
+            complex32.                  [if Torch || TF || MS]  [property Complex]
+            complex64.                  [if Torch || TF || MS || Paddle]  [property Complex]
+            complex128.                 [if Torch || TF || MS]  [property Complex]
+    input value:
+            any finite real values.
+            Inf.
+            NaN.
+            any finite complex values.                          [if Complex]
+            complex values containing Inf only.                 [if Complex]
+            complex values containing NaN only.                 [if Complex]
+            complex values containing both Inf and NaN.         [if Complex]
+
+    indices_or_sections type:
+            int.                        [property Scalar]
+            list of ints.               [property List]
+            tuple of ints.              [property Tuple]
+    indices_or_sections shape:
+            scalar.                     [property Scalar]
+            1-D list.                   [property Vector]
+            1-D tuple.                  [property Vector]
+    indices_or_sections value:
+            positive integer that evenly divides input.shape[0].
+            integer not dividing input.shape[0].                 [error]
+            list of unique, ascending ints in [0, input.shape[0]].
+            list with duplicates or out-of-range ints.            [error]
+            tuple of unique, ascending ints in [0, input.shape[0]].
+            tuple with duplicates or out-of-range ints.           [error]

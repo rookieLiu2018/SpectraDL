@@ -1,0 +1,47 @@
+### Operator name: pixel_unshuffle
+### Description: Reverses the sub-pixel rearrangement by moving elements from the spatial dimensions into the channel dimension, converting an input tensor of shape (*, C, H×r, W×r) into (*, C×r², H, W), where r is the downscale_factor (called block_size in TensorFlow via tf.nn.space_to_depth).
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    input shape:
+        n-D tensor with shape (*, C, H×downscale_factor, W×downscale_factor).  
+        tensor with rank < 3.                                       [error]
+        tensor whose last two dimensions are not divisible by downscale_factor.  [error]
+    input dtype:
+        uint8.          [if Torch || TF || MS]
+        int8.           [if Torch || TF || MS]
+        int16.          [if Torch || TF || MS]
+        int32.          [if Torch || TF || MS]
+        int64.          [if Torch || TF || MS]
+        float16.        [if Torch || TF || MS]
+        float32.        [if Torch || TF || MS || Paddle]
+        float64.        [if Torch || TF || MS || Paddle]
+        bfloat16.       [if Torch || TF || MS]
+        complex32.      [if Torch || TF || MS]  [property Complex]
+        complex64.      [if Torch || TF || MS]  [property Complex]
+        complex128.     [if Torch || TF || MS]  [property Complex]
+    input value:
+        any numeric value.  
+        NaN.  
+        Inf.  
+        complex numbers.                                  [if Complex]
+        complex numbers containing NaN only.               [if Complex]
+        complex numbers containing Inf only.               [if Complex]
+        complex numbers containing both NaN and Inf.       [if Complex]
+    downscale_factor type:
+        int.
+    downscale_factor shape:
+        scalar.
+    downscale_factor value:
+        integer ≥ 1.  
+        integer < 1.                                         [error]
+        non-integer.                                         [error]

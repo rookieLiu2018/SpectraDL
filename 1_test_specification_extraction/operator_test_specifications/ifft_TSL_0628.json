@@ -1,0 +1,35 @@
+### Operator name: ifft
+### Description: Computes the one-dimensional inverse discrete Fourier transform (IFFT) of complex-valued input tensors, with optional signal length, transform dimension/axis, and normalization modes; PyTorch supports float16 and complex half on CUDA (SM53+) and requires power-of-2 signal lengths.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    input shape:
+        empty.             [error]
+        1-D tensor.        [property Vector]
+        tensor rank ≥ 2.   [property HighDim]
+    input dtype:
+        uint8.             [if Torch]
+        int8.              [if Torch]
+        int16.             [if Torch]
+        int32.             [if Torch]
+        int64.             [if Torch]
+        bfloat16.          [if Torch]
+        float16.           [if Torch]
+        float32.           [if Torch]
+        float64.           [if Torch]
+        complex32.         [if Torch]                               [property Complex]
+        complex64.         [if Torch || TF || Paddle]               [property Complex]
+        complex128.        [if Torch || TF || Paddle]               [property Complex]
+    input value:
+        finite complex numbers.                      [if Complex]
+        complex numbers containing only Inf.         [if Complex]
+        complex numbers containing only NaN.         [if Complex]
+        complex numbers containing both Inf and NaN. [if Complex]

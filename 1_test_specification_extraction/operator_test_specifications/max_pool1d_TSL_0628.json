@@ -1,0 +1,76 @@
+### Operator name: max_pool1d
+### Description: Applies a 1D max pooling over an input signal composed of several input planes with configurable kernel size, stride, and padding parameters; note differences in padding specification across frameworks.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+Input dtype:
+    float32.
+    float64.
+
+Input shape:
+    3-D tensor of shape [N, C, L].
+
+Input value:
+    any real numbers.
+    Inf.
+    NaN.
+
+kernel_size type:
+    int.
+    list of ints.
+    tuple of ints.
+
+kernel_size shape:
+    scalar.
+    1-D length 1.
+    1-D length 3.     [if TF]
+
+kernel_size value:
+    positive integers.
+    non-positive integers.     [error]
+
+stride type:
+    None.             [if Torch]
+    int.
+    list of ints.
+    tuple of ints.
+
+stride shape:
+    scalar.           [if Torch || Paddle]
+    1-D length 1.     [if Torch || TF || Paddle]
+    1-D length 3.     [if TF]
+
+stride value:
+    positive integers.
+    non-positive integers.     [error]
+
+padding type:
+    int.
+    list of ints.
+    tuple of ints.
+    string.
+
+padding shape:
+    scalar.           [if Torch || Paddle]
+    1-D length 1.     [if Torch || TF || Paddle]
+    1-D length 2.     [if Paddle]
+    1-D length 3.     [if TF]
+    list of integer pairs.     [if Paddle || TF]
+
+padding value:
+    non-negative integers ≤ kernel_size/2.     [if Torch]
+    negative or > kernel_size/2.               [error]
+    non-negative integers.                     [if Paddle || TF]
+    negative integers.                         [error]
+    "SAME".                                    [if TF]
+    "VALID".                                   [if TF]
+    'same'.                                    [if Paddle]
+    'valid'.                                   [if Paddle]

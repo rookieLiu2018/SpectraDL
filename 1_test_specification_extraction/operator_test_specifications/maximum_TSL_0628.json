@@ -1,0 +1,62 @@
+### Operator name: maximum
+### Description: Computes element-wise maximum of two input tensors (or tensor and scalar) with broadcasting semantics. If one element is NaN, it is returned. Complex dtypes are unsupported in PyTorch. TensorFlow and Paddle support signed/unsigned integer and floating types; MindSpore additionally supports bool inputs and implicit type conversion, with integer scalar outputs varying between Graph (int32) and PyNative (int64) modes.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+    input dtype:
+        uint8.           [if Torch || TF]
+        int8.            [if Torch || TF]
+        int16.           [if Torch || TF]
+        int32.           [if Torch || TF || MS || Paddle]
+        int64.           [if Torch || TF || MS || Paddle]
+        uint16.          [if TF]
+        uint32.          [if TF]
+        uint64.          [if TF]
+        float16.         [if Torch || TF || MS || Paddle]
+        float32.         [if Torch || TF || MS || Paddle]
+        float64.         [if Torch || TF || MS || Paddle]
+        bfloat16.        [if Torch || TF || Paddle]
+        bool.            [if MS]
+    input shape:
+        scalar.                  [property Scalar]
+        1-D tensor.              [property Vector]
+        tensor rank ≥ 2.         [property HighDim]
+        broadcastable with other. [property Broadcast]
+        incompatible shapes.     [error]
+    input value:
+        finite real numbers.
+        Inf.
+        NaN.
+    other dtype:
+        uint8.           [if Torch || TF]
+        int8.            [if Torch || TF]
+        int16.           [if Torch || TF]
+        int32.           [if Torch || TF || MS || Paddle]
+        int64.           [if Torch || TF || MS || Paddle]
+        uint16.          [if TF]
+        uint32.          [if TF]
+        uint64.          [if TF]
+        float16.         [if Torch || TF || MS || Paddle]
+        float32.         [if Torch || TF || MS || Paddle]
+        float64.         [if Torch || TF || MS || Paddle]
+        bfloat16.        [if Torch || TF || Paddle]
+        bool.            [if MS]
+    other shape:
+        scalar.                  [property Scalar]
+        1-D tensor.              [property Vector]
+        tensor rank ≥ 2.         [property HighDim]
+        broadcastable with input.[property Broadcast]
+        incompatible shapes.     [error]
+    other value:
+        finite real numbers.
+        Inf.
+        NaN.

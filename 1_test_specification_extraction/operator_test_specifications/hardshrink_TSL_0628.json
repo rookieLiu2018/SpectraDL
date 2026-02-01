@@ -1,0 +1,49 @@
+### Operator name: hardshrink
+### Description: Applies the hard shrinkage function element-wise, zeroing inputs with absolute value below or equal to a threshold λ. Supports various dtypes; MindSpore: float16, float32, bfloat16 (Ascend only); Paddle: float32, float64; PyTorch: uint8, int8, int16, int32, int64, float16, float32, float64, bfloat16, complex64, complex128.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+
+Parameters:
+Input dtype:
+    uint8.           [if Torch || Paddle]
+    int8.            [if Torch]
+    int16.           [if Torch]
+    int32.           [if Torch]
+    int64.           [if Torch]
+    bfloat16.        [if Torch || MS]
+    float16.         [if Torch || MS]
+    float32.         [if Torch || MS || Paddle]
+    float64.         [if Torch || Paddle]
+    complex64.       [if Torch]
+    complex128.      [if Torch]
+Input shape:
+    empty.           [property Empty]
+    1-D tensor.      [property Vector]
+    tensor rank ≥ 2. [property HighDim]
+    incompatible shape.  [error]
+Input value:
+    finite real numbers.
+    Inf.
+    -Inf.
+    NaN.
+    finite complex numbers.                   [if Torch]
+    complex numbers containing Inf.           [if Torch]
+    complex numbers containing NaN.           [if Torch]
+    complex numbers containing both Inf and NaN.  [if Torch]
+threshold type:
+    float.
+threshold shape:
+    scalar.
+threshold value:
+    finite real ≥ 0.
+    finite real < 0.     [error]
+    Inf.                  [error]
+    -Inf.                 [error]
+    NaN.                  [error]

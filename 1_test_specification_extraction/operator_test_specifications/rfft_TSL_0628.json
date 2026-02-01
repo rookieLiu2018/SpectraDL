@@ -1,0 +1,24 @@
+### Operator name: rfft
+### Description: Computes the one-dimensional discrete Fourier transform of real-valued input tensors, returning only the nonnegative frequency terms (Hermitian symmetry omitted).
+
+Environments:
+    Framework:
+        torch.         [property Torch]
+        tensorflow.    [property TF]
+        paddle.        [property Paddle]
+    Device:
+        CPU.           [property CPU]
+        GPU.           [property GPU]
+
+Parameters:
+Input dtype:
+    float16.        [if Torch]
+    float32.        [if Torch || TF || Paddle]
+    float64.        [if Torch || TF || Paddle]
+Input shape:
+    1-D tensor.     [property Vector]
+    n-D tensor.     [property HighDim]
+Input value:
+    finite real numbers.
+    Inf.
+    NaN.

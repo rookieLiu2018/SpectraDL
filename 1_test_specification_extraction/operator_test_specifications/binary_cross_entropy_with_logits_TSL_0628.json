@@ -1,0 +1,69 @@
+### Operator name: binary_cross_entropy_with_logits
+### Description: Computes the element-wise binary cross entropy loss by applying a sigmoid to logits and comparing against labels.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+    Logits shape:
+        empty.                              [property Scalar]
+        1-D tensor.                         [property Vector]
+        tensor rank ≥2.                     [property HighDim]
+        incompatible shape.                 [error]
+    Logits dtype:
+        uint8.                              [if Torch]
+        int8.                               [if Torch]
+        int16.                              [if Torch]
+        int32.                              [if Torch]
+        int64.                              [if Torch]
+        float16.                            [if Torch || MS || TF]
+        bfloat16.                           [if Torch || MS || TF]
+        float32.                            [if Torch || MS || TF || Paddle]
+        float64.                            [if Torch || MS || TF || Paddle]
+        complex32.                          [if Torch]  [property Complex]
+        complex64.                          [if Torch || TF]  [property Complex]
+        complex128.                         [if Torch || TF]  [property Complex]
+    Logits value:
+        finite real numbers.                
+        Inf.                                
+        -Inf.                               
+        NaN.                                
+        finite complex numbers.             [if Complex]
+        complex numbers containing Inf only. [if Complex]
+        complex numbers containing NaN only. [if Complex]
+        complex numbers containing both Inf and NaN. [if Complex]
+    Labels shape:
+        empty.                              [property Scalar]
+        1-D tensor.                         [property Vector]
+        tensor rank ≥2.                     [property HighDim]
+        incompatible shape.                 [error]
+    Labels dtype:
+        uint8.                              [if Torch]
+        int8.                               [if Torch]
+        int16.                              [if Torch]
+        int32.                              [if Torch]
+        int64.                              [if Torch]
+        float16.                            [if Torch || MS || TF]
+        bfloat16.                           [if Torch || MS || TF]
+        float32.                            [if Torch || MS || TF || Paddle]
+        float64.                            [if Torch || MS || TF || Paddle]
+        complex32.                          [if Torch]  [property Complex]
+        complex64.                          [if Torch || TF]  [property Complex]
+        complex128.                         [if Torch || TF]  [property Complex]
+    Labels value:
+        finite real within [0, 1].         
+        finite real less than 0.            [error]
+        finite real greater than 1.         [error]
+        Inf.                                
+        -Inf.                               
+        NaN.                                
+        finite complex numbers.             [if Complex]
+        complex numbers containing Inf only. [if Complex]
+        complex numbers containing NaN only. [if Complex]
+        complex numbers containing both Inf and NaN. [if Complex]

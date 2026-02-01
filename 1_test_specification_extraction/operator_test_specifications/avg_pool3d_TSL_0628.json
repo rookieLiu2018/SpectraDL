@@ -1,0 +1,82 @@
+### Operator name: avg_pool3d
+### Description: Applies 3D average pooling over a 5-D input tensor, computing regional mean values over specified kernel sizes, strides, and padding.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+Input shape:
+    5-D tensor.                                    [property ND5]
+    tensor with rank ≠ 5.                          [error]
+Input dtype:
+    uint8.                                         [if Torch || Paddle]
+    int8.                                          [if Torch || Paddle]
+    int16.                                         [if Torch || Paddle]
+    int32.                                         [if Torch || Paddle]
+    int64.                                         [if Torch || Paddle]
+    bfloat16.                                      [if Torch || TF || Paddle]
+    float16.                                       [if Torch || TF || MS || Paddle]
+    float32.                                       [if Torch || TF || MS || Paddle]
+    float64.                                       [if Torch || TF || Paddle]
+    complex64.                                     [if Torch || TF]
+    complex128.                                    [if Torch || TF]
+    qint8.                                         [if TF]
+    quint8.                                        [if TF]
+    qint32.                                        [if TF]
+Input value:
+    any finite real values.
+    any finite complex values.                     [if Torch || TF]
+    quantized values.                              [if TF]
+    Inf.
+    NaN.
+
+Kernel size type:
+    int.
+    list of int.                                   [if TF || Paddle]
+    tuple of int.                                  [if Torch || MS || Paddle]
+Kernel size shape:
+    scalar.
+    1-D tensor with length = 3.                    [if Torch || MS || Paddle]
+    1-D tensor with length = 1.                    [if TF]
+    1-D tensor with length = 5.                    [if TF]
+    1-D tensor with length = 6.                    [if MS || Paddle]
+Kernel size value:
+    integer ≥ 1.
+
+Stride type:
+    int.
+    list of int.                                   [if TF || Paddle]
+    tuple of int.                                  [if Torch || MS || Paddle]
+Stride shape:
+    scalar.
+    1-D tensor with length = 3.                    [if Torch || MS || Paddle]
+    1-D tensor with length = 1.                    [if TF]
+    1-D tensor with length = 5.                    [if TF]
+    1-D tensor with length = 6.                    [if MS || Paddle]
+Stride value:
+    integer ≥ 1.
+
+Padding type:
+    int.                                           [if Torch || MS || Paddle]
+    list of int.                                   [if TF || Paddle]
+    tuple of int.                                  [if Torch || MS || Paddle]
+    string.                                        [if TF || Paddle]
+Padding shape:
+    scalar.                                        [if Torch || MS || Paddle]
+    1-D tensor with length = 3.                    [if Torch || MS || Paddle]
+    1-D tensor with length = 6.                    [if MS || Paddle]
+    1-D tensor with length = 1.                    [if TF]
+    1-D tensor with length = 5.                    [if TF]
+    2-D list of pairs of int.                      [if Paddle]
+Padding value:
+    integer ≥ 0.
+    'VALID'.                                       [if TF]
+    'SAME'.                                        [if TF]
+    'valid'.                                       [if Paddle]
+    'same'.                                        [if Paddle]

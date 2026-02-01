@@ -1,0 +1,39 @@
+### Operator name: hardswish
+### Description: Computes HardSwish activation element-wise: outputs 0 for inputs ≤ –3, input for inputs ≥ 3, and input×(input+3)/6 otherwise.
+
+Environments:
+    Framework:
+        torch.           [property Torch]
+        tensorflow.      [property TF]
+        mindspore.       [property MS]
+        paddle.          [property Paddle]
+    Device:
+        CPU.             [property CPU]
+        GPU.             [property GPU]
+Parameters:
+Input dtype:
+    uint8.            [if Torch || TF || MS]
+    int8.             [if Torch || TF || MS]
+    int16.            [if Torch || TF || MS]
+    int32.            [if Torch || TF || MS]
+    int64.            [if Torch || TF || MS]
+    bfloat16.         [if Torch || TF || MS]
+    float32.          [if Torch || TF || MS || Paddle]
+    float64.          [if Torch || TF || MS || Paddle]
+    float16.          [if Torch || TF || MS]
+    complex64.        [if Torch || TF || MS]  [property Complex]
+    complex128.       [if Torch || TF || MS]  [property Complex]
+
+Input shape:
+    empty.             [property Empty]
+    1-D tensor.        [property Vector]
+    tensor rank ≥ 2.   [property HighDim]
+
+Input value:
+    finite real number.
+    Inf.
+    NaN.
+    finite complex number.                       [if Complex]
+    complex number containing Inf.               [if Complex]
+    complex number containing NaN.               [if Complex]
+    complex number containing both Inf and NaN.  [if Complex]
