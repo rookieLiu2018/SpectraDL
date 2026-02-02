@@ -58,8 +58,9 @@ python bug_pattern_transfer.py \
 #### Step 3.2: Code Generation
 
 Convert the generalized **Suspect Test Frames (STF)** into executable Python test scripts for the target framework.
-
+```
 - **Script:** `3_Test_Case_Generation&Execution/generate_tests.py`
 - **Output:** Executable `.py` test files (e.g., `tf_12345.py`) in `generated_tests/`
 
-python generate_tests.py \
+python generate_tests.py
+```
