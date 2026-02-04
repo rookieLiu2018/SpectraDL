@@ -7,15 +7,17 @@ from dataclasses import dataclass, asdict
 from typing import Dict, Any, List, Optional, Tuple
 from collections import defaultdict
 from openai import OpenAI
-
+from sentence_transformers import SentenceTransformer
 
 try:
-    from similary import calculate_structural_similarity, parse_tsl_structured
+    from similary import classify_operators_for_migration, parse_tsl_structured, calculate_structural_similarity
 except ImportError:
     print("[Error] similary.py not found. Please ensure it is in the same directory.")
     exit(1)
 
-
+# ==============================================================================
+# Import TSL Validator (Fallback mechanism)
+# ==============================================================================
 try:
     from validator import TSLParser, TSLValidator
 except ImportError:
@@ -27,7 +29,9 @@ except ImportError:
         def __init__(self, cats, props): pass
         def validate_frame(self, frame): return True, ""
 
-
+# ==============================================================================
+# Core Data Structures
+# ==============================================================================
 @dataclass
 class TestOracle:
     description: str
@@ -41,6 +45,9 @@ class ErrorKnowledgeUnit:
     test_frames: List[Dict[str, Any]]
     test_oracle: TestOracle
 
+# ==============================================================================
+# Migration Manager
+# ==============================================================================
 class MigrationManager:
     def __init__(self, target_tsl_content: str):
         if 'TSLParser' in globals():
@@ -55,23 +62,17 @@ class MigrationManager:
             self.cat_map = {}
 
     def _project_value(self, src_val: str, tgt_cat_name: str) -> Optional[str]:
-        """Projects a source value to the target category using fuzzy matching."""
         if tgt_cat_name not in self.cat_map: return src_val 
-        
         tgt_choices = list(self.cat_map[tgt_cat_name].keys())
         norm_src = str(src_val).strip().rstrip('.').lower()
         
-        # 1. Exact Match
         for cand in tgt_choices:
             if str(cand).strip().rstrip('.').lower() == norm_src: return cand
-        # 2. Substring Match
         for cand in tgt_choices:
             if norm_src in str(cand).lower() or str(cand).lower() in norm_src: return cand
-        # 3. Default (Benign Filling)
         return tgt_choices[0] if tgt_choices else None
 
     def construct_PSCF_structural(self, src_frame: Dict[str, str], alignment_map: Dict[str, str]) -> Dict[str, str]:
-        """Constructs a Preliminary Suspicious Composite Frame (PSCF)."""
         pscf = {}
         for map_src_id, map_tgt_id in alignment_map.items():
             try:
@@ -95,6 +96,8 @@ class MigrationManager:
         msg = ""
         if hasattr(self, 'validator'):
             is_valid, msg = self.validator.validate_frame(frame)
+        else:
+            msg = "Validation skipped (module missing)"
             
         new_oracle = copy.deepcopy(source_oracle)
         if is_valid:
@@ -106,23 +109,14 @@ class MigrationManager:
             new_oracle.violation_info = msg
         return is_valid, new_oracle
 
+# ==============================================================================
+# Generalization Logic
+# ==============================================================================
 
-
-def generalize_structurally(source_eku: ErrorKnowledgeUnit, target_op_name: str, tsl_dir: str) -> Optional[ErrorKnowledgeUnit]:
-    """Performs structural transfer using KM algorithm alignment."""
+def generalize_structurally(source_eku: ErrorKnowledgeUnit, target_op_name: str, tsl_dir: str, alignment_map: Dict) -> Optional[ErrorKnowledgeUnit]:
     tgt_path = os.path.join(tsl_dir, f"{target_op_name}_TSL.json")
     if not os.path.exists(tgt_path): return None
     
-    src_path = os.path.join(tsl_dir, f"{source_eku.operator_name}_TSL.json")
-    if not os.path.exists(src_path): return None
-
-    # Compute Alignment Map (M*)
-    src_data = parse_tsl_structured(src_path)
-    tgt_data = parse_tsl_structured(tgt_path)
-    _, m_star = calculate_structural_similarity(src_data, tgt_data)
-
-    if not m_star: return None
-
     with open(tgt_path, 'r', encoding='utf-8') as f: tgt_content = f.read()
     manager = MigrationManager(tgt_content)
     
@@ -130,7 +124,7 @@ def generalize_structurally(source_eku: ErrorKnowledgeUnit, target_op_name: str,
     final_oracle = None
     
     for src_frame in source_eku.test_frames:
-        pscf = manager.construct_PSCF_structural(src_frame, m_star)
+        pscf = manager.construct_PSCF_structural(src_frame, alignment_map)
         if not pscf: continue 
         
         _, adapted_oracle = manager.adapt_oracle(pscf, source_eku.test_oracle)
@@ -146,21 +140,18 @@ def generalize_structurally(source_eku: ErrorKnowledgeUnit, target_op_name: str,
     )
 
 def generalize_semantically_llm(source_eku: ErrorKnowledgeUnit, target_op_name: str, tsl_dir: str, api_key: str, model: str) -> Optional[ErrorKnowledgeUnit]:
-    """
-    Performs semantic transfer using LLM synthesis.
-    """
     print(f"    [LLM-TASK] Starting task for target '{target_op_name}'")
 
-    # 1. Load Target TSL
     tgt_path = os.path.join(tsl_dir, f"{target_op_name}_TSL.json")
     if not os.path.exists(tgt_path):
         print(f"    [!] Error: TSL file for '{target_op_name}' not found.")
         return None
     with open(tgt_path, 'r', encoding='utf-8') as f: target_tsl_content = f.read()
 
-    # 2. Build Prompt
+    # 1. Prepare JSON string for the prompt
     source_eku_json_str = json.dumps(asdict(source_eku), indent=4)
     
+    # 2. YOUR ORIGINAL PROMPT
     prompt = f"""
 You are a senior software test engineer with a talent for identifying the root cause of bugs and generalizing them into new test cases.
 
@@ -212,14 +203,14 @@ Your entire response must be a single test_frames.When producing output, don’t
             "Input dtype": "complex64.",
             "Input shape": "empty.",
             "Input value": "finite complex numbers."
-        }},
-        {{
+       }},
+       {{
             "Framework": "tensorflow.",
             "Device": "GPU.",
             "Input dtype": "complex64.",
             "Input shape": "empty.",
             "Input value": "finite complex numbers."
-        }}
+       }}
 """
 
     # 3. Call LLM
@@ -237,43 +228,67 @@ Your entire response must be a single test_frames.When producing output, don’t
         
         parsed_frames = json.loads(content)
         
-        if not isinstance(parsed_frames, list):
-            print(f"    [!] Error: LLM did not return a list.")
-            return None
+        if not isinstance(parsed_frames, list): return None
 
-        # 5. Validate & Wrap
         manager = MigrationManager(target_tsl_content)
         valid_frames = []
         final_oracle = source_eku.test_oracle
         
         for frame in parsed_frames:
             is_valid, _ = manager.adapt_oracle(frame, source_eku.test_oracle)
-            if is_valid: 
-                valid_frames.append(frame)
+            if is_valid: valid_frames.append(frame)
         
-        if not valid_frames:
-            print("    [!] No valid frames generated after validation.")
-            return None
+        if not valid_frames: return None
 
         return ErrorKnowledgeUnit(
             operator_name=target_op_name,
             test_frames=valid_frames,
             test_oracle=final_oracle
         )
-
     except Exception as e:
         print(f"    [Error] LLM semantic transfer failed: {e}")
         return None
 
+# ==============================================================================
+# Helper to load all TSLs for retrieval
+# ==============================================================================
+def load_tsl_database(tsl_dir: str) -> List[Dict]:
+    if not os.path.exists(tsl_dir): return []
+    files = [os.path.join(tsl_dir, f) for f in os.listdir(tsl_dir) if f.endswith('.json')]
+    db = []
+    for fpath in files:
+        try:
+            op_data = parse_tsl_structured(fpath)
+            if op_data.get('name', 'unknown') != 'unknown':
+                db.append(op_data)
+        except: pass
+    return db
 
+# ==============================================================================
+# Main Execution
+# ==============================================================================
 def main():
     parser = argparse.ArgumentParser(description="SpectraDL Phase 3: Bug Pattern Transfer")
-    parser.add_argument('--source_issue', type=str, required=True, help='Path to source EKU json')
-    parser.add_argument('--candidates_file', type=str, required=True, help='Path to candidates.json')
-    parser.add_argument('--tsl_dir', type=str, required=True, help='Directory containing TSL files')
-    parser.add_argument('--output_dir', type=str, default='./results', help='Output directory')
+    
+    # Inputs
+    parser.add_argument('--source_issue', type=str, required=True, 
+                        help='Path to the bug pattern json file.')
+    
+    parser.add_argument('--tsl_dir', type=str, 
+                        default='../1_test_specification_extraction/operator_test_specifications',
+                        help='Directory containing TSL files.')
+    
+    parser.add_argument('--output_dir', type=str, default='stf_outputs')
     parser.add_argument('--openai_key', type=str, help='OpenAI API Key')
+    
+    # Retrieval Config
+    parser.add_argument('--struct_thresh', type=float, default=0.7)
+    parser.add_argument('--sem_thresh', type=float, default=0.8)
+
     args = parser.parse_args()
+
+    if not os.path.exists(args.source_issue):
+        raise FileNotFoundError(f"Source issue not found: {args.source_issue}")
 
     # 1. Load Source Bug
     with open(args.source_issue, 'r', encoding='utf-8') as f:
@@ -283,43 +298,49 @@ def main():
         test_frames=data.get("test_frames"),
         test_oracle=TestOracle(**data.get("test_oracle"))
     )
-    
-    # 2. Load Candidates
-    with open(args.candidates_file, 'r', encoding='utf-8') as f:
-        all_candidates = json.load(f)
-    
-    # Extract Issue ID
     issue_id = os.path.basename(args.source_issue).split('_')[0]
-    candidates = all_candidates.get(issue_id, {"structural": [], "semantic": []})
-    
-    print(f"[Info] Processing Source: {source_eku.operator_name}")
-    print(f"[Info] Candidates: {len(candidates.get('structural', []))} Structural, {len(candidates.get('semantic', []))} Semantic")
 
-    os.makedirs(args.output_dir, exist_ok=True)
+    # 2. Dynamic Retrieval (On-the-fly)
+    print(f"[Info] Retrieving targets for: {source_eku.operator_name}...")
+    model = SentenceTransformer('all-MiniLM-L6-v2')
+    all_operators_data = load_tsl_database(args.tsl_dir)
+    
+    if not all_operators_data:
+        print("[Error] TSL database is empty. Cannot perform retrieval.")
+        return
+
+    struct_ops, sem_ops = classify_operators_for_migration(
+        target_operator_name=source_eku.operator_name,
+        model=model,
+        all_operators_data=all_operators_data,
+        threshold_structural=args.struct_thresh,
+        threshold_semantic=args.sem_thresh
+    )
+    
+    print(f"[Info] Found: {len(struct_ops)} Struct, {len(sem_ops)} Sem candidates.")
+    if not os.path.exists(args.output_dir): os.makedirs(args.output_dir)
 
     # 3. Structural Transfer
-    for target_op in candidates.get('structural', []):
+    for op_info in struct_ops:
+        target_op = op_info['operator']
+        alignment_map = op_info['Alignment Map']
         print(f" -> Structural Transfer to {target_op}...")
-        res_eku = generalize_structurally(source_eku, target_op, args.tsl_dir)
+        res_eku = generalize_structurally(source_eku, target_op, args.tsl_dir, alignment_map)
         if res_eku:
             out_path = os.path.join(args.output_dir, f"{issue_id}_STRUCT_{target_op}.json")
-            with open(out_path, 'w') as f: json.dump(asdict(res_eku), f, indent=2)
+            with open(out_path, 'w', encoding='utf-8') as f: json.dump(asdict(res_eku), f, indent=2)
 
     # 4. Semantic Transfer
     if args.openai_key:
-        for target_op in candidates.get('semantic', []):
+        for op_info in sem_ops: 
+            target_op = op_info['operator']
             print(f" -> Semantic Transfer to {target_op}...")
-            # Call semantic transfer with correct parameters
             res_eku = generalize_semantically_llm(
-                source_eku, 
-                target_op, 
-                args.tsl_dir, 
-                args.openai_key, 
-                "o4-mini-2025-04-16"
+                source_eku, target_op, args.tsl_dir, args.openai_key, "o4-mini-2025-04-16"
             )
             if res_eku:
                 out_path = os.path.join(args.output_dir, f"{issue_id}_SEM_{target_op}.json")
-                with open(out_path, 'w') as f: json.dump(asdict(res_eku), f, indent=2)
+                with open(out_path, 'w', encoding='utf-8') as f: json.dump(asdict(res_eku), f, indent=2)
 
 if __name__ == '__main__':
     main()

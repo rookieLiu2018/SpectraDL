@@ -19,11 +19,10 @@ def call_openai_model(client, model, prompt_content):
     except Exception as e:
         print(f"[Error] API call failed: {e}")
         return None
-
 def main():
     parser = argparse.ArgumentParser(description="SpectraDL Phase 1: Test Specification Extraction")
     
-    # Input and Output Configurations
+    # Input and Output Configurations (Relative Paths by default)
     parser.add_argument('--input_file', type=str, 
                         default='aligned_documentation.json', 
                         help='Path to the input JSON file containing aligned documentation.')
@@ -64,14 +63,14 @@ def main():
 
     print(f"[Info] Loading prompt template from: {args.prompt_file}")
     if not os.path.exists(args.prompt_file):
-        raise FileNotFoundError(f"Prompt file not found: {args.prompt_file}")
+        raise FileNotFoundError(f"Prompt file not found: {args.prompt_file} (Please run from the script directory)")
         
     with open(args.prompt_file, 'r', encoding='utf-8') as f:
         prompt_template = f.read()
     
     print(f"[Info] Loading input data from: {args.input_file}")
     if not os.path.exists(args.input_file):
-        raise FileNotFoundError(f"Input file not found: {args.input_file}")
+        raise FileNotFoundError(f"Input file not found: {args.input_file} (Please run from the script directory)")
 
     with open(args.input_file, 'r', encoding='utf-8') as f:
         api_data = json.load(f)

@@ -183,26 +183,25 @@ def get_llm_response(client: OpenAI, model: str, prompt: str) -> Optional[str]:
         return None
 
 # ================= 3. Main Execution =================
-
 def main():
     parser = argparse.ArgumentParser(description="SpectraDL Phase 2: Bug Pattern Abstraction")
 
-    # Path Arguments (Defaults adjusted to standard relative structure)
+    # Path Arguments (Adjusted to your relative directory structure)
     parser.add_argument(
         '--issues_file', type=str,
-        default='../inputs/historical_issues.json',
+        default='historical_issues.json',  # Looks in current dir
         help='Path to the filtered historical issues JSON file.'
     )
 
     parser.add_argument(
         '--tsl_dir', type=str,
-        default='../inputs/target_specs_db',
+        default='../1_test_specification_extraction/operator_test_specifications', # Looks in Phase 1 output
         help='Directory containing TSL files generated in Phase 1.'
     )
 
     parser.add_argument(
         '--output_dir', type=str,
-        default='../outputs/bug_patterns',
+        default='bug_patterns', # Output to current dir
         help='Directory to save the abstracted bug patterns.'
     )
 
@@ -243,15 +242,19 @@ def main():
             continue
 
         for api_name in issue.involved_apis:
-            # Clean API name (remove parentheses if present)
-            clean_api = api_name.split('(')[0].strip()
+            # Clean API name (remove parentheses/namespaces if complex)
+            clean_api = api_name.split('(')[0].strip().split('.')[-1]
 
             try:
                 # A. Load TSL
                 tsl_content = load_tsl_content(clean_api, args.tsl_dir)
+                
+                if not tsl_content:
+                    # Optional: Print warning or skip silently
+                    # print(f"  [Skip] No TSL found for {clean_api}")
+                    continue
 
                 # B. Build Prompt
-                # NOTE: Ensure build_abstraction_prompt is defined before running
                 prompt = build_abstraction_prompt(issue, clean_api, tsl_content)
 
                 # C. Call LLM
@@ -278,9 +281,6 @@ def main():
                         except json.JSONDecodeError:
                             f.write(cleaned_resp)
                         
-            except FileNotFoundError:
-                # Quietly skip if TSL doesn't exist
-                pass
             except Exception as e:
                 print(f" [Error] Processing {clean_api} in issue {i}: {e}")
 
