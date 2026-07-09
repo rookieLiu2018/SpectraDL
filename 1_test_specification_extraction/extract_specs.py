@@ -11,9 +11,10 @@ def call_openai_model(client, model, prompt_content):
     try:
         response = client.chat.completions.create(
             messages=[
-                {"role": "user", "content": prompt_content, "temperature": 0}
+                {"role": "user", "content": prompt_content}
             ],
             model=model,
+            temperature=0,
         )
         return response.choices[0].message.content
     except Exception as e:
@@ -44,8 +45,8 @@ def main():
                         help='OpenAI API Key. Alternatively, set the OPENAI_API_KEY environment variable.')
     
     parser.add_argument('--base_url', type=str, 
-                        default='https://api.openai-proxy.org/v1', 
-                        help='Base URL for the API endpoint.')
+                        default=None,
+                        help='Optional OpenAI-compatible API base URL.')
     
     args = parser.parse_args()
 
@@ -54,7 +55,10 @@ def main():
     if not api_key:
         raise ValueError("Error: API Key is missing. Please provide it via --api_key or set the OPENAI_API_KEY environment variable.")
     
-    client = OpenAI(api_key=api_key, base_url=args.base_url)
+    client_kwargs = {"api_key": api_key}
+    if args.base_url:
+        client_kwargs["base_url"] = args.base_url
+    client = OpenAI(**client_kwargs)
     
     # 2. Setup Directories and Resources
     if not os.path.exists(args.output_dir):
