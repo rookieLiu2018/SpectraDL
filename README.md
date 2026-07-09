@@ -1,77 +1,130 @@
-# SpectraDL: A Historical Issue-Driven, Test Specification-Assisted Transfer Testing Approach for Deep Learning Frameworks via LLMs
+# SpectraDL
 
-This repository contains the replication package for **SpectraDL**. This approach leverages Large Language Models (LLMs) to extract test specifications, abstract historical bug patterns, and transfer them across deep learning frameworks to detect potential bugs.
+SpectraDL is a historical issue-driven, test specification-assisted transfer
+testing approach for deep learning frameworks via LLMs.
 
-# Getting Started
+The public artifact follows the camera-ready paper's workflow:
 
-## Requirements
-
-The experiments are conducted on a standard server environment.
-
-* **Basic environment:** Python 3.8+, OpenAI API Key (Required).
-* **Dependencies:** `openai`, `sentence-transformers`, `numpy`, `scipy`, `tqdm`.
-
-## Step 1 - Environment Configuration
-
-Clone the repo and install the required dependencies:
-
-```bash
-pip install openai sentence-transformers numpy scipy tqdm
+```text
+TSL extraction -> FCF abstraction + dual retrieval -> SCF construction -> executable tests
 ```
 
-## Step 2 - Run
+SpectraDL uses operator documentation to build Test Specification Language
+(TSL) files, abstracts historical issues into Fault Composite Frames (FCFs),
+retrieves structurally or semantically related target operators, constructs
+Suspicious Composite Frames (SCFs), and generates executable tests.
 
-We organize the codes according to the three main phases of SpectraDL. You can find detailed instructions below for each component.
+## Repository Layout
 
-### 1. Test Specification Extraction
+```text
+1_test_specification_extraction/          TSL extraction from aligned docs
+2_Pattern_Abstraction&Target_Retrieval/   FCF abstraction and target retrieval
+3_Test_Case_Generation&Execution/         SCF construction and test generation
+spectradl/                                Shared schemas and retrieval utilities
+docs/                                     Pipeline, schema, and reproducibility notes
+```
 
-Extracts structured Test Specification Language (TSL) from documentation.
-Remember to provide your OpenAI API key.
+The historical phase directories are kept so the artifact remains easy to map
+to the paper. Shared logic now lives in `spectradl/` to avoid duplicated
+retrieval implementations.
+
+## Setup
+
+```bash
+pip install -r requirements.txt
+```
+
+For a lightweight syntax check:
+
+```bash
+python -m py_compile \
+  1_test_specification_extraction/extract_specs.py \
+  2_Pattern_Abstraction\&Target_Retrieval/abstract_patterns.py \
+  3_Test_Case_Generation\&Execution/bug_pattern_transfer.py \
+  spectradl/retrieval.py \
+  spectradl/schemas.py \
+  spectradl/schemas.py
+```
+
+OpenAI-backed stages read the API key from `--api_key` or `OPENAI_API_KEY`.
+Use `--base_url` only when you intentionally need an OpenAI-compatible endpoint.
+
+## Phase 1: TSL Extraction
 
 ```bash
 cd 1_test_specification_extraction
 python extract_specs.py \
-  --input_file "aligned_documentation.json" \
-  --output_dir "operator_test_specifications" \
-  --openai_key "YOUR_API_KEY"
+  --input_file aligned_documentation.json \
+  --prompt_file generation_prompt.txt \
+  --output_dir operator_test_specifications \
+  --api_key "$OPENAI_API_KEY"
 ```
 
-### 2. Bug Pattern Abstraction & Target Retrieval
+This stage extracts operator TSL files from aligned cross-framework
+documentation.
 
-Abstracts historical bugs into Fault Composite Frame and prepares for target retrieval.
+## Phase 2: FCF Abstraction and Target Retrieval
 
 ```bash
-cd ../2_Pattern_Abstraction&Target_Retrieval
+cd ../2_Pattern_Abstraction\&Target_Retrieval
 python abstract_patterns.py \
-  --issues_file "historical_issues.json" \
-  --tsl_dir "../1_test_specification_extraction/operator_test_specifications" \
-  --output_dir "bug_patterns" \
-  --openai_key "YOUR_API_KEY"
+  --issues_file historical_issues.json \
+  --tsl_dir ../1_test_specification_extraction/operator_test_specifications \
+  --output_dir bug_patterns \
+  --api_key "$OPENAI_API_KEY"
 ```
 
-### 3. Test Case Generation & Execution
+The output JSON files are FCFs with the shared schema in `spectradl.schemas`.
 
-This phase includes Bug Pattern Transfer, followed by Python code generation.
-
-**3.1 Bug Pattern Transfer**
-Automatically retrieves targets and transfers the bug pattern to generate Suspect Test Frames (STF).
+To inspect dual-retrieval targets for a source operator:
 
 ```bash
-cd ../3_Test_Case_Generation&Execution
-python bug_pattern_transfer.py \
-  --source_issue "../2_Pattern_Abstraction&Target_Retrieval/bug_patterns/pattern_example.json" \
-  --tsl_dir "../1_test_specification_extraction/operator_test_specifications" \
-  --output_dir "stf_outputs" \
-  --openai_key "YOUR_API_KEY"
+python target_operator_retrieval.py \
+  --target_op asin \
+  --tsl_dir ../1_test_specification_extraction/operator_test_specifications
 ```
 
-**3.2 Generate Python Tests**
-Converts the STFs into executable Python test scripts.
+The retrieval implementation is shared by Phase 2 and Phase 3 through
+`spectradl.retrieval`.
+
+## Phase 3: SCF Construction and Test Generation
+
+```bash
+cd ../3_Test_Case_Generation\&Execution
+python bug_pattern_transfer.py \
+  --source_fcf ../2_Pattern_Abstraction\&Target_Retrieval/bug_patterns/pattern_138327_asin.json \
+  --tsl_dir ../1_test_specification_extraction/operator_test_specifications \
+  --output_dir scf_outputs \
+  --api_key "$OPENAI_API_KEY"
+```
+
+`--source_issue` and `--openai_key` remain as backward-compatible aliases, but
+new commands should use `--source_fcf` and `--api_key`.
+
+Generate executable tests from SCFs:
 
 ```bash
 python generate_tests.py \
-  --input_stf_dir "stf_outputs" \
-  --api_doc "../1_test_specification_extraction/aligned_documentation.json" \
-  --output_dir "generated_tests" \
-  --openai_key "YOUR_API_KEY"
+  --input_scf_dir scf_outputs \
+  --api_doc ../1_test_specification_extraction/aligned_documentation.json \
+  --output_dir generated_tests \
+  --api_key "$OPENAI_API_KEY"
 ```
+
+`--input_stf_dir` is kept as a backward-compatible alias.
+
+## Paper Alignment Notes
+
+- TSL extraction follows the Category-Partition Method over aligned operator
+  documentation.
+- FCF abstraction stores reusable bug-triggering logic from historical issues.
+- Dual retrieval combines structural input-space similarity and semantic intent.
+- SCF construction adapts FCFs to target operators and records expected handled
+  exceptions when target constraints are intentionally violated.
+- Validity rate should be interpreted as executability under the oracle, not as
+  test informativeness alone.
+
+## Public Release Checklist
+
+- Add the final paper DOI or ACM link when available.
+- Choose and add the project license before switching the repository to public.

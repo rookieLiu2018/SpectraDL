@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.ruff_cache/
+
+.venv/
+venv/
+env/
+
+*.log
+.env
+
+1_test_specification_extraction/operator_test_specifications_tmp/
+2_Pattern_Abstraction&Target_Retrieval/bug_patterns/
+3_Test_Case_Generation&Execution/scf_outputs/
+3_Test_Case_Generation&Execution/stf_outputs/
+3_Test_Case_Generation&Execution/generated_tests/

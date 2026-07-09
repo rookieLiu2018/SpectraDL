@@ -2,10 +2,18 @@ import os
 import json
 import argparse
 import re
+import sys
 from dataclasses import dataclass
+from pathlib import Path
 from typing import List, Optional
 from tqdm import tqdm
 from openai import OpenAI
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from spectradl.schemas import FaultCompositeFrame
 
 @dataclass
 class Issue:
@@ -98,12 +106,12 @@ def extract_json_from_response(response_text: str) -> Optional[dict]:
 
 def build_abstraction_prompt(issue: Issue, api_name: str, tsl_content: str) -> str:
     """
-    Constructs the prompt for the LLM to extract the Bug Pattern (Test Frame & Oracle).
+    Constructs the prompt for extracting the paper-level Fault Composite Frame (FCF).
     """
     prompt = f"""
     You are an expert software test engineer and static code analysis specialist. Your task is to accurately extract a structured "test frame" based on a set of Test Specification Language (TSL) rules and a code snippet that causes an error.
 
-    **Input 1: Test Specification Language (TSL) for `{issue.involved_apis[0]}`**
+    **Input 1: Test Specification Language (TSL) for `{api_name}`**
     ```text
     {tsl_content}
     ```
@@ -117,7 +125,7 @@ def build_abstraction_prompt(issue: Issue, api_name: str, tsl_content: str) -> s
     ```
 
     **Your Task:**
-    Your goal is to generate a single JSON object containing two main keys: "test_frames" and "test_oracle".
+    Your goal is to generate a single Fault Composite Frame (FCF) JSON object containing three main keys: "operator_name", "test_frames", and "test_oracle".
 
     1.  **For "test_frames"**:
         * Analyze the code snippet for relevant API calls that match the TSL.
@@ -151,7 +159,7 @@ def build_abstraction_prompt(issue: Issue, api_name: str, tsl_content: str) -> s
 
     **Strictly output the final JSON object in the following format. Do not include any additional explanations or comments.**
 
-    {{"operator name": "{issue.involved_apis[0]}",
+    {{"operator_name": "{api_name}",
       "test_frames": [
         {{
           "Framework": "choice_value_1",
@@ -173,9 +181,10 @@ def get_llm_response(client: OpenAI, model: str, prompt: str) -> Optional[str]:
     try:
         chat_completion = client.chat.completions.create(
             messages=[
-                {"role": "user", "content": prompt, "temperature": 0}
+                {"role": "user", "content": prompt}
             ],
             model=model,
+            temperature=0,
         )
         return chat_completion.choices[0].message.content
     except Exception as e:
@@ -208,7 +217,7 @@ def main():
     # Model Configuration
     parser.add_argument('--model', type=str, default='o4-mini-2025-04-16', help='OpenAI Model ID')
     parser.add_argument('--api_key', type=str, help='OpenAI API Key')
-    parser.add_argument('--base_url', type=str, default='https://api.openai-proxy.org/v1', help='OpenAI Base URL')
+    parser.add_argument('--base_url', type=str, default=None, help='Optional OpenAI-compatible base URL')
 
     args = parser.parse_args()
 
@@ -217,7 +226,10 @@ def main():
     if not api_key:
         raise ValueError("API Key missing. Set OPENAI_API_KEY env var or pass --api_key.")
 
-    client = OpenAI(api_key=api_key, base_url=args.base_url)
+    client_kwargs = {"api_key": api_key}
+    if args.base_url:
+        client_kwargs["base_url"] = args.base_url
+    client = OpenAI(**client_kwargs)
 
     # 2. Setup Directories
     if not os.path.exists(args.output_dir):
@@ -277,7 +289,11 @@ def main():
                                 flags=re.MULTILINE
                             )
                             parsed_json = json.loads(cleaned_resp)
-                            json.dump(parsed_json, f, indent=2, ensure_ascii=False)
+                            fcf = FaultCompositeFrame.from_dict(
+                                parsed_json,
+                                source_issue=issue.url,
+                            )
+                            json.dump(fcf.to_dict(), f, indent=2, ensure_ascii=False)
                         except json.JSONDecodeError:
                             f.write(cleaned_resp)
                         
