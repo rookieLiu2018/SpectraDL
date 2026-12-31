@@ -2,6 +2,7 @@ import argparse
 import json
 import os
 import re
+import sys
 from pathlib import Path
 from typing import Any, Dict, Optional
 
@@ -9,31 +10,12 @@ from openai import OpenAI
 from tqdm import tqdm
 
 
-def load_api_mapping(filepath: str) -> Dict[str, Dict[str, str]]:
-    """Load aligned documentation as {operator: {framework: api_name}}."""
-    api_mapping = {}
-    try:
-        data = json.loads(Path(filepath).read_text(encoding="utf-8"))
-        for operator_info in data:
-            op_name = operator_info.get("operator_name")
-            if not op_name:
-                continue
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
-            framework_details = {}
-            for fw_name, fw_data in operator_info.get("frameworks", {}).items():
-                fw_key = fw_name.lower()
-                if fw_key == "tensorflow":
-                    fw_key = "tf"
-                api_name = fw_data.get("api_name") if fw_data else None
-                if api_name:
-                    framework_details[fw_key] = api_name
-            api_mapping[op_name] = framework_details
-    except Exception as exc:
-        print(f"[Fatal Error] Failed to load API mapping from {filepath}: {exc}")
-        return {}
-
-    print(f"[Info] Loaded mapping for {len(api_mapping)} operators.")
-    return api_mapping
+from spectradl.api_mapping import load_api_mapping, normalise_framework_key
+from validator import TSLParser, TSLValidator
 
 
 def build_code_gen_prompt(scf_data: Dict[str, Any], api_name: str) -> str:
@@ -66,7 +48,10 @@ Generate a complete Python script that performs the following steps:
    * Call the precise target API: `{api_name}`.
 
 4. Oracle implementation:
-   * If `test_oracle.status` is `expected_error`, assert that the target API raises a controlled exception.
+   * For `expected_error`, check the expected rejection on each violating frame listed in
+     `metadata.target_frame_validation`. Valid frames must still execute successfully.
+     Reject unexpected exception types and failures unrelated to the target API.
+     Never treat import, setup, or device failures as an expected API rejection.
    * Otherwise, implement the most dtype-aware assertion possible.
    * Prefer native framework testing helpers: `torch.testing.assert_close`, `tf.debugging.assert_near`, `paddle.allclose`, or `mindspore.numpy.allclose`.
    * Use NumPy only when the oracle explicitly requires a NumPy reference or the framework lacks a native comparison helper.
@@ -99,13 +84,23 @@ def call_llm_for_code_gen(client: OpenAI, model: str, prompt: str) -> Optional[s
         return None
 
 
-def normalise_framework_key(framework: str) -> str:
-    fw_key = framework.lower().strip(".")
-    if fw_key == "tensorflow":
-        return "tf"
-    if fw_key == "pytorch":
-        return "torch"
-    return fw_key
+def check_scf(data, validator):
+    """Reject partial records or stale valid oracles before any model call."""
+    oracle = data.get("test_oracle")
+    if not isinstance(oracle, dict) or oracle.get("status") not in {"valid", "expected_error"}:
+        raise ValueError("Missing or unsupported test oracle")
+    checks = [
+        validator.validate_frame(frame, strict_schema=True)[0]
+        for frame in data["test_frames"]
+    ]
+    if not all(checks) and oracle["status"] != "expected_error":
+        raise ValueError("Frame violates target constraints without an expected-error oracle")
+    metadata = data.get("metadata", {})
+    if not isinstance(metadata, dict):
+        raise ValueError("Invalid metadata")
+    previous = metadata.get("target_frame_validation")
+    if previous is not None and [entry["valid"] for entry in previous] != checks:
+        raise ValueError("Frame validation differs from the current target TSL")
 
 
 def safe_filename_part(value: str) -> str:
@@ -123,6 +118,11 @@ def main():
         help="Directory containing SCF JSON files. --input_stf_dir is kept for backward compatibility.",
     )
     parser.add_argument("--api_doc", type=str, required=True, help="Path to aligned_documentation.json.")
+    parser.add_argument(
+        "--tsl_dir", type=Path,
+        default=REPO_ROOT / "1_test_specification_extraction" / "operator_test_specifications",
+        help="Target specifications used when constructing these SCFs.",
+    )
     parser.add_argument("--output_dir", type=str, default="./generated_tests")
     parser.add_argument("--api_key", "--openai_key", dest="api_key", help="OpenAI API key.")
     parser.add_argument("--base_url", type=str, default=None, help="Optional OpenAI-compatible base URL.")
@@ -150,18 +150,49 @@ def main():
     files_to_process = all_scf_files[start:end]
     print(f"[Info] Processing {len(files_to_process)} SCF files (index {start} to {end}).")
 
+    validators = {}
+    malformed = unmapped = written = 0
     for filepath in tqdm(files_to_process, desc="Generating Tests"):
         try:
             scf_data = json.loads(filepath.read_text(encoding="utf-8"))
-        except Exception:
+            op_name = scf_data["operator_name"]
+            if not isinstance(op_name, str) or not op_name.strip():
+                raise ValueError("Missing operator name")
+            frames = scf_data["test_frames"]
+            if not isinstance(frames, list) or not frames:
+                raise ValueError("Expected a non-empty test_frames list")
+            if not all(
+                isinstance(f, dict) and isinstance(f.get("Framework"), str) and f["Framework"].strip()
+                for f in frames
+            ):
+                raise ValueError("Missing Framework in one or more test frames")
+            framework = frames[0]["Framework"]
+            if len({normalise_framework_key(f["Framework"]) for f in frames}) != 1:
+                raise ValueError("Mixed frameworks in one SCF")
+        except (OSError, KeyError, TypeError, ValueError) as exc:
+            malformed += 1
+            print(f"[Warning] Skipping {filepath.name}: {exc}. Regenerate the SCF.", file=sys.stderr)
             continue
 
-        op_name = scf_data.get("operator_name", "unknown")
-        frames = scf_data.get("test_frames", [{}])
-        framework = frames[0].get("Framework", "unknown") if frames else "unknown"
         fw_key = normalise_framework_key(framework)
         api_name = api_mapping.get(op_name, {}).get(fw_key)
         if not api_name:
+            unmapped += 1
+            print(
+                f"[Warning] Skipping {filepath.name}: no API for {op_name!r} "
+                f"with Framework={framework!r}. Check the mapping or regenerate the SCF.",
+                file=sys.stderr,
+            )
+            continue
+
+        try:
+            if op_name not in validators:
+                content = (args.tsl_dir / f"{op_name}_TSL.json").read_text(encoding="utf-8")
+                validators[op_name] = TSLValidator(*TSLParser(content).parse())
+            check_scf(scf_data, validators[op_name])
+        except (OSError, KeyError, TypeError, ValueError) as exc:
+            malformed += 1
+            print(f"[Warning] Skipping {filepath.name}: {exc}. Regenerate the SCF.", file=sys.stderr)
             continue
 
         prompt = build_code_gen_prompt(scf_data, api_name)
@@ -169,6 +200,11 @@ def main():
         if not code:
             continue
 
+        try:
+            compile(code, filepath.name, "exec")
+        except (SyntaxError, ValueError) as exc:
+            print(f"[Warning] Skipping invalid Python for {filepath.name}: {exc}", file=sys.stderr)
+            continue
         fw_out_dir = Path(args.output_dir) / fw_key
         fw_out_dir.mkdir(parents=True, exist_ok=True)
         out_name = f"{fw_key}_{safe_filename_part(filepath.stem)}.py"
@@ -178,6 +214,9 @@ def main():
             out_path = fw_out_dir / f"{fw_key}_{safe_filename_part(filepath.stem)}_{counter}.py"
             counter += 1
         out_path.write_text(code + "\n", encoding="utf-8")
+        written += 1
+
+    print(f"[Info] Wrote {written} tests. Skipped {malformed} malformed and {unmapped} unmapped SCFs.")
 
 
 if __name__ == "__main__":

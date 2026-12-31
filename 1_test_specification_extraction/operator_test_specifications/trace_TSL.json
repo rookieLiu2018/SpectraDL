@@ -21,8 +21,8 @@ Parameters:
         float32.         [if Torch || TF || MS || Paddle]
         float64.         [if Torch || TF || MS || Paddle]
         bfloat16.        [if Torch || TF || MS]
-        complex64.       [if Torch || TF]
-        complex128.      [if Torch || TF]
+        complex64.       [if Torch || TF]  [property Complex]
+        complex128.      [if Torch || TF]  [property Complex]
     input shape:
         rank < 2.        [error]
         rank = 2.        [property Matrix]

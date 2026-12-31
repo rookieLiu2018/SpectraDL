@@ -94,6 +94,7 @@ cd ../3_Test_Case_Generation\&Execution
 python bug_pattern_transfer.py \
   --source_fcf ../2_Pattern_Abstraction\&Target_Retrieval/bug_patterns/pattern_138327_asin.json \
   --tsl_dir ../1_test_specification_extraction/operator_test_specifications \
+  --api_doc ../1_test_specification_extraction/aligned_documentation.json \
   --output_dir scf_outputs \
   --api_key "$OPENAI_API_KEY"
 ```
@@ -101,7 +102,14 @@ python bug_pattern_transfer.py \
 `--source_issue` and `--openai_key` remain as backward-compatible aliases, but
 new commands should use `--source_fcf` and `--api_key`.
 
-Generate executable tests from SCFs:
+Use a fresh output directory for each run. Transfer writes a separate SCF for
+the source and each mapped target on every framework supported by both the TSL
+and the API documentation. For example, `138327_asin_STRUCT_sigmoid_torch.json`
+contains the full frame sequence for one framework. Transfer reports skipped
+targets and refuses to overwrite an existing SCF. See the
+[reproduction notes](docs/reproducibility.md) for changes to candidate counts.
+
+Generate executable tests from SCFs using the same API documentation and TSLs:
 
 ```bash
 python generate_tests.py \
@@ -112,6 +120,13 @@ python generate_tests.py \
 ```
 
 `--input_stf_dir` is kept as a backward-compatible alias.
+Pass the same `--tsl_dir` to both commands when using custom specifications.
+
+Run the offline regression tests from the repository root with NumPy and SciPy.
+
+```bash
+python -m unittest discover -s tests -v
+```
 
 ## Paper Alignment Notes
 

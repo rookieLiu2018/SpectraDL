@@ -12,12 +12,12 @@ Environments:
         GPU.             [property GPU]  
 
 Parameters:  
-    input shape.  
+    input shape:
             1-D tensor.             [property Vector]  
             2-D tensor.             [property Matrix]  
             n-D tensor (n > 2).    [property Batched]  
             incompatible shape.     [error]  
-    input dtype.  
+    input dtype:
             uint8.                  [property UInt]  
             int8.                   [property Int]  
             int16.                  [property Int]  
@@ -30,7 +30,7 @@ Parameters:
             complex32.              [property Complex]  
             complex64.              [property Complex]  
             complex128.             [property Complex]  
-    input value.  
+    input value:
             finite real numbers.  
             Inf.  
             NaN.  
@@ -38,12 +38,12 @@ Parameters:
             complex numbers containing Inf only.              [if Complex]  
             complex numbers containing NaN only.             [if Complex]  
             complex numbers containing both Inf and NaN.     [if Complex]  
-    other shape.  
+    other shape:
             1-D tensor.             [property Vector]  
             2-D tensor.             [property Matrix]  
             n-D tensor (n > 2).    [property Batched]  
             incompatible shape.     [error]  
-    other dtype.  
+    other dtype:
             uint8.                  [property UInt]  
             int8.                   [property Int]  
             int16.                  [property Int]  
@@ -56,7 +56,7 @@ Parameters:
             complex32.              [property Complex]  
             complex64.              [property Complex]  
             complex128.             [property Complex]  
-    other value.  
+    other value:
             finite real numbers.  
             Inf.  
             NaN.  

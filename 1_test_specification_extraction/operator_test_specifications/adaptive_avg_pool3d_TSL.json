@@ -37,12 +37,12 @@ input value:
     complex numbers containing both Inf and NaN.            [if Complex]
 output_size type:
     int.
-    tuple.
-    list.                      [if Paddle]
+    tuple.  [property OutputSequence]
+    list.                      [if Paddle]  [property OutputSequence]
 output_size shape:
     scalar.
     3 elements.
 output_size value:
     positive integer(s).
     zero or negative integer(s).                            [error]
-    None.                       [if tuple || list]
+    None.                       [if OutputSequence]

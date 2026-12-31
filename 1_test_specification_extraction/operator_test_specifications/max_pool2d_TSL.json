@@ -13,7 +13,7 @@ Environments:
 
 Parameters:
 Input shape:
-    4-D tensor.           [property Torch || TF || MS || Paddle]
+    4-D tensor.           [if Torch || TF || MS || Paddle]
     incompatible shape.   [error]
 Input dtype:
     uint8.                [if TF || MS]
@@ -41,7 +41,7 @@ kernel_size type:
     list.
 kernel_size shape:
     scalar.
-    sequence of two ints.   [property Torch || MS || Paddle]
+    sequence of two ints.   [if Torch || TF || MS || Paddle]
     sequence of four ints.  [if TF]
 kernel_size value:
     > 0.
@@ -52,24 +52,24 @@ stride type:
     list.
 stride shape:
     scalar.
-    sequence of two ints.   [property Torch || MS || Paddle]
+    sequence of two ints.   [if Torch || TF || MS || Paddle]
     sequence of four ints.  [if TF]
 stride value:
     > 0.
 
 padding type:
-    int.
-    tuple.
-    list.
-    string.
+    int.     [if Torch || MS || Paddle] [property ScalarPadding, NumericPadding]
+    tuple.   [property SequencePadding, NumericPadding]
+    list.    [property SequencePadding, NumericPadding]
+    string.  [if TF || Paddle] [property TextPadding]
 padding shape:
-    scalar.                   [property Torch || MS || Paddle]
-    sequence of two ints.     [property Paddle]
-    sequence of four ints.    [property Paddle]
-    sequence of pairs of ints.[if TF]
-    enum string.             [if TF]
+    scalar.                    [if ScalarPadding]
+    sequence of two ints.      [if SequencePadding && (Torch || MS || Paddle)]
+    sequence of four ints.     [if SequencePadding && Paddle]
+    sequence of pairs of ints. [if SequencePadding && (TF || Paddle)]
+    enum string.               [if TextPadding]
 padding value:
-    >= 0.                     [if int || tuple || list]
-    <= kernel_size / 2.      [if Torch || MS]
-    'VALID'.                 [if TF]
-    'SAME'.                  [if TF]
+    >= 0.                    [if NumericPadding]
+    <= kernel_size / 2.      [if NumericPadding && (Torch || MS)]
+    'VALID'.                 [if TextPadding]
+    'SAME'.                  [if TextPadding]

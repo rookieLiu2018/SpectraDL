@@ -7,155 +7,194 @@ import sys
 from pathlib import Path
 from typing import Any, Dict, Optional, Tuple
 
-from openai import OpenAI
 REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from spectradl.retrieval import classify_operators_for_migration, load_tsl_database
+from spectradl.api_mapping import load_api_mapping, normalise_framework_key
+from spectradl.retrieval import (
+    classify_operators_for_migration,
+    jaccard_similarity,
+    load_tsl_database,
+)
 from spectradl.schemas import FaultCompositeFrame, SuspiciousCompositeFrame, TestOracle
 
-try:
-    from validator import TSLParser, TSLValidator
-except ImportError:
-    print("[Warning] validator.py not found. Using fallback validation.")
+from validator import TSLParser, TSLValidator
 
-    class TSLParser:
-        def __init__(self, content):
-            self.content = content
 
-        def parse(self):
-            return [], []
+def _category_key(label: str) -> str:
+    """Compare retrieval IDs and frame labels without losing their attributes."""
+    kind, sep, body = label.partition(":")
+    if sep and kind.casefold() in {"env", "param"}:
+        label = body
+        if kind.casefold() == "param":
+            # Retrieval emits a synthetic .options for single-word categories.
+            label = label.removesuffix(".options")
+    return " ".join(label.replace(".", " ").casefold().split())
 
-    class TSLValidator:
-        def __init__(self, categories, properties):
-            self.categories = categories
-            self.properties = properties
 
-        def validate_frame(self, frame):
-            return True, "Validation skipped because validator.py is unavailable."
+def _choice_key(value: str) -> str:
+    return value.strip().rstrip(".").casefold().replace("−", "-")
+
+
+def _value_tokens(label: str) -> set[str]:
+    label = label.replace("≤", "<=").replace("≥", ">=")
+    label = label.replace("less than", "<").replace("greater than", ">").replace("equal to", "=")
+    label = re.sub(r"\binf(?:inity|inite)\b", "inf", label)
+    label = label.replace("-inf", "negative inf").replace("+inf", "positive inf")
+    return set(re.findall(r"-?\d+(?:\.\d+)?|[a-z_]+|[<>=!]+", label)) - {
+        "any", "all", "number", "numbers", "value", "values", "a", "an",
+    }
+
+
+def _compatible_values(source: set[str], target: set[str]) -> bool:
+    # Similar vocabulary alone cannot justify reversing a bound or changing
+    # a real input to a complex one. Preserve special floating-point cases.
+    for left, right in (
+        ({"<", "<=", "negative"}, {">", ">=", "positive"}),
+        ({"real"}, {"complex"}),
+        ({"finite"}, {"inf", "infinity", "nan"}),
+    ):
+        if (source & left and target & right) or (source & right and target & left):
+            return False
+    if ("complex" in target) != ("complex" in source):
+        return False
+    if ("negative" in target or "positive" in target) and not source & {"negative", "positive", "<", ">", "<=", ">="}:
+        return False
+    special = {"nan", "inf", "infinity"}
+    if (source & special) != (target & special):
+        return False
+    bounds = {"<", ">", "<=", ">=", "=", "==", "!="}
+    if target & bounds and not source & bounds:
+        return False
+    if source & bounds and target & bounds:
+        def numbers(tokens):
+            return {t for t in tokens if re.fullmatch(r"-?\d+(?:\.\d+)?", t)}
+
+        if ("=" in source) != ("=" in target) or numbers(source) != numbers(target):
+            return False
+    return True
 
 
 class MigrationManager:
     def __init__(self, target_tsl_content: str):
-        try:
-            self.parser = TSLParser(target_tsl_content)
-            self.categories, self.properties = self.parser.parse()
-            self.validator = TSLValidator(self.categories, self.properties)
-            self.cat_map = {cat.name: {choice.name: choice for choice in cat.choices} for cat in self.categories}
-        except Exception:
-            self.categories = []
-            self.properties = {}
-            self.validator = None
-            self.cat_map = {}
+        self.parser = TSLParser(target_tsl_content)
+        self.categories, self.properties = self.parser.parse()
+        self.validator = TSLValidator(self.categories, self.properties)
+        self.cat_map = {cat.name: {c.name: c for c in cat.choices} for cat in self.categories}
+        self.labels = {_category_key(name): name for name in self.cat_map}
+        if len(self.labels) != len(self.cat_map):
+            raise ValueError("Ambiguous target category names")
 
     def _project_value(self, src_val: str, tgt_cat_name: str) -> Optional[str]:
-        if tgt_cat_name not in self.cat_map:
-            return src_val
-
-        tgt_choices = list(self.cat_map[tgt_cat_name].keys())
-        norm_src = str(src_val).strip().rstrip(".").lower()
-
-        for candidate in tgt_choices:
-            if str(candidate).strip().rstrip(".").lower() == norm_src:
+        if not isinstance(src_val, str) or not src_val.strip():
+            return None
+        choices = self.cat_map[tgt_cat_name]
+        key = _category_key(tgt_cat_name)
+        normalise = normalise_framework_key if key == "framework" else _choice_key
+        source = normalise(src_val)
+        for candidate in choices:
+            if normalise(candidate) == source:
                 return candidate
-        for candidate in tgt_choices:
-            norm_candidate = str(candidate).lower()
-            if norm_src in norm_candidate or norm_candidate in norm_src:
-                return candidate
-        return tgt_choices[0] if tgt_choices else None
+
+        # Preserve device, framework, dtype and shape. Only approximate value
+        # descriptions, never substitute the first arbitrary choice (e.g. null).
+        if key.split()[-1] != "value":
+            return None
+
+        source_tokens = _value_tokens(source)
+        best_choice, best_score = None, (0, 0.0)
+        fallback = None
+        for candidate, choice in choices.items():
+            label = _choice_key(candidate)
+            if choice.single or choice.else_single:
+                continue
+            if label in {"any", "any value"}:
+                fallback = candidate
+                continue
+            target_tokens = _value_tokens(label)
+            shared = source_tokens & target_tokens
+            if not shared or not _compatible_values(source_tokens, target_tokens):
+                continue
+            # A conditional error is meaningful. Check it on each framework.
+            score = (len(shared), jaccard_similarity(source_tokens, target_tokens))
+            if score > best_score:
+                best_choice, best_score = candidate, score
+        return best_choice or fallback
 
     def construct_scf_structural(self, src_frame: Dict[str, str], alignment_map: Dict[str, str]) -> Dict[str, str]:
-        scf_frame = {}
-        for map_src_id, map_tgt_id in alignment_map.items():
-            try:
-                src_cat = map_src_id.split(":", 1)[1].split(".", 1)[0]
-                tgt_cat = map_tgt_id.split(":", 1)[1].split(".", 1)[0]
-            except IndexError:
-                continue
-
-            src_val = None
-            for key, value in src_frame.items():
-                if key.lower() in src_cat.lower() or src_cat.lower() in key.lower():
-                    src_val = value
-                    break
-
-            if src_val:
-                tgt_val = self._project_value(src_val, tgt_cat)
-                if tgt_val:
-                    scf_frame[tgt_cat] = tgt_val
-        return scf_frame
+        if not isinstance(src_frame, dict):
+            raise ValueError("A source frame must be a mapping")
+        source = {_category_key(key): value for key, value in src_frame.items()}
+        if len(source) != len(src_frame):
+            raise ValueError("Ambiguous source category names")
+        unmapped = source.keys() - {_category_key(field) for field in alignment_map}
+        if unmapped:
+            raise ValueError(f"Unmapped source categories: {sorted(unmapped)}")
+        frame = {}
+        for src_id, tgt_id in alignment_map.items():
+            src_key = _category_key(src_id)
+            tgt_key = _category_key(tgt_id)
+            if src_key != tgt_key and {src_key, tgt_key} & {"framework", "device"}:
+                raise ValueError(f"Cannot remap environment {src_id!r} -> {tgt_id!r}")
+            target = self.labels.get(tgt_key)
+            if target is None or src_key not in source:
+                raise ValueError(f"Unresolved alignment {src_id!r} -> {tgt_id!r}")
+            if target in frame:
+                raise ValueError(f"Duplicate target category {target!r}")
+            value = self._project_value(source[src_key], target)
+            if value is None:
+                raise ValueError(f"No matching {target!r} choice for {source[src_key]!r}")
+            frame[target] = value
+        missing = self.cat_map.keys() - frame.keys()
+        if missing:
+            raise ValueError(f"Unmapped target categories: {sorted(missing)}")
+        return frame
 
     def adapt_oracle(self, frame: Dict[str, Any], source_oracle: TestOracle) -> Tuple[bool, TestOracle]:
-        if self.validator:
-            is_valid, message = self.validator.validate_frame(frame)
-        else:
-            is_valid, message = True, "Validation skipped."
+        valid, message = self.validator.validate_frame(frame, strict_schema=True)
+        if not valid:
+            return False, TestOracle.expected_error(message)
+        oracle = copy.deepcopy(source_oracle)
+        oracle.description = f"[Inherited] {source_oracle.description}"
+        return True, oracle
 
-        if is_valid:
-            oracle = copy.deepcopy(source_oracle)
-            oracle.status = "valid"
-            oracle.description = f"[Inherited] {source_oracle.description}"
-            return True, oracle
-
-        return False, TestOracle.expected_error(message)
-
-
-def generalize_structurally(
-    source_fcf: FaultCompositeFrame,
-    target_op_name: str,
-    tsl_dir: str,
-    alignment_map: Dict[str, str],
-    retrieval_scores: Optional[Dict[str, float]] = None,
-) -> Optional[SuspiciousCompositeFrame]:
-    target_tsl_path = Path(tsl_dir) / f"{target_op_name}_TSL.json"
-    if not target_tsl_path.exists():
-        return None
-
-    manager = MigrationManager(target_tsl_path.read_text(encoding="utf-8"))
-    new_frames = []
-    final_oracle = None
-
-    for src_frame in source_fcf.test_frames:
-        scf_frame = manager.construct_scf_structural(src_frame, alignment_map)
-        if not scf_frame:
-            continue
-
-        _, adapted_oracle = manager.adapt_oracle(scf_frame, source_fcf.test_oracle)
-        new_frames.append(scf_frame)
-        if final_oracle is None:
-            final_oracle = adapted_oracle
-
-    if not new_frames:
-        return None
-
-    return SuspiciousCompositeFrame.from_fcf(
-        source_fcf,
-        target_operator_name=target_op_name,
-        test_frames=new_frames,
-        test_oracle=final_oracle,
-        transfer_mode="structural",
-        retrieval_scores=retrieval_scores,
-    )
+    def build_scf(
+        self,
+        source_fcf: FaultCompositeFrame,
+        target: str,
+        frames: list[Dict[str, str]],
+        mode: str,
+        scores: Optional[Dict[str, float]] = None,
+    ) -> SuspiciousCompositeFrame:
+        if not frames or len(frames) != len(source_fcf.test_frames):
+            raise ValueError("Transfer must preserve all frames in the source relation")
+        checks, violations = [], []
+        for index, frame in enumerate(frames, 1):
+            valid, oracle = self.adapt_oracle(frame, source_fcf.test_oracle)
+            if mode == "semantic":
+                device = source_fcf.test_frames[index - 1].get("Device")
+                if device and frame.get("Device") != device:
+                    raise ValueError(f"Semantic transfer changed Device in frame {index}")
+            reason = "" if valid else oracle.violation_info
+            checks.append({"frame": index, "valid": valid, "reason": reason})
+            if not valid:
+                violations.append(f"Frame {index}: {reason}")
+        if violations:
+            oracle = TestOracle.expected_error("\n".join(violations))
+        scf = SuspiciousCompositeFrame.from_fcf(
+            source_fcf,
+            target_operator_name=target,
+            test_frames=frames,
+            test_oracle=oracle,
+            transfer_mode=mode,
+            retrieval_scores=scores,
+        )
+        scf.metadata["target_frame_validation"] = checks
+        return scf
 
 
-def generalize_semantically_llm(
-    source_fcf: FaultCompositeFrame,
-    target_op_name: str,
-    tsl_dir: str,
-    api_key: str,
-    model: str,
-    base_url: Optional[str] = None,
-    retrieval_scores: Optional[Dict[str, float]] = None,
-) -> Optional[SuspiciousCompositeFrame]:
-    print(f"    [LLM-TASK] Starting task for target '{target_op_name}'")
-
-    target_tsl_path = Path(tsl_dir) / f"{target_op_name}_TSL.json"
-    if not target_tsl_path.exists():
-        print(f"    [!] Error: TSL file for '{target_op_name}' not found.")
-        return None
-
-    target_tsl_content = target_tsl_path.read_text(encoding="utf-8")
+def _semantic_frames(source_fcf, target_op_name, target_tsl_content, api_key, model, base_url):
     source_fcf_json = json.dumps(source_fcf.to_dict(), indent=4)
 
     prompt = f"""
@@ -183,6 +222,7 @@ YOUR TASK:
 2. Generate SCF test frames for the target operator:
    * Each generated test frame object MUST be complete: every Category in TARGET_TSL_TEXT must appear as a key.
    * If the source FCF has multiple frames for a relation such as CPU vs. GPU, preserve the same frame count and comparison structure.
+   * Preserve the Device of each frame in its original position.
    * Keys MUST exactly match the Category names in TARGET_TSL_TEXT.
    * Values MUST be verbatim choices from TARGET_TSL_TEXT. Do not invent, rewrite, or annotate choices.
 
@@ -190,47 +230,133 @@ OUTPUT FORMAT:
 Return only one JSON array of test frame objects. Do not include markdown fences, comments, or explanations.
 """
 
+    from openai import OpenAI
+
+    client_kwargs = {"api_key": api_key}
+    if base_url:
+        client_kwargs["base_url"] = base_url
+    client = OpenAI(**client_kwargs)
+    chat_completion = client.chat.completions.create(
+        messages=[{"role": "user", "content": prompt}],
+        model=model,
+        temperature=0,
+    )
+    content = chat_completion.choices[0].message.content
+    content = re.sub(r"^```json\s*|\s*```$", "", content.strip(), flags=re.MULTILINE)
+    if content.startswith("{"):
+        content = f"[{content}]"
+
+    scf_frames = json.loads(content)
+    if not isinstance(scf_frames, list):
+        raise ValueError("Expected a JSON array of frames")
+    return scf_frames
+
+
+def transfer_variants(
+    source, target, tsl_dir, mode, *, api_mapping=None, alignment=None, scores=None,
+    api_key=None, model=None, base_url=None,
+):
+    """Map once, then validate each framework against the original oracle.
+
+    Without an API map, the single-framework Python helpers retain their
+    historical behavior. The CLI always supplies the aligned API map.
+    """
+    text = (Path(tsl_dir) / f"{target}_TSL.json").read_text(encoding="utf-8")
+    manager = MigrationManager(text)
+    variants = {}
+    if api_mapping is not None:
+        declared = {normalise_framework_key(name): name for name in manager.cat_map["Framework"]}
+        documented = set(api_mapping.get(target, {}))
+        mismatch = declared.keys() ^ documented
+        if mismatch:
+            print(f"[Warning] {target}: skipping frameworks missing from the TSL or API map: "
+                  f"{sorted(mismatch)}", file=sys.stderr)
+        variants = {key: label for key, label in declared.items() if key in documented}
+        if not variants:
+            raise ValueError(f"No supported frameworks for {target}")
+
+    if mode == "source":
+        frames = source.test_frames
+    elif mode == "structural":
+        frames = []
+        for original in source.test_frames:
+            frame = original
+            if variants:
+                # The source framework need not be supported by this target.
+                # Only Framework will be replaced in each copy below.
+                frame = {**original, "Framework": next(iter(variants.values()))}
+            frames.append(manager.construct_scf_structural(frame, alignment))
+    elif mode == "semantic":
+        try:
+            frames = _semantic_frames(source, target, text, api_key, model, base_url)
+        except Exception as exc:
+            raise ValueError(f"Semantic synthesis failed ({type(exc).__name__})") from exc
+    else:
+        raise ValueError(f"Unknown transfer mode {mode!r}")
+
+    if api_mapping is None:
+        return {"original": manager.build_scf(source, target, frames, mode, scores)}
+    for frame in frames:
+        if not isinstance(frame, dict) or not isinstance(frame.get("Framework"), str):
+            raise ValueError("Missing Framework in mapped frame")
+        if normalise_framework_key(frame["Framework"]) not in declared:
+            raise ValueError(f"Unknown {target} framework {frame['Framework']!r}")
+    if len({normalise_framework_key(frame["Framework"]) for frame in frames}) > 1:
+        raise ValueError("Cannot expand a mixed-framework relation")
+
+    projections = []
+    if mode == "structural":
+        for index, (original, mapped) in enumerate(zip(source.test_frames, frames), 1):
+            values = {_category_key(k): v for k, v in original.items()}
+            for src_id, tgt_id in alignment.items():
+                target_key = manager.labels[_category_key(tgt_id)]
+                before = values[_category_key(src_id)]
+                after = mapped[target_key]
+                if target_key != "Framework" and _choice_key(before) != _choice_key(after):
+                    projections.append({"frame": index, "category": target_key,
+                                        "source_choice": before, "target_choice": after})
+    result = {}
+    for key, name in variants.items():
+        copies = [{**frame, "Framework": name} for frame in frames]
+        result[key] = manager.build_scf(source, target, copies, mode, scores)
+        if projections:
+            result[key].metadata["projected_choices"] = copy.deepcopy(projections)
+    return result
+
+
+def generalize_structurally(
+    source_fcf: FaultCompositeFrame,
+    target_op_name: str,
+    tsl_dir: str,
+    alignment_map: Dict[str, str],
+    retrieval_scores: Optional[Dict[str, float]] = None,
+) -> Optional[SuspiciousCompositeFrame]:
     try:
-        client_kwargs = {"api_key": api_key}
-        if base_url:
-            client_kwargs["base_url"] = base_url
-        client = OpenAI(**client_kwargs)
-        chat_completion = client.chat.completions.create(
-            messages=[{"role": "user", "content": prompt}],
-            model=model,
-            temperature=0,
-        )
-        content = chat_completion.choices[0].message.content
-        content = re.sub(r"^```json\s*|\s*```$", "", content.strip(), flags=re.MULTILINE)
-        if content.startswith("{"):
-            content = f"[{content}]"
+        return transfer_variants(
+            source_fcf, target_op_name, tsl_dir, "structural",
+            alignment=alignment_map, scores=retrieval_scores,
+        )["original"]
+    except (OSError, KeyError, ValueError) as exc:
+        print(f"[Error] Skipping structural transfer to {target_op_name}: {exc}", file=sys.stderr)
+        return None
 
-        parsed_frames = json.loads(content)
-        if not isinstance(parsed_frames, list):
-            return None
 
-        manager = MigrationManager(target_tsl_content)
-        scf_frames = []
-        final_oracle = None
-        for frame in parsed_frames:
-            _, adapted_oracle = manager.adapt_oracle(frame, source_fcf.test_oracle)
-            scf_frames.append(frame)
-            if final_oracle is None:
-                final_oracle = adapted_oracle
-
-        if not scf_frames:
-            return None
-
-        return SuspiciousCompositeFrame.from_fcf(
-            source_fcf,
-            target_operator_name=target_op_name,
-            test_frames=scf_frames,
-            test_oracle=final_oracle,
-            transfer_mode="semantic",
-            retrieval_scores=retrieval_scores,
-        )
+def generalize_semantically_llm(
+    source_fcf: FaultCompositeFrame,
+    target_op_name: str,
+    tsl_dir: str,
+    api_key: str,
+    model: str,
+    base_url: Optional[str] = None,
+    retrieval_scores: Optional[Dict[str, float]] = None,
+) -> Optional[SuspiciousCompositeFrame]:
+    try:
+        return transfer_variants(
+            source_fcf, target_op_name, tsl_dir, "semantic", scores=retrieval_scores,
+            api_key=api_key, model=model, base_url=base_url,
+        )["original"]
     except Exception as exc:
-        print(f"    [Error] LLM semantic transfer failed: {exc}")
+        print(f"[Error] Semantic transfer to {target_op_name} failed: {exc}", file=sys.stderr)
         return None
 
 
@@ -258,8 +384,13 @@ def main():
     parser.add_argument(
         "--tsl_dir",
         type=str,
-        default="../1_test_specification_extraction/operator_test_specifications",
+        default=REPO_ROOT / "1_test_specification_extraction" / "operator_test_specifications",
         help="Directory containing TSL files.",
+    )
+    parser.add_argument(
+        "--api_doc", type=Path,
+        default=REPO_ROOT / "1_test_specification_extraction" / "aligned_documentation.json",
+        help="Framework availability from the aligned API documentation.",
     )
     parser.add_argument("--output_dir", type=str, default="scf_outputs")
     parser.add_argument("--api_key", "--openai_key", dest="api_key", help="OpenAI API key.")
@@ -275,6 +406,25 @@ def main():
 
     source_fcf = FaultCompositeFrame.from_dict(json.loads(source_path.read_text(encoding="utf-8")))
     issue_id = _derive_issue_id(str(source_path))
+    api_mapping = load_api_mapping(args.api_doc)
+    if not source_fcf.test_frames or not all(
+        isinstance(f, dict) and isinstance(f.get("Framework"), str) and f["Framework"].strip()
+        for f in source_fcf.test_frames
+    ):
+        raise ValueError("Each source frame must specify a Framework")
+    if len({normalise_framework_key(f["Framework"]) for f in source_fcf.test_frames}) > 1:
+        raise ValueError("Expected one source framework per FCF")
+    if not source_fcf.test_oracle.description and not source_fcf.test_oracle.expected_behavior:
+        raise ValueError("Missing source test oracle")
+    if source_fcf.operator_name not in api_mapping:
+        raise ValueError(f"No API mapping for source {source_fcf.operator_name!r}")
+
+    source_path_tsl = Path(args.tsl_dir) / f"{source_fcf.operator_name}_TSL.json"
+    source_manager = MigrationManager(source_path_tsl.read_text(encoding="utf-8"))
+    for frame in source_fcf.test_frames:
+        # A complete, intentionally invalid frame can still be transferred.
+        # Missing fields and unknown choices cannot be recovered.
+        source_manager.validator.validate_frame(frame, strict_schema=True)
 
     print(f"[Info] Retrieving targets for source FCF operator: {source_fcf.operator_name}...")
     from sentence_transformers import SentenceTransformer
@@ -294,43 +444,40 @@ def main():
     )
 
     print(f"[Info] Found: {len(structural_ops)} structural, {len(semantic_ops)} semantic candidates.")
-    Path(args.output_dir).mkdir(parents=True, exist_ok=True)
-
-    for op_info in structural_ops:
-        target_op = op_info["operator"]
-        print(f" -> Structural FCF-to-SCF transfer to {target_op}...")
-        scf = generalize_structurally(
-            source_fcf,
-            target_op,
-            args.tsl_dir,
-            op_info["Alignment Map"],
-            retrieval_scores=_retrieval_scores(op_info),
-        )
-        if scf:
-            out_path = Path(args.output_dir) / f"{issue_id}_STRUCT_{target_op}.json"
-            out_path.write_text(json.dumps(scf.to_dict(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-
+    output = Path(args.output_dir)
+    output.mkdir(parents=True, exist_ok=True)
     api_key = args.api_key or os.getenv("OPENAI_API_KEY")
-    if not api_key:
-        if semantic_ops:
-            print("[Info] Skipping semantic SCF synthesis because no API key was provided.")
-        return
+    jobs = [("source", {"operator": source_fcf.operator_name})]
+    jobs.extend(("structural", info) for info in structural_ops)
+    if api_key:
+        jobs.extend(("semantic", info) for info in semantic_ops)
+    elif semantic_ops:
+        print("[Info] Skipping semantic SCF synthesis because no API key was provided.")
 
-    for op_info in semantic_ops:
-        target_op = op_info["operator"]
-        print(f" -> Semantic FCF-to-SCF transfer to {target_op}...")
-        scf = generalize_semantically_llm(
-            source_fcf,
-            target_op,
-            args.tsl_dir,
-            api_key,
-            args.model,
-            base_url=args.base_url,
-            retrieval_scores=_retrieval_scores(op_info),
-        )
-        if scf:
-            out_path = Path(args.output_dir) / f"{issue_id}_SEM_{target_op}.json"
-            out_path.write_text(json.dumps(scf.to_dict(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    labels = {"source": "SOURCE", "structural": "STRUCT", "semantic": "SEM"}
+    written = skipped = 0
+    for mode, info in jobs:
+        target = info["operator"]
+        try:
+            variants = transfer_variants(
+                source_fcf, target, args.tsl_dir, mode, api_mapping=api_mapping,
+                alignment=info.get("Alignment Map"),
+                scores=_retrieval_scores(info) if mode != "source" else None,
+                api_key=api_key, model=args.model, base_url=args.base_url,
+            )
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            print(f"[Warning] Skipping {mode} transfer to {target}: {exc}", file=sys.stderr)
+            skipped += 1
+            continue
+        for framework, scf in variants.items():
+            filename = f"{issue_id}_{labels[mode]}_{target}_{framework}.json"
+            path = output / filename
+            if path.exists():
+                raise FileExistsError(f"SCF already exists: {path}. Use a fresh --output_dir.")
+            with path.open("x", encoding="utf-8") as handle:
+                handle.write(json.dumps(scf.to_dict(), indent=2, ensure_ascii=False) + "\n")
+            written += 1
+    print(f"[Info] Wrote {written} SCFs. Skipped {skipped} of {len(jobs)} operator transfers.")
 
 
 if __name__ == "__main__":

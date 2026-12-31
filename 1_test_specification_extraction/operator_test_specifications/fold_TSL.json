@@ -29,8 +29,8 @@ Parameters:
         complex numbers containing both Inf and NaN.   [if Complex]
     output_size type:
         int.            [if Torch || Paddle]
-        list[int].      [if Torch || Paddle]
-        tuple[int].     [if Torch || Paddle]
+        list[int].      [if Torch || Paddle]  [property OutputSizeSequence]
+        tuple[int].     [if Torch || Paddle]  [property OutputSizeSequence]
         Tensor.         [if MS]
     output_size shape:
         scalar.                 [if Torch || Paddle]
@@ -40,11 +40,11 @@ Parameters:
     output_size value:
         > 0 for all entries.                           [property Positive]
         ≤ 0 for any entry.                             [error]
-        [if list[int] || tuple[int]] element count != 2. [error]
+        element count != 2.                            [if OutputSizeSequence] [error]
     kernel_size type:
         int.            [if Torch || Paddle || MS]
-        list[int].      [if Torch || Paddle || MS]
-        tuple[int].     [if Torch || Paddle || MS]
+        list[int].      [if Torch || Paddle || MS]  [property KernelSizeSequence]
+        tuple[int].     [if Torch || Paddle || MS]  [property KernelSizeSequence]
     kernel_size shape:
         scalar.                 [if Torch || Paddle || MS]
         list of two ints.       [if Torch || Paddle || MS]
@@ -52,11 +52,11 @@ Parameters:
     kernel_size value:
         > 0 for all entries.                           [property Positive]
         ≤ 0 for any entry.                             [error]
-        [if list[int] || tuple[int]] element count != 2. [error]
+        element count != 2.                            [if KernelSizeSequence] [error]
     dilation type:
         int.            [if Torch || Paddle || MS]
-        list[int].      [if Torch || Paddle || MS]
-        tuple[int].     [if Torch || Paddle || MS]
+        list[int].      [if Torch || Paddle || MS]  [property DilationSequence]
+        tuple[int].     [if Torch || Paddle || MS]  [property DilationSequence]
     dilation shape:
         scalar.                 [if Torch || Paddle || MS]
         list of two ints.       [if Torch || Paddle || MS]
@@ -64,11 +64,11 @@ Parameters:
     dilation value:
         > 0 for all entries.                           [property Positive]
         ≤ 0 for any entry.                             [error]
-        [if list[int] || tuple[int]] element count != 2. [error]
+        element count != 2.                            [if DilationSequence] [error]
     padding type:
         int.            [if Torch || Paddle || MS]
-        list[int].      [if Torch || Paddle || MS]
-        tuple[int].     [if Torch || Paddle || MS]
+        list[int].      [if Torch || Paddle || MS]  [property PaddingSequence]
+        tuple[int].     [if Torch || Paddle || MS]  [property PaddingSequence]
     padding shape:
         scalar.                 [if Torch || Paddle || MS]
         list of two ints.       [if Torch || Paddle || MS]
@@ -76,11 +76,11 @@ Parameters:
     padding value:
         ≥ 0 for all entries.                           [property NonNegative]
         < 0 for any entry.                             [error]
-        [if list[int] || tuple[int]] element count != 2. [error]
+        element count != 2.                            [if PaddingSequence] [error]
     stride type:
         int.            [if Torch || Paddle || MS]
-        list[int].      [if Torch || Paddle || MS]
-        tuple[int].     [if Torch || Paddle || MS]
+        list[int].      [if Torch || Paddle || MS]  [property StrideSequence]
+        tuple[int].     [if Torch || Paddle || MS]  [property StrideSequence]
     stride shape:
         scalar.                 [if Torch || Paddle || MS]
         list of two ints.       [if Torch || Paddle || MS]
@@ -88,4 +88,4 @@ Parameters:
     stride value:
         > 0 for all entries.                           [property Positive]
         ≤ 0 for any entry.                             [error]
-        [if list[int] || tuple[int]] element count != 2. [error]
+        element count != 2.                            [if StrideSequence] [error]

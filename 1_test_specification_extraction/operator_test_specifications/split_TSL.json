@@ -27,13 +27,13 @@ Parameters:
         float16.              [if Torch || TF || MS || Paddle]
         float32.              [if Torch || TF || MS || Paddle]
         float64.              [if Torch || TF || MS || Paddle]
-        complex64.            [if Torch || TF || MS]
-        complex128.           [if Torch || TF || MS]
+        complex64.            [if Torch || TF || MS]  [property Complex]
+        complex128.           [if Torch || TF || MS]  [property Complex]
     tensor value:
         any.                  
         NaN.                  
         Inf.                  
-        complex numbers.      [if complex64 || complex128]
+        complex numbers.      [if Complex]
     split_size_or_sections type:
         int.                  [property Scalar]
         list of int.          [property Sequence]

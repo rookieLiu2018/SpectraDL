@@ -12,8 +12,8 @@ Environments:
         GPU.             [property GPU]
 Parameters:
     Input shape:
-        4-D NCHW.        [property Torch || MS || Paddle]
-        4-D NHWC.        [property TF || Paddle]
+        4-D NCHW.        [if Torch || MS || Paddle]
+        4-D NHWC.        [if TF || Paddle]
         not 4-D.         [error]
     Input dtype:
         uint8.           [if Torch || MS]
@@ -39,42 +39,42 @@ Parameters:
         complex with Inf.                     [property Complex]
         complex with NaN.                     [property Complex]
     kernel_size type:
-        int.            [property Torch || MS || TF || Paddle]
-        list.           [property TF || Paddle]
-        tuple.          [property Torch || MS || Paddle]
+        int.            [if Torch || MS || TF || Paddle]
+        list.           [if TF || Paddle]
+        tuple.          [if Torch || MS || Paddle]
     kernel_size shape:
-        scalar.         [property Torch || MS || TF || Paddle]
-        length-2.       [property Torch || MS || Paddle || TF]
-        length-4.       [property TF]
+        scalar.         [if Torch || MS || TF || Paddle]
+        length-2.       [if Torch || MS || Paddle || TF]
+        length-4.       [if TF]
     kernel_size value:
         ≥ 1.
         zero or negative.  [error]
     stride type:
-        int.            [property Torch || MS || TF || Paddle]
-        list.           [property TF || Paddle]
-        tuple.          [property Torch || MS || Paddle]
-        None.           [property Torch]
+        int.            [if Torch || MS || TF || Paddle]
+        list.           [if TF || Paddle]
+        tuple.          [if Torch || MS || Paddle]
+        None.           [if Torch]
     stride shape:
-        scalar.         [property Torch || MS || TF || Paddle]
-        length-2.       [property Torch || MS || Paddle || TF]
-        length-4.       [property TF]
-        None.           [property Torch]
+        scalar.         [if Torch || MS || TF || Paddle]
+        length-2.       [if Torch || MS || Paddle || TF]
+        length-4.       [if TF]
+        None.           [if Torch]
     stride value:
         ≥ 1.      
         zero or negative.  [error]
     padding type:
-        int.            [property Torch || MS || Paddle]
-        tuple.          [property Torch || MS || Paddle]
-        list.           [property Paddle]
-        string.         [property TF || Paddle]
+        int.            [if Torch || MS || Paddle]
+        tuple.          [if Torch || MS || Paddle]
+        list.           [if Paddle]
+        string.         [if TF || Paddle]
     padding shape:
-        scalar.         [property Torch || MS || Paddle]
-        length-2.       [property Paddle]
-        length-4.       [property MS || Paddle]
-        list of pairs.  [property Paddle]
-        'VALID'.        [property TF]
-        'SAME'.         [property TF]
+        scalar.         [if Torch || MS || Paddle]
+        length-2.       [if Paddle]
+        length-4.       [if MS || Paddle]
+        list of pairs.  [if Paddle]
+        'VALID'.        [if TF]
+        'SAME'.         [if TF]
     padding value:
-        ≥ 0.            [property Torch || MS || Paddle]
+        ≥ 0.            [if Torch || MS || Paddle]
         negative.       [error]
         other string.   [error]

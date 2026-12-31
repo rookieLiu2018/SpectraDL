@@ -12,12 +12,11 @@ Environments:
         GPU.             [property GPU]
 
 Parameters:
-    input:
-        shape:
+    input shape:
             scalar.           [property Scalar]
             1-D tensor.       [property Vector]
             tensor rank ≥ 2.  [property HighDim]
-        dtype:
+    input dtype:
             uint8.
             int8.
             int16.
@@ -30,7 +29,7 @@ Parameters:
             complex32.        [property Complex]
             complex64.        [property Complex]
             complex128.       [property Complex]
-        value:
+    input value:
             finite numeric values.
             Inf.
             NaN.
@@ -39,40 +38,38 @@ Parameters:
             complex numbers containing NaN only.  [property Complex]
             complex numbers containing both Inf and NaN. [property Complex]
 
-    shifts:
-        type:
+    shifts type:
             int.                             [if Torch || MS || Paddle]
             tuple of ints.                   [if Torch || MS || Paddle]
             list of ints.                    [if MS || Paddle]
             Tensor of dtype int32 or int64.  [if TF]
-        shape:
+    shifts shape:
             scalar.                          [if Torch || MS || Paddle]
             tuple of one or more elements.   [if Torch || MS || Paddle]
             list of one or more elements.    [if MS || Paddle]
             0-D Tensor.                      [if TF]
             1-D Tensor.                      [if TF]
-        value:
+    shifts value:
             any integer.
             negative integers.
             positive integers.
             zero.
             mismatched length with dims.      [error]
 
-    dims:
-        type:
+    dims type:
             NoneType.                        [if Torch || MS || Paddle]
             int.                             [if Torch || MS || Paddle]
             tuple of ints.                   [if Torch || MS || Paddle]
             list of ints.                    [if MS || Paddle]
             Tensor of dtype int32 or int64.  [if TF]
-        shape:
+    dims shape:
             None.                            [if Torch || MS || Paddle]
             scalar.                          [if Torch || MS || Paddle || TF]
             tuple of one or more elements.   [if Torch || MS || Paddle]
             list of one or more elements.    [if MS || Paddle]
             0-D Tensor.                      [if TF]
             1-D Tensor.                      [if TF]
-        value:
+    dims value:
             None.                            [if Torch || MS || Paddle]
             integer axis in [-rank, rank).   [property ValidAxis]
             negative axis allowed.           [property NegativeAxis]

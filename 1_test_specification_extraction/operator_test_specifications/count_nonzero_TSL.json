@@ -27,8 +27,8 @@ Parameters:
         float32.           [if Torch || TF || MS || Paddle]
         float64.           [if Torch || TF || MS || Paddle]
         bfloat16.          [if Torch || TF || MS]
-        complex64.         [if Torch || TF || MS]
-        complex128.        [if Torch || TF || MS]
+        complex64.         [if Torch || TF || MS]  [property Complex]
+        complex128.        [if Torch || TF || MS]  [property Complex]
         bool.              [if TF || MS || Paddle]
         string.            [if TF]
     Input value:
