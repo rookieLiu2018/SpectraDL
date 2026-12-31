@@ -48,4 +48,4 @@ upscale_factor shape:
 
 upscale_factor value:
     ≥2.             [if TF]
-    ≥1.             [else]
+    ≥1.             [if !TF]

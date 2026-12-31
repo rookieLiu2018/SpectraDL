@@ -1,8 +1,12 @@
-import re
 import sys
-import json
-# Import the pathlib module to handle file paths
 from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from spectradl.choices import split_choice
+
 
 class Expression:
     """Simulates the Expression struct to represent a logical expression tree."""
@@ -179,59 +183,77 @@ class TSLParser:
     def parse(self):
         """Main parsing function, simulating parse_file."""
         current_cat = None
-        for line in self.tsl_content.splitlines():
-            line = line.strip()
-            # Ignore empty lines, comment lines, or header-only lines
-            if not line or line.startswith('#') or not (':' in line or '.' in line):
+        for lineno, raw in enumerate(self.tsl_content.splitlines(), 1):
+            line = raw.partition("#")[0].strip()
+            if not line:
+                continue
+            if line.casefold() in {"environments:", "parameters:"}:
+                current_cat = None
+                continue
+            if line.endswith(":"):
+                current_cat = Category(line[:-1].strip())
+                self.categories.append(current_cat)
                 continue
 
-            cat_match = re.match(r'([^:]+):', line)
-            choice_match = re.match(r'([^.]+)\.', line)
+            if current_cat is None:
+                raise ValueError(f"Choice outside a category at line {lineno}")
+            try:
+                label, constraints = split_choice(line)
+            except ValueError as exc:
+                raise ValueError(f"Line {lineno}: {exc}") from exc
+            current_choice = Choice(label)
+            current_cat.choices.append(current_choice)
+            is_in_else_block = False
+            for constraint in constraints:
+                parts = constraint.split(maxsplit=1)
+                if not parts:
+                    raise ValueError(f"Empty constraint at line {lineno}")
+                keyword = parts[0]
+                argument = parts[1].strip() if len(parts) == 2 else ""
+                if keyword in {"if", "property"} and not argument:
+                    raise ValueError(f"Empty {keyword} at line {lineno}")
+                if keyword == "property":
+                    for name in argument.split(","):
+                        prop = self._get_or_create_property(name.strip())
+                        if is_in_else_block:
+                            current_choice.else_props.append(prop)
+                        elif current_choice.flags & Choice.IF_EXPR:
+                            current_choice.if_props.append(prop)
+                        else:
+                            current_choice.props.append(prop)
+                elif keyword == "if":
+                    if current_choice.if_expr is not None:
+                        raise ValueError(f"Repeated if at line {lineno}")
+                    current_choice.flags |= Choice.IF_EXPR
+                    current_choice.if_expr = self._parse_expression(argument)
+                elif keyword == "else":
+                    if current_choice.if_expr is None or is_in_else_block:
+                        raise ValueError(f"Unmatched else at line {lineno}")
+                    current_choice.flags |= Choice.ELSE_EXPR
+                    is_in_else_block = True
+                elif keyword in ("single", "error"):
+                    if is_in_else_block:
+                        current_choice.else_single = keyword
+                    elif current_choice.flags & Choice.IF_EXPR:
+                        current_choice.if_single = keyword
+                    else:
+                        current_choice.single = keyword
+                else:
+                    raise ValueError(f"Unknown TSL constraint at line {lineno}: {constraint}")
 
-            if cat_match:
-                cat_name = cat_match.group(1).strip()
-                current_cat = Category(cat_name)
-                self.categories.append(current_cat)
-            elif choice_match and current_cat:
-                # Normalize choice name: remove trailing dot and whitespace
-                choice_name = choice_match.group(1).strip()
-                current_choice = Choice(choice_name)
-                current_cat.choices.append(current_choice)
-                
-                constraints = re.findall(r'\[(.*?)\]', line)
-                is_in_else_block = False
-                for const_str in constraints:
-                    const_str = const_str.strip()
-                    parts = const_str.split(maxsplit=1)
-                    keyword = parts[0]
-                    
-                    if keyword == "property":
-                        prop_names = [p.strip() for p in parts[1].split(',')]
-                        for name in prop_names:
-                            prop_obj = self._get_or_create_property(name)
-                            if current_choice.flags & Choice.IF_EXPR and not is_in_else_block:
-                                current_choice.if_props.append(prop_obj)
-                            elif is_in_else_block:
-                                current_choice.else_props.append(prop_obj)
-                            else:
-                                current_choice.props.append(prop_obj)
-                    elif keyword == "if":
-                        current_choice.flags |= Choice.IF_EXPR
-                        current_choice.if_expr = self._parse_expression(parts[1])
-                    elif keyword == "else":
-                        current_choice.flags |= Choice.ELSE_EXPR
-                        is_in_else_block = True
-                    elif keyword in ("single", "error"):
-                         if is_in_else_block:
-                            current_choice.else_single = keyword
-                         elif current_choice.flags & Choice.IF_EXPR:
-                           current_choice.if_single = keyword
-                         else:
-                            current_choice.single = keyword
-        
-        # Filter out header-only categories that have no choices
+        # Some specs list group headings (e.g. "inputs" before "inputs shape").
+        # A standalone empty category must not disappear from the schema.
+        for cat in self.categories:
+            if not cat.name or (not cat.choices and not any(
+                other.choices and other.name.startswith(cat.name + " ") for other in self.categories
+            )):
+                raise ValueError(f"TSL category {cat.name!r} has no choices")
         self.categories = [cat for cat in self.categories if cat.choices]
-        
+        if not self.categories:
+            raise ValueError("TSL contains no categories with choices")
+        names = [cat.name.casefold() for cat in self.categories]
+        if len(set(names)) != len(names):
+            raise ValueError("Duplicate TSL category names")
         return self.categories, self.properties
 
 # --- TSL Validator (simulating logic from output.c) ---
@@ -268,46 +290,54 @@ class TSLValidator:
 
         return (val_a and val_b) if (expr.flags & Expression.OP_AND) else (val_a or val_b)
 
-    def validate_frame(self, frame: dict[str, str]) -> tuple[bool, str]:
-        """
-        Validates a test frame.
-        frame: A dictionary mapping category names to choice names.
-        """
-        prop_state = {name: False for name in self.properties.keys()}
-        
+    def _resolve_frame(self, frame: dict[str, str]):
+        """Check the entire schema before treating violations as expected errors."""
+        if not isinstance(frame, dict):
+            raise ValueError("A test frame must be a mapping")
+        extra = set(frame) - {category.name for category in self.categories}
+        if extra:
+            raise ValueError(f"Unknown categories: {sorted(extra)}")
+        resolved = []
         for category in self.categories:
-            cat_name = category.name
-            if cat_name not in frame:
-                return False, f"Validation Failed: Category '{cat_name}' not found in the test frame."
-            
-            # Normalize the name from the JSON frame
-            choice_name_from_frame = frame[cat_name].strip().rstrip('.')
-            choice = next((c for c in category.choices if c.name == choice_name_from_frame), None)
+            value = frame.get(category.name)
+            if not isinstance(value, str):
+                raise ValueError(f"Missing or non-string category {category.name!r}")
+            name = value.strip().rstrip(".")
+            choices = [c for c in category.choices if c.name == name]
+            if not choices:
+                raise ValueError(f"Unknown choice {name!r} in category {category.name!r}")
+            resolved.append((category.name, choices))
+        return resolved
 
-            if not choice:
-                return False, f"Validation Failed: Choice '{choice_name_from_frame}' not found in Category '{cat_name}'."
-            
-            if choice.single is not None:
-                return False, f"Validation Failed: Choice '{choice.name}' is a '{choice.single}' type and cannot be part of a combinatorial frame."
+    def validate_frame(self, frame: dict[str, str], *, strict_schema=False) -> tuple[bool, str]:
+        """Raise on malformed input in transfer mode, keep the standalone tuple API."""
+        try:
+            resolved = self._resolve_frame(frame)
+        except ValueError as exc:
+            if strict_schema:
+                raise
+            return False, f"Validation Failed: {exc}"
 
-            props_to_set = []
-            
-            if choice.flags & Choice.IF_EXPR:
-                if_result = self._evaluate_expression(choice.if_expr, prop_state)
-                if if_result:
-                    if choice.if_single is not None:
-                         return False, f"Validation Failed: Choice '{choice.name}' becomes a '{choice.if_single}' type under the current conditions and cannot be in this frame."
-                    props_to_set = choice.if_props
-                elif choice.flags & Choice.ELSE_EXPR:
-                    if choice.else_single is not None:
-                        return False, f"Validation Failed: Choice '{choice.name}' falls into an '{choice.else_single}' else-block and cannot be in this frame."
-                    props_to_set = choice.else_props
-                else:
-                    return False, f"Validation Failed: Choice '{choice.name}' is not valid because its 'if' condition is false and there is no 'else' block."
+        state = {name: False for name in self.properties}
+        for category, choices in resolved:
+            # Several frameworks can declare the same spelling under different guards.
+            for choice in choices:
+                props = list(choice.props)
+                special = choice.single
+                if choice.flags & Choice.IF_EXPR:
+                    if self._evaluate_expression(choice.if_expr, state):
+                        props.extend(choice.if_props)
+                        special = special or choice.if_single
+                    elif choice.flags & Choice.ELSE_EXPR:
+                        props.extend(choice.else_props)
+                        special = special or choice.else_single
+                    else:
+                        continue
+                if special:
+                    return False, f"Validation Failed: {category}={choice.name!r} is marked [{special}]."
+                for prop in props:
+                    state[prop.name] = True
+                break
             else:
-                props_to_set = choice.props
-
-            for prop in props_to_set:
-                prop_state[prop.name] = True
-        
+                return False, f"Validation Failed: {category}={choices[0].name!r} has no satisfied condition."
         return True, "This test frame is valid."

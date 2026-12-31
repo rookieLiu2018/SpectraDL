@@ -37,19 +37,17 @@ Parameters:
         complex numbers containing Inf only.  [if Complex]
         complex numbers containing NaN only.  [if Complex]
         complex numbers containing both Inf and NaN.  [if Complex]
-    Axis:
-        type:
+    Axis type:
             int.
-        shape:
+    Axis shape:
             scalar.
-        value:
+    Axis value:
             within [−rank(input), rank(input)−1].
             outside range.  [error]
-    Descending:
-        type:
+    Descending type:
             bool.
-        shape:
+    Descending shape:
             scalar.
-        value:
+    Descending value:
             True.
             False.

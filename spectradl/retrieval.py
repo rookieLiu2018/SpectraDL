@@ -1,12 +1,15 @@
 from __future__ import annotations
 
 import os
+import sys
 from collections import defaultdict
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Mapping, Tuple
 
 import numpy as np
 from scipy.optimize import linear_sum_assignment
+
+from .choices import split_choice
 
 
 OperatorTsl = Dict[str, Any]
@@ -59,16 +62,17 @@ def parse_tsl_structured(file_path: os.PathLike[str] | str) -> OperatorTsl:
             if active_section_type == "environments":
                 current_choice_set = current_section[section_name]
             elif active_section_type == "parameters":
-                parts = section_name.split()
+                parts = section_name.split(maxsplit=1)
                 parameter_name = parts[0]
                 attribute_name = parts[1] if len(parts) > 1 else "options"
                 current_choice_set = current_section[parameter_name][attribute_name]
             continue
 
         if current_choice_set is not None:
-            choice = line.split("[", 1)[0].strip().rstrip(".")
-            if choice:
-                current_choice_set.add(choice)
+            option = line.partition("#")[0].strip()
+            if option:
+                choice, _ = split_choice(option)
+                current_choice_set.add(choice.casefold())
 
     return data
 
@@ -86,7 +90,11 @@ def load_tsl_database(directory: os.PathLike[str] | str) -> List[OperatorTsl]:
     )
     operators = []
     for path in file_paths:
-        op_data = parse_tsl_structured(path)
+        try:
+            op_data = parse_tsl_structured(path)
+        except ValueError as exc:
+            print(f"[Warning] Skipping {path.name}: {exc}", file=sys.stderr)
+            continue
         if op_data.get("name") != "unknown":
             operators.append(op_data)
     return operators

@@ -25,8 +25,8 @@ Parameters:
             float16.              [if Torch || TF || MS]
             float32.              [if Torch || TF || MS || Paddle]
             float64.              [if Torch || TF || MS || Paddle]
-            complex64.            [if Torch || TF || MS]
-            complex128.           [if Torch || TF || MS]
+            complex64.            [if Torch || TF || MS]  [property Complex]
+            complex128.           [if Torch || TF || MS]  [property Complex]
             bool.                 [if Paddle]
     input value:
             finite real numbers.
@@ -42,7 +42,7 @@ Parameters:
             list of ints.         [property MultiIndex]
             tuple of ints.        [property MultiIndex]
     axis shape:
-            scalar.               [if SingleIndex || None]
+            scalar.               [if SingleIndex || NoneType]
             vector.               [if MultiIndex]
     axis value:
             None.                                      [property All]

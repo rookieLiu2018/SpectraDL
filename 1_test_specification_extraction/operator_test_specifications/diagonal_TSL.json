@@ -40,10 +40,11 @@ Parameters:
 
     off type:
             int.
-            tuple of two ints.
+            tuple of two ints.  [if TF] [property OffsetTuple]
     off shape:
-            scalar.
-            tuple of length 2.
+            scalar.  [if !OffsetTuple]
+            tuple of length 2.  [if OffsetTuple]
     off value:
-            any integer.
-            two-element tuple of ints. [if offset[0] > offset[1]] [error]
+            any integer.  [if !OffsetTuple]
+            two-element tuple of ints with offset[0] <= offset[1]. [if OffsetTuple]
+            two-element tuple of ints with offset[0] > offset[1]. [if OffsetTuple] [error]

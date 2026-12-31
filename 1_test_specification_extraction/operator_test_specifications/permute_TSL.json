@@ -14,19 +14,19 @@ Parameters:
 Input shape:
     n-D tensor.                [property ND]
 Input dtype:
-    bool.                      [property Torch, MS, Paddle]
-    uint8.                     [property Torch, MS, Paddle]
-    uint16.                    [property Paddle]
-    int8.                      [property Torch, MS, Paddle]
-    int16.                     [property Torch, MS, Paddle]
-    int32.                     [property Torch, MS, Paddle]
-    int64.                     [property Torch, MS, Paddle]
-    float16.                   [property Torch, MS, Paddle]
-    bfloat16.                  [property Torch, MS, Paddle]
-    float32.                   [property Torch, MS, Paddle]
-    float64.                   [property Torch, MS, Paddle]
-    complex64.                 [property Torch, MS, Paddle]  [property Complex]
-    complex128.                [property Torch, MS, Paddle]  [property Complex]
+    bool.                      [if Torch || MS || Paddle]
+    uint8.                     [if Torch || MS || Paddle]
+    uint16.                    [if Paddle]
+    int8.                      [if Torch || MS || Paddle]
+    int16.                     [if Torch || MS || Paddle]
+    int32.                     [if Torch || MS || Paddle]
+    int64.                     [if Torch || MS || Paddle]
+    float16.                   [if Torch || MS || Paddle]
+    bfloat16.                  [if Torch || MS || Paddle]
+    float32.                   [if Torch || MS || Paddle]
+    float64.                   [if Torch || MS || Paddle]
+    complex64.                 [if Torch || MS || Paddle]  [property Complex]
+    complex128.                [if Torch || MS || Paddle]  [property Complex]
 Input value:
     finite real numbers.
     Inf.
@@ -36,8 +36,8 @@ Input value:
     complex numbers containing NaN only.           [if Complex]
     complex numbers containing both Inf and NaN.   [if Complex]
 Dims type:
-    tuple of int.              [property Torch, MS, Paddle]
-    list of int.               [property Paddle]
+    tuple of int.              [if Torch || MS || Paddle]
+    list of int.               [if Paddle]
 Dims shape:
     length equals input rank.  [property RankMatch]
 Dims value:

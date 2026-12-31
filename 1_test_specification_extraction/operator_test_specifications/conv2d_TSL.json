@@ -63,36 +63,36 @@ Parameters:
 
     stride type:
             int.                             
-            list of ints.                    [property TF||Paddle]
-            tuple of ints.                   [property Torch||MS||Paddle]
+            list of ints.                    [if TF || Paddle]
+            tuple of ints.                   [if Torch || MS || Paddle]
     stride shape:
-            scalar.                          [property Torch||TF||MS||Paddle]
-            1-D tensor length 2.            [property Torch||MS||Paddle]
-            1-D tensor length 4.            [property TF]
+            scalar.                          [if Torch || TF || MS || Paddle]
+            1-D tensor length 2.            [if Torch || MS || Paddle]
+            1-D tensor length 4.            [if TF]
     stride value:
-            positive integers.               [property Torch||TF||MS||Paddle]
+            positive integers.               [if Torch || TF || MS || Paddle]
 
     padding type:
             int.                             
-            tuple of ints.                   [property Torch||MS||Paddle]
-            list of ints.                    [property TF||Paddle]
-            string.                          [property Torch||TF||Paddle]
+            tuple of ints.                   [if Torch || MS || Paddle]
+            list of ints.                    [if TF || Paddle]
+            string.                          [if Torch || TF || Paddle]
     padding shape:
-            scalar.                          [property Torch||TF||MS||Paddle]
-            1-D tensor length 2.            [property Torch||MS||Paddle]
-            1-D tensor length 4.            [property TF||Paddle]
+            scalar.                          [if Torch || TF || MS || Paddle]
+            1-D tensor length 2.            [if Torch || MS || Paddle]
+            1-D tensor length 4.            [if TF || Paddle]
     padding value:
-            ≥ 0.                              [property Torch||TF||MS||Paddle]
-            'valid'.                         [property Torch||TF||Paddle]
-            'same'.                          [property Torch||TF||Paddle]
+            ≥ 0.                              [if Torch || TF || MS || Paddle]
+            'valid'.                         [if Torch || TF || Paddle]
+            'same'.                          [if Torch || TF || Paddle]
 
     dilation type:
             int.                             
-            list of ints.                    [property TF||Paddle]
-            tuple of ints.                   [property Torch||MS||Paddle]
+            list of ints.                    [if TF || Paddle]
+            tuple of ints.                   [if Torch || MS || Paddle]
     dilation shape:
-            scalar.                          [property Torch||TF||MS||Paddle]
-            1-D tensor length 2.            [property Torch||MS||Paddle]
-            1-D tensor length 4.            [property TF]
+            scalar.                          [if Torch || TF || MS || Paddle]
+            1-D tensor length 2.            [if Torch || MS || Paddle]
+            1-D tensor length 4.            [if TF]
     dilation value:
-            integers ≥ 1.                    [property Torch||TF||MS||Paddle]
+            integers ≥ 1.                    [if Torch || TF || MS || Paddle]

@@ -25,9 +25,15 @@ Required fields:
 - `source_operator_name`
 - `test_frames`
 - `test_oracle`
-- `transfer_mode`: `structural` or `semantic`
+- `transfer_mode`: `source`, `structural`, or `semantic`
 - `retrieval_scores`
 - `source_issue`
+
+One SCF covers one framework. A `source` SCF preserves the original
+operator. All copies preserve the frame order and the device of each frame.
+The `metadata.target_frame_validation` list contains the one-based index,
+validity flag and reason for each frame. When structural transfer approximates
+a choice, `metadata.projected_choices` records both labels and the frame index.
 
 ## Test Oracle
 

@@ -15,10 +15,10 @@ Parameters:
         4-D tensor.               [property FourD]
         incompatible shape.       [error]
     input dtype:
-        float16.                  [property Torch || Paddle]
-        bfloat16.                 [property TF || Paddle]
-        float32.                  [property Torch || TF || Paddle]
-        float64.                  [property Torch || TF || Paddle]
+        float16.                  [if Torch || Paddle]
+        bfloat16.                 [if TF || Paddle]
+        float32.                  [if Torch || TF || Paddle]
+        float64.                  [if Torch || TF || Paddle]
     input value:
         finite real numbers.
         Inf.

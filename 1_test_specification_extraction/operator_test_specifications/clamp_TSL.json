@@ -37,13 +37,13 @@ Parameters:
             complex numbers containing both Inf and NaN.  [if Complex]  
 
     min type:  
-            Tensor.  
+            Tensor.  [property MinTensor]
             float.  
             int.  
             None.  
     min shape:  
             scalar.                                [property Scalar]  
-            tensor broadcastable to input shape.   [if Tensor]  
+            tensor broadcastable to input shape.   [if MinTensor]
             incompatible shape.                    [error]  
     min value:  
             finite real numbers.  
@@ -55,13 +55,13 @@ Parameters:
             complex numbers containing both Inf and NaN.  [if Complex]  
 
     max type:  
-            Tensor.  
+            Tensor.  [property MaxTensor]
             float.  
             int.  
             None.  
     max shape:  
             scalar.                                [property Scalar]  
-            tensor broadcastable to input shape.   [if Tensor]  
+            tensor broadcastable to input shape.   [if MaxTensor]
             incompatible shape.                    [error]  
     max value:  
             finite real numbers.  

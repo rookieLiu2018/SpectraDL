@@ -26,9 +26,9 @@ Input dtype:
     float16.           [if Torch || TF || MS || Paddle]
     float32.           [if Torch || TF || MS || Paddle]
     float64.           [if Torch || TF || MS || Paddle]
-    complex32.         [if Torch || TF || MS]
-    complex64.         [if Torch || TF || MS || Paddle]
-    complex128.        [if Torch || TF || MS || Paddle]
+    complex32.         [if Torch || TF || MS]  [property Complex]
+    complex64.         [if Torch || TF || MS || Paddle]  [property Complex]
+    complex128.        [if Torch || TF || MS || Paddle]  [property Complex]
     bool.              [if Paddle]
 Input value:
     finite real numbers.                      [property Valid]

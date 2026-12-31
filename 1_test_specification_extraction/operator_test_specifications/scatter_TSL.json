@@ -49,9 +49,9 @@ Parameters:
         float32.                [if Torch || TF || MS || Paddle]
         float64.                [if Torch || TF || MS || Paddle]
         bfloat16.               [if Torch || TF || MS || Paddle]
-        complex32.              [if Torch || MS]
-        complex64.              [if Torch || TF || MS]
-        complex128.             [if Torch || TF || MS]
+        complex32.              [if Torch || MS]  [property Complex]
+        complex64.              [if Torch || TF || MS]  [property Complex]
+        complex128.             [if Torch || TF || MS]  [property Complex]
     Updates value:
         finite real numbers.
         NaN.

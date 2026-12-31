@@ -1,4 +1,4 @@
-### Operator name: to
+### Operator name: cast
 ### Description: Converts a tensor to a specified data type; also changes device when supported by the framework.
 
 Environments:
