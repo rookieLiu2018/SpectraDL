@@ -282,6 +282,28 @@ class TransferTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Device"):
                 transfer.transfer_variants(self.fcf, "sigmoid", SPECS, "semantic", api_mapping=api_map)
 
+    def test_code_generation_uses_framework_reference_and_temperature(self):
+        stubs = {
+            "openai": SimpleNamespace(OpenAI=Mock()),
+            "tqdm": SimpleNamespace(tqdm=lambda items, **kwargs: items),
+        }
+        with patch.dict(sys.modules, stubs):
+            import generate_tests
+
+            client = Mock()
+            request = client.chat.completions.create
+            request.return_value.choices = [SimpleNamespace(message=SimpleNamespace(content="pass"))]
+            prompt = generate_tests.build_code_gen_prompt(
+                self.fcf.to_dict(), "torch.asin",
+                {"doc": "asin(input, *, out=None)", "examples": "torch.asin(x)"},
+            )
+            self.assertIn("asin(input, *, out=None)", prompt)
+            self.assertIn("torch.asin(x)", prompt)
+            self.assertEqual(generate_tests.call_llm_for_code_gen(client, "test", prompt), "pass")
+            self.assertEqual(request.call_args.kwargs["temperature"], 0.3)
+            generate_tests.call_llm_for_code_gen(client, "test", prompt, None)
+            self.assertNotIn("temperature", request.call_args.kwargs)
+
     def test_cli_transfer_to_generator_offline(self):
         encoder = Mock()
         encoder.encode.side_effect = lambda docs, **kwargs: np.zeros((len(docs), 1))
@@ -348,6 +370,10 @@ class TransferTests(unittest.TestCase):
                 generate_tests.main()
             self.assertIn("Missing Framework", errors.getvalue())
             self.assertEqual(gen.call_count, len(paths))
+            self.assertTrue(all(call.args[3] == 0.3 for call in gen.call_args_list))
+            prompts = [call.args[2] for call in gen.call_args_list]
+            self.assertTrue(any("torch.nn.functional.sigmoid" in prompt and
+                                "sigmoid(input) -> Tensor" in prompt for prompt in prompts))
             self.assertIn("Mixed frameworks", errors.getvalue())
             self.assertIn("Missing or non-string", errors.getvalue())
             self.assertIn("without an expected-error", errors.getvalue())

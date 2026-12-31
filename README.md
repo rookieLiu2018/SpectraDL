@@ -122,6 +122,13 @@ python generate_tests.py \
 `--input_stf_dir` is kept as a backward-compatible alias.
 Pass the same `--tsl_dir` to both commands when using custom specifications.
 
+The generator includes the framework's API documentation and examples in the
+prompt. The code-generation temperature defaults to 0.3. Pass
+`--temperature default` to omit the parameter if the backend requires its
+own sampling settings. Record any override when comparing runs.
+Generated scripts with syntax errors are saved and counted in the summary.
+The generator does not execute the scripts.
+
 Run the offline regression tests from the repository root with NumPy and SciPy.
 
 ```bash
