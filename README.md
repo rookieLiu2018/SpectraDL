@@ -1,5 +1,7 @@
 # SpectraDL
 
+[ISSTA 2026 paper](https://doi.org/10.1145/3832194) · [Citation](#citation)
+
 SpectraDL is a historical issue-driven, test specification-assisted transfer
 testing approach for deep learning frameworks via LLMs.
 
@@ -146,7 +148,30 @@ python -m unittest discover -s tests -v
 - Validity rate should be interpreted as executability under the oracle, not as
   test informativeness alone.
 
-## Public Release Checklist
+## Citation
 
-- Add the final paper DOI or ACM link when available.
-- Choose and add the project license before switching the repository to public.
+If you use SpectraDL in your research, please cite the paper.
+
+Shifan Liu, Chang-ai Sun, Fulei Wu, and Wing Kwong Chan. 2026.
+SpectraDL: A Historical Issue-Driven, Test Specification-Assisted Transfer Testing Approach for Deep Learning Frameworks via LLMs.
+*Proc. ACM Softw. Eng.* 3, ISSTA, Article ISSTA103 (October 2026), 21 pages.
+[https://doi.org/10.1145/3832194](https://doi.org/10.1145/3832194)
+
+### BibTeX
+
+```bibtex
+@article{liu2026spectradl,
+  author    = {Liu, Shifan and Sun, Chang-ai and Wu, Fulei and Chan, Wing Kwong},
+  title     = {{SpectraDL}: A Historical Issue-Driven, Test Specification-Assisted Transfer Testing Approach for Deep Learning Frameworks via {LLMs}},
+  journal   = {Proceedings of the ACM on Software Engineering},
+  year      = {2026},
+  month     = oct,
+  volume    = {3},
+  number    = {ISSTA},
+  articleno = {ISSTA103},
+  numpages  = {21},
+  publisher = {Association for Computing Machinery},
+  doi       = {10.1145/3832194},
+  url       = {https://doi.org/10.1145/3832194}
+}
+```
